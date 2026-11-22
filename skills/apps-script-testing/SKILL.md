@@ -54,3 +54,7 @@ Provide a test matrix, seams/refactors, test files, commands, fixture policy, in
 ## Reference
 
 Read [references/testing-strategy.md](references/testing-strategy.md) for layering and fake design.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse sudah menguji N alur: X lolos, Y gagal. Perbaiki yang gagal sekarang?"

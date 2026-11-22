@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bikin aplikasi kasir Apps Script saya terasa modern: pakai Tailwind, ada animasi saat produk ditambah ke keranjang, angka total berubah halus, dan notifikasi transaksi berhasil.",
+      "expected_output": "Chooses Tailwind + Motion vanilla (not GSAP/Lenis) for an operational screen, sets up includes and pinned CDN tags, implements press feedback, list entrance or auto-animate for the cart, count-up for totals, an honest async save with toast, reduced-motion handling, a fallback when the CDN fails, and a compiled-Tailwind production path.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Saya mau landing page promosi pesantren di Apps Script dengan animasi keren seperti website Awwwards, pakai GSAP dan Framer Motion.",
+      "expected_output": "Explains that Framer Motion is React-only and offers Motion vanilla or a single-file React build, uses GSAP ScrollTrigger and SplitText with gsap.matchMedia for reduced motion, optional Lenis for the long page only, pinned versions, progressive enhancement, and mobile performance testing.",
+      "files": []
+    }
+  ]
+}

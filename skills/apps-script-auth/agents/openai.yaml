@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Auth"
+  short_description: "Login, sessions, roles, and ownership rules for Apps Script web apps"
+  brand_color: "#4285F4"
+  default_prompt: "Use $apps-script-auth to add login, roles, and server-side permission checks to this Apps Script web app."
+policy:
+  allow_implicit_invocation: true

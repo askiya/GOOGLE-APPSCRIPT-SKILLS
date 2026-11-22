@@ -56,3 +56,7 @@ Provide trigger setup/cleanup functions, handler and worker separation, idempote
 ## Reference
 
 Read [references/automation-checklist.md](references/automation-checklist.md) for trigger and retry design details.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse menyelesaikan tugas N (<nama>). Bukti: <hasil uji>. Lanjut ke tugas berikutnya?"

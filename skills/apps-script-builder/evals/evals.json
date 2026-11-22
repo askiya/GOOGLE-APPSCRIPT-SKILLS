@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Buatkan aplikasi absensi santri untuk pondok kami.",
+      "expected_output": "Asks first, in the Santriverse voice, whether the project is Apps Script or Monorepo with the two short explanations; writes no PRD or code before the answer; after 'Apps Script' starts phase 1 with apps-script-prd and ends it with the Santriverse gate question.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "PRD aplikasi kasir Apps Script sudah disetujui. Lanjutkan ke desain lalu build, langsung saja tanpa banyak tanya.",
+      "expected_output": "Continues from phase 2 using hub_referensi or design research with real links and a 'Santriverse merekomendasikan gaya …' choice, records assumptions when the member says 'langsung saja', still keeps one gate per phase, and keeps the security and test phases before any deploy.",
+      "files": []
+    }
+  ]
+}

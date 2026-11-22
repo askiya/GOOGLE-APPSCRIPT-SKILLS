@@ -70,3 +70,11 @@ Read [references/ui-review.md](references/ui-review.md) for the full review chec
 Read [references/ui-craft-and-hardening.md](references/ui-craft-and-hardening.md) for polish, audit, resilient content, and bounded visual QA.
 
 Read [references/motion-and-effects.md](references/motion-and-effects.md) when animation, smooth scrolling, GSAP, component-library effects, or other advanced visuals are requested.
+
+## Modern stack
+
+For a Tailwind design system and animation with Motion, GSAP, View Transitions, or a React + Framer Motion build, use `apps-script-motion`. For visual direction and app patterns (kasir, absensi, form bertahap, LMS, portal), call `hub_referensi` with `jenis="appscript"` when the MCP `santri-skills` is available.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, start style choices from `hub_referensi` and phrase decisions as "Santriverse merekomendasikan …, karena … Setuju?". Report UI review results as numbered findings with the recommended fix and a short question about implementing them.

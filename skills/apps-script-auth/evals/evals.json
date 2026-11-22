@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-auth",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tambahkan login untuk aplikasi nilai siswa di Apps Script. Guru hanya boleh melihat kelasnya sendiri, admin boleh semua. Siswa tidak punya akun Google.",
+      "expected_output": "Chooses app-managed login with a clear trade-off note, defines an authorization matrix with ownership, a users sheet with salted iterated hashes, a server guard called by every function, CacheService sessions with expiry, rate limiting, generic errors, client token handling without URLs, and tests for wrong role and other teacher's class.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "My web app checks if (user.role === 'admin') in the HTML to show the delete button and the server deleteRow(id) function has no checks. Users sign in with their Google Workspace accounts.",
+      "expected_output": "Explains that UI checks are not authorization, adds a server-side guard using Session.getActiveUser with deployment caveats, re-reads role from a trusted users sheet, enforces it in deleteRow, and adds forbidden-path tests.",
+      "files": []
+    }
+  ]
+}

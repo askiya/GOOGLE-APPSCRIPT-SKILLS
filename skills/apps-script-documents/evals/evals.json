@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-documents",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Buatkan fitur cetak rapor PDF untuk 300 siswa dari sheet Nilai memakai template Google Docs, dengan tabel nilai per mapel dan foto siswa.",
+      "expected_output": "Docs template with {{placeholders}} and a field map, repeating table rows, image placeholder from Drive, Indonesian date formatting, saveAndClose before PDF export, idempotent status column, chunked bulk run with checkpoint and continuation trigger, private sharing, and edge-case tests.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Our certificate generator times out after about 120 certificates and sometimes creates duplicates when someone clicks the button twice.",
+      "expected_output": "Diagnoses execution-time limits and missing idempotency; adds time-boxed batches, a stored checkpoint, a single continuation trigger with cleanup, LockService against double starts, per-row status, and a summary of success/skip/fail counts.",
+      "files": []
+    }
+  ]
+}

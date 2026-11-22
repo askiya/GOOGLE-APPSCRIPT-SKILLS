@@ -50,3 +50,7 @@ For each finding provide severity, affected boundary, evidence, realistic scenar
 ## Reference
 
 Read [references/security-checklist.md](references/security-checklist.md) for the detailed control set.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, open the report with "Santriverse menemukan N hal (X risiko tinggi)", explain each finding in plain Indonesian for non-programmers, and close with "Santriverse merekomendasikan memperbaiki yang Tinggi sekarang. Mau diimplementasikan semuanya, atau pilih nomor tertentu?"

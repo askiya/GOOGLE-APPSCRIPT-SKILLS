@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script PRD"
+  short_description: "Turn an Apps Script app idea into a decision-ready PRD"
+  brand_color: "#34A853"
+  default_prompt: "Use $apps-script-prd to write a one-page PRD for this Apps Script app idea."
+policy:
+  allow_implicit_invocation: true

@@ -4,7 +4,7 @@
 
 # Google Apps Script Skills
 
-Koleksi **16 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
+Koleksi **22 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
 
 [![Validate](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml/badge.svg)](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -27,13 +27,19 @@ Repository ini mengubah empat prompt besar yang bercampur menjadi skill kecil da
 
 | Skill | Gunakan ketika ingin... |
 | --- | --- |
+| [`apps-script-builder`](skills/apps-script-builder/) | **Mulai di sini untuk proyek baru.** Alur Santriverse 7 fase (PRD → desain UI/UX → arsitektur → build → security → tes → deploy), satu gerbang per fase, sama dengan `santriverse-builder` di paket Monorepo. |
+| [`apps-script-prd`](skills/apps-script-prd/) | Mengubah ide aplikasi menjadi PRD satu halaman: peran, fitur MVP, inventaris sheet, dan catatan batas platform. |
 | [`apps-script-architect`](skills/apps-script-architect/) | Mendesain requirement, boundary, folder, data flow, quota strategy, dan rencana implementasi. |
 | [`apps-script-web-app`](skills/apps-script-web-app/) | Membangun HTML Service, `doGet`/`doPost`, ContentService API, dan bridge `google.script.run`. |
 | [`apps-script-sheets-data-layer`](skills/apps-script-sheets-data-layer/) | Menjadikan Sheets sebagai data layer dengan schema, batch I/O, locks, index, dan migration. |
 | [`apps-script-automation`](skills/apps-script-automation/) | Membuat trigger, workflow terjadwal/event-driven, queue, retry, dan idempotency. |
 | [`apps-script-design-research`](skills/apps-script-design-research/) | Mencari inspirasi UI/UX dari Dribbble secara aman dan mengubahnya menjadi brief desain orisinal yang siap diimplementasikan. |
 | [`apps-script-ui-ux`](skills/apps-script-ui-ux/) | Mendesain UI responsif, accessible, cepat, dan konsisten untuk HTML Service. |
+| [`apps-script-motion`](skills/apps-script-motion/) | UI modern dengan Tailwind v4 dan animasi Motion (Framer Motion versi JS), GSAP + ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, plus opsi React + Framer Motion satu file. |
 | [`apps-script-pwa`](skills/apps-script-pwa/) | Merencanakan pengalaman installable/offline sambil menangani batas hosting Apps Script secara jujur. |
+| [`apps-script-auth`](skills/apps-script-auth/) | Login (akun Google atau username/password), sesi, peran, dan aturan kepemilikan data yang dicek di server. |
+| [`apps-script-documents`](skills/apps-script-documents/) | Membuat invoice, rapor, sertifikat, dan surat PDF dari template Docs/Slides, termasuk cetak massal. |
+| [`apps-script-notifications`](skills/apps-script-notifications/) | Notifikasi email, bot Telegram, dan WhatsApp dengan outbox, retry, dan cek kuota. |
 | [`apps-script-security`](skills/apps-script-security/) | Melakukan threat model, audit auth/authz, scope OAuth, secret, input, output, dan abuse controls. |
 | [`apps-script-performance`](skills/apps-script-performance/) | Mengurangi service calls, batching, cache, pagination, timeout, dan quota failures. |
 | [`apps-script-testing`](skills/apps-script-testing/) | Menambahkan unit/integration tests, fakes, fixtures, deployment smoke tests, dan release gates. |
@@ -147,7 +153,7 @@ Struktur akhir:
     │   ├── evals/
     │   ├── references/
     │   └── templates/
-    └── ... (16 skill total)
+    └── ... (22 skill total)
 ```
 
 Skill global berlaku di **semua workspace** yang dibuka dengan Antigravity.
@@ -178,7 +184,7 @@ Cara paling mudah: **buka folder repo ini langsung di Antigravity IDE** sebagai 
 Antigravity IDE → File → Open Folder → pilih GOOGLE-APPSCRIPT-SKILLS/
 ```
 
-Karena repo ini memiliki `AGENTS.md` di root dan folder `skills/`, Antigravity akan **menemukan semua 16 skill secara otomatis** tanpa copy apa pun.
+Karena repo ini memiliki `AGENTS.md` di root dan folder `skills/`, Antigravity akan **menemukan semua 22 skill secara otomatis** tanpa copy apa pun.
 
 #### Verifikasi skill terpasang
 
@@ -189,7 +195,7 @@ Available skills:
 - apps-script-architect (...)
 - apps-script-hybrid-stack (...)
 - apps-script-web-app (...)
-... (16 skill)
+... (22 skill)
 ```
 
 Jika skill belum muncul, restart Antigravity IDE atau buka ulang workspace.
@@ -259,7 +265,7 @@ untuk push, version, dan deploy via clasp.
 
 > **Cara kerja di Antigravity:** Agent membaca daftar skill yang tersedia di awal percakapan. Ketika permintaan cocok dengan deskripsi skill, agent akan otomatis membaca file `SKILL.md` dan mengikuti instruksinya. Kamu juga bisa secara eksplisit meminta agent membaca skill tertentu.
 
-### Daftar lengkap 16 skill dan kapan memanggilnya
+### Daftar lengkap 22 skill dan kapan memanggilnya
 
 | # | Skill | Panggil ketika... |
 |---|-------|-------------------|
@@ -279,6 +285,14 @@ untuk push, version, dan deploy via clasp.
 | 14 | `apps-script-ai-integration` | Koneksi AI/LLM: structured output, budget, privacy |
 | 15 | `apps-script-debugging-migration` | Diagnosis error, migrasi V8, troubleshooting |
 | 16 | `apps-script-hybrid-stack` | **Arsitektur hybrid: Firebase, Supabase, Cloudflare, Turso, Upstash, MongoDB, Neon, Vercel — semua free tier** |
+| 17 | `apps-script-prd` | Memulai proyek baru: menyusun PRD sebelum arsitektur dan kode |
+| 18 | `apps-script-auth` | Menambah login, sesi, peran, dan hak akses per data |
+| 19 | `apps-script-documents` | Cetak invoice, rapor, sertifikat, surat ke PDF dari template |
+| 20 | `apps-script-notifications` | Kirim notifikasi email, Telegram, atau WhatsApp dengan andal |
+| 21 | `apps-script-builder` | **Memulai proyek baru dengan alur Santriverse dari PRD sampai deploy** |
+| 22 | `apps-script-motion` | Membuat tampilan modern dengan Tailwind dan animasi (Motion, GSAP, transisi) |
+
+Referensi UI/UX pola aplikasi Apps Script (kasir, absensi, form bertahap, LMS, portal lembaga, dan lainnya) ada di [`design-references/`](design-references/README.md) dan dibaca otomatis oleh tool MCP `hub_referensi`.
 
 ## Tutorial implementasi end-to-end
 

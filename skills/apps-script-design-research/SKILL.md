@@ -19,6 +19,10 @@ Turn visual inspiration into an original, buildable UI direction for an Apps Scr
 
 If live browsing is unavailable, return useful search links and a research worksheet instead of inventing references.
 
+## Santriverse reference catalog first
+
+When the MCP `santri-skills` is available, call `hub_referensi` with the product, users, and desired feel before browsing. It returns curated Santriverse styles with verified example links and images. Recommend two or three of them, then use Dribbble research below only to deepen the chosen direction.
+
 ## Connection choice
 
 Use public Dribbble search pages or a web search constrained to `dribbble.com/shots` for visual research. This requires no API credential and keeps the user on the source page.
@@ -67,3 +71,7 @@ Return:
 5. An original style brief covering tokens, layout, type, components, motion, accessibility, and responsive behavior.
 6. Apps Script implementation notes and a verification checklist.
 7. Clear uncertainty notes for anything not directly verified.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, present directions as "Santriverse merekomendasikan gaya <A> atau <B> untuk <aplikasi>, karena … Lihat referensinya: <link>. Mau pakai yang mana?" Use only links returned by `hub_referensi` or pages actually opened.

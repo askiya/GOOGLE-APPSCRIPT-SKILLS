@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Notifications"
+  short_description: "Email, Telegram, and WhatsApp notifications with an outbox and retries"
+  brand_color: "#FBBC04"
+  default_prompt: "Use $apps-script-notifications to send reliable email or Telegram notifications from this Apps Script app."
+policy:
+  allow_implicit_invocation: true

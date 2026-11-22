@@ -101,3 +101,7 @@ Route implementation details to narrower skills:
 - [references/hybrid-architecture-patterns.md](references/hybrid-architecture-patterns.md) — pattern catalog
 - [references/migration-checklist.md](references/migration-checklist.md) — migration guide
 - [references/quota-monitor-template.md](references/quota-monitor-template.md) — monitoring template
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse merekomendasikan <layanan> untuk <kebutuhan>, karena … Mau pakai yang mana?"

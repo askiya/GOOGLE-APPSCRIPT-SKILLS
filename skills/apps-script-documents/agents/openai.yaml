@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Documents"
+  short_description: "Invoices, rapor, certificates, and PDFs from Docs/Slides templates"
+  brand_color: "#4285F4"
+  default_prompt: "Use $apps-script-documents to generate PDFs from a Google Docs or Slides template with Apps Script."
+policy:
+  allow_implicit_invocation: true

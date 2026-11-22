@@ -58,3 +58,7 @@ Return the feasibility verdict, chosen topology, capability matrix, cache/data c
 ## Reference
 
 Read [references/pwa-feasibility.md](references/pwa-feasibility.md) before proposing implementation.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse merekomendasikan <opsi PWA> untuk aplikasi ini, karena … Setuju?" and state Apps Script hosting limits honestly.

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Motion"
+  short_description: "Tailwind, Motion, GSAP, and transitions for modern Apps Script UIs"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $apps-script-motion to add a Tailwind design system and purposeful animation to this Apps Script web app."
+policy:
+  allow_implicit_invocation: true

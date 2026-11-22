@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-notifications",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Kirim notifikasi ke orang tua lewat email dan Telegram saat santri tercatat alpa. Ada sekitar 500 santri, absensi diinput pagi hari.",
+      "expected_output": "Event-to-message map, escaped templates, an Outbox sheet with idempotency keys, a locked time-driven sender with batches, retry/backoff and statuses, MailApp quota check, Telegram token in Script Properties, opt-in/quiet hours, and tests with duplicates and provider errors.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Build a Telegram bot on Apps Script so teachers can type /rekap to get today's attendance. The bot token is currently in Code.gs and messages are sometimes answered twice.",
+      "expected_output": "Moves the token to Script Properties, sets the webhook with a secret query parameter (noting doPost cannot read headers), deduplicates by update_id, authorizes commands by stored chat id, answers quickly, checks getWebhookInfo, and never logs the token URL.",
+      "files": []
+    }
+  ]
+}

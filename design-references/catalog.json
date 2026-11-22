@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "updated": "2026-11-23",
+  "styles": [
+    {
+      "id": "pola-dashboard-admin",
+      "nama": "Pola: Dashboard admin data Sheets",
+      "ringkas": "Sidebar, kartu KPI, tabel dengan filter dan pencarian, panel detail. Rapi untuk data yang tumbuh setiap hari.",
+      "kata_kunci": [
+        "dashboard",
+        "admin",
+        "rekap",
+        "laporan",
+        "tabel",
+        "data",
+        "sheets",
+        "inventaris",
+        "stok",
+        "gudang",
+        "keuangan",
+        "hrm",
+        "monitoring",
+        "kpi"
+      ],
+      "cocok": [
+        "admin panel sistem sekolah, toko, gudang",
+        "rekap absensi, keuangan, stok",
+        "monitoring data dari Google Sheets"
+      ],
+      "hindari": [
+        "halaman promosi",
+        "aplikasi yang dipakai sambil berdiri di HP"
+      ],
+      "ciri": [
+        "sidebar kiri + top bar dengan pencarian",
+        "4 kartu KPI di atas dengan perubahan dibanding periode lalu",
+        "tabel dengan filter chip, urut kolom, paginasi di server",
+        "panel detail geser dari kanan",
+        "badge status berwarna konsisten"
+      ],
+      "warna": "Netral (slate/zinc) + 1 aksen; hijau/kuning/merah hanya untuk status.",
+      "tipografi": "Inter atau Plus Jakarta Sans; angka tabular untuk kolom angka.",
+      "animasi": "Skeleton saat memuat, angka KPI count-up 600ms sekali, panel detail slide 200ms, baris baru highlight singkat.",
+      "cara_bangun": {
+        "appscript": "Tailwind (CDN untuk prototipe, CSS terkompilasi untuk produksi) + komponen Flowbite/HyperUI. Data dipaginasi di server (getValues sekali, kirim 50 baris). Animasi CSS + Motion `animate` untuk count-up. Lihat apps-script-ui-ux dan apps-script-motion.",
+        "monorepo": "Next.js + shadcn/ui Blocks (sidebar, data table) + chart shadcn; skeleton dari loading.tsx; panel detail dengan Sheet; Motion untuk count-up."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Komponen Tailwind gratis: tabel, sidebar, drawer, badge"
+        },
+        {
+          "nama": "HyperUI",
+          "url": "https://www.hyperui.dev",
+          "catatan": "Potongan HTML Tailwind siap salin"
+        }
+      ],
+      "contoh": [
+        {
+          "nama": "Tremor",
+          "url": "https://www.tremor.so",
+          "catatan": "Contoh dashboard analitik yang rapi (React; ambil polanya)"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: admin dashboard",
+          "url": "https://dribbble.com/search/admin-dashboard"
+        },
+        {
+          "nama": "SaaSFrame",
+          "url": "https://www.saasframe.io"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-kasir",
+      "nama": "Pola: Kasir / POS",
+      "ringkas": "Layar kasir cepat: grid produk, keranjang di samping, tombol besar, struk. Dibuat untuk dipakai berjam-jam.",
+      "kata_kunci": [
+        "kasir",
+        "pos",
+        "point of sale",
+        "toko",
+        "warung",
+        "kelontong",
+        "kafe",
+        "resto",
+        "penjualan",
+        "struk",
+        "transaksi",
+        "keranjang"
+      ],
+      "cocok": [
+        "toko kelontong, kafe, kantin pondok",
+        "kasir di tablet atau laptop"
+      ],
+      "hindari": [
+        "laporan analitik mendalam (pisahkan ke dashboard admin)"
+      ],
+      "ciri": [
+        "grid produk dengan foto kecil dan harga besar",
+        "keranjang tetap terlihat di kanan (tablet) atau sheet bawah (HP)",
+        "pencarian + kategori chip",
+        "tombol bayar besar, numpad untuk nominal",
+        "struk siap cetak/PDF"
+      ],
+      "warna": "Latar terang, aksen hijau atau biru untuk aksi bayar; kontras tinggi.",
+      "tipografi": "Angka besar dan tebal untuk total; Inter/Manrope.",
+      "animasi": "Produk 'terbang' kecil ke keranjang (150ms), badge jumlah memantul ringan, toast transaksi berhasil. Tanpa animasi yang memperlambat kasir.",
+      "cara_bangun": {
+        "appscript": "Data produk dimuat sekali dan disimpan di memori klien; transaksi ditulis satu batch dengan LockService. Struk dengan apps-script-documents. Animasi dengan Motion `animate` atau CSS transition.",
+        "monorepo": "Next.js + shadcn/ui; keranjang di Sheet/Drawer; state keranjang di klien (Zustand atau useReducer); Motion layout untuk item keranjang; transaksi lewat server action dengan transaksi database."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Card, drawer, modal untuk keranjang"
+        },
+        {
+          "nama": "daisyUI",
+          "url": "https://daisyui.com",
+          "catatan": "Komponen Tailwind berbasis class, cepat untuk prototipe"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: POS system",
+          "url": "https://dribbble.com/search/pos-system"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-absensi-mobile",
+      "nama": "Pola: Absensi & input lapangan di HP",
+      "ringkas": "Satu tangan, satu ketukan: daftar nama dengan chip status, navigasi bawah, simpan sekali untuk semua.",
+      "kata_kunci": [
+        "absensi",
+        "kehadiran",
+        "presensi",
+        "santri",
+        "siswa",
+        "guru",
+        "ustadz",
+        "halaqah",
+        "kelas",
+        "hp",
+        "mobile",
+        "lapangan",
+        "setoran",
+        "hafalan"
+      ],
+      "cocok": [
+        "absensi kelas/halaqah",
+        "setoran hafalan, catatan pelanggaran, input harian petugas"
+      ],
+      "hindari": [
+        "tabel lebar dengan banyak kolom"
+      ],
+      "ciri": [
+        "header kelas + tanggal yang bisa diganti",
+        "daftar nama dengan chip Hadir/Izin/Sakit/Alpa (satu ketukan)",
+        "tombol 'Simpan semua' tetap di bawah",
+        "ringkasan jumlah per status",
+        "navigasi bawah 3–4 menu"
+      ],
+      "warna": "Cerah dan kontras tinggi (dipakai di luar ruangan); status: hijau, biru, kuning, merah.",
+      "tipografi": "16px minimum; Plus Jakarta Sans atau Inter.",
+      "animasi": "Chip berganti warna 120ms, ringkasan angka berubah halus, sheet konfirmasi naik dari bawah, feedback sukses singkat.",
+      "cara_bangun": {
+        "appscript": "Satu panggilan google.script.run untuk memuat daftar, satu untuk menyimpan batch. Tailwind + Motion `press`/`animate` untuk feedback sentuh. Login dengan apps-script-auth.",
+        "monorepo": "Next.js mobile-first, bottom nav, ToggleGroup shadcn untuk status; simpan batch lewat server action; Motion whileTap untuk feedback."
+      },
+      "pustaka": [
+        {
+          "nama": "Mobbin",
+          "url": "https://mobbin.com",
+          "catatan": "Pola layar aplikasi mobile sungguhan"
+        },
+        {
+          "nama": "HyperUI",
+          "url": "https://www.hyperui.dev",
+          "catatan": "Komponen list, badge, bottom bar"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: attendance app",
+          "url": "https://dribbble.com/search/attendance-app"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-form-bertahap",
+      "nama": "Pola: Form pendaftaran bertahap",
+      "ringkas": "Form panjang dipecah jadi langkah pendek dengan progress, validasi langsung, dan halaman tinjau sebelum kirim.",
+      "kata_kunci": [
+        "form",
+        "formulir",
+        "pendaftaran",
+        "registrasi",
+        "ppdb",
+        "santri baru",
+        "siswa baru",
+        "lamaran",
+        "survei",
+        "wizard",
+        "langkah",
+        "upload berkas"
+      ],
+      "cocok": [
+        "PPDB / pendaftaran santri baru",
+        "lamaran kerja, pendaftaran event, survei panjang"
+      ],
+      "hindari": [
+        "form 3–4 field (cukup satu halaman)"
+      ],
+      "ciri": [
+        "stepper di atas (1 Data diri → 2 Orang tua → 3 Berkas → 4 Tinjau)",
+        "satu topik per langkah, maksimal ~6 field",
+        "validasi saat field ditinggalkan, pesan manusiawi",
+        "draf tersimpan otomatis",
+        "halaman tinjau + nomor pendaftaran setelah kirim"
+      ],
+      "warna": "Tenang dan tepercaya; aksen untuk langkah aktif.",
+      "tipografi": "Label jelas 14–16px; Inter/Source Sans 3.",
+      "animasi": "Langkah bergeser horizontal 250ms, progress bar mengisi, centang hijau saat langkah selesai.",
+      "cara_bangun": {
+        "appscript": "Validasi di klien untuk kenyamanan dan ulangi di server. Upload berkas ke Drive dengan batas ukuran dan tipe. Nomor pendaftaran dibuat di server dengan LockService. Transisi dengan CSS atau Motion.",
+        "monorepo": "Next.js + react-hook-form + zod per langkah; stepper dengan Motion AnimatePresence; draf di localStorage; upload ke object storage dengan signed URL."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Stepper, input, file upload bergaya Tailwind"
+        },
+        {
+          "nama": "Preline",
+          "url": "https://preline.co",
+          "catatan": "Komponen form dan stepper Tailwind"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: multi-step form",
+          "url": "https://dribbble.com/search/multi-step-form"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-lms-kuis",
+      "nama": "Pola: Belajar, kuis & gamifikasi",
+      "ringkas": "Materi per modul, kuis satu soal per layar, progress dan lencana yang membuat santri/siswa semangat.",
+      "kata_kunci": [
+        "lms",
+        "belajar",
+        "kuis",
+        "quiz",
+        "ujian",
+        "soal",
+        "nilai",
+        "modul",
+        "materi",
+        "gamifikasi",
+        "lencana",
+        "poin",
+        "hafalan",
+        "tpq"
+      ],
+      "cocok": [
+        "LMS sekolah/pesantren",
+        "kuis harian, latihan soal, tryout"
+      ],
+      "hindari": [
+        "ujian resmi berisiko tinggi tanpa pengawasan (Apps Script tidak bisa mencegah kecurangan sepenuhnya)"
+      ],
+      "ciri": [
+        "kartu modul dengan progress",
+        "kuis satu soal per layar, pilihan jawaban besar",
+        "umpan balik benar/salah langsung",
+        "lencana dan streak",
+        "rekap nilai untuk guru"
+      ],
+      "warna": "Cerah dan ramah (hijau, kuning, biru) di latar putih lembut.",
+      "tipografi": "Sans bulat: Nunito atau Fredoka untuk judul, Inter untuk isi.",
+      "animasi": "Jawaban benar memantul ringan + konfeti kecil, salah bergetar 200ms, progress bar mengisi, transisi soal geser. Hormati reduced-motion.",
+      "cara_bangun": {
+        "appscript": "Kunci jawaban hanya di server; klien menerima soal tanpa kunci. Nilai dihitung di server. Animasi dengan Motion (`animate`, `spring`) atau GSAP untuk momen hadiah.",
+        "monorepo": "Next.js; soal dan kunci hanya di server; kartu soal dengan Motion AnimatePresence; spring dan confetti untuk jawaban benar."
+      },
+      "pustaka": [
+        {
+          "nama": "Motion",
+          "url": "https://motion.dev",
+          "catatan": "Animasi spring untuk umpan balik jawaban"
+        },
+        {
+          "nama": "Uiverse",
+          "url": "https://uiverse.io",
+          "catatan": "Inspirasi tombol dan kartu interaktif (cek lisensi tiap elemen)"
+        }
+      ],
+      "contoh": [
+        {
+          "nama": "Duolingo",
+          "url": "https://www.duolingo.com",
+          "catatan": "Gamifikasi belajar"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: quiz app",
+          "url": "https://dribbble.com/search/quiz-app"
+        },
+        {
+          "nama": "Dribbble: LMS dashboard",
+          "url": "https://dribbble.com/search/lms-dashboard"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-portal-lembaga",
+      "nama": "Pola: Website profil sekolah / pesantren / lembaga",
+      "ringkas": "Halaman profil yang hidup: hero kuat, program unggulan dalam bento, berita, galeri, dan ajakan mendaftar.",
+      "kata_kunci": [
+        "website",
+        "profil",
+        "sekolah",
+        "pesantren",
+        "madrasah",
+        "yayasan",
+        "lembaga",
+        "masjid",
+        "komunitas",
+        "berita",
+        "galeri",
+        "landing",
+        "company profile"
+      ],
+      "cocok": [
+        "website profil sekolah, pesantren, yayasan, masjid",
+        "halaman informasi PPDB"
+      ],
+      "hindari": [
+        "sistem kerja harian (pakai pola dashboard)"
+      ],
+      "ciri": [
+        "hero foto penuh + tagline + tombol daftar",
+        "program unggulan dalam bento grid",
+        "angka prestasi (santri, alumni, guru)",
+        "berita dari Sheets",
+        "galeri dan peta lokasi"
+      ],
+      "warna": "Hijau tua/biru tua + krem; aksen emas lembut untuk nuansa lembaga.",
+      "tipografi": "Serif untuk judul (Fraunces/Playfair Display), sans untuk isi.",
+      "animasi": "Reveal saat scroll (GSAP ScrollTrigger atau Motion `inView`), angka prestasi count-up, parallax ringan pada hero. Di sini animasi boleh lebih ekspresif.",
+      "cara_bangun": {
+        "appscript": "Konten (berita, program) dari Sheets agar admin bisa mengubah tanpa kode. GSAP + ScrollTrigger dari CDN dengan versi terkunci. Gambar dari Drive/CDN yang dikompres.",
+        "monorepo": "Next.js + next/image; konten dari CMS/database; GSAP ScrollTrigger + SplitText lewat @gsap/react; Lenis di layout marketing."
+      },
+      "pustaka": [
+        {
+          "nama": "GSAP showcase",
+          "url": "https://gsap.com/showcase",
+          "catatan": "Contoh animasi scroll situs nyata"
+        },
+        {
+          "nama": "Bento Grids",
+          "url": "https://bentogrids.com",
+          "catatan": "Inspirasi bento untuk program unggulan"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: school website",
+          "url": "https://dribbble.com/search/school-website"
+        },
+        {
+          "nama": "Land-book",
+          "url": "https://land-book.com"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-katalog-order",
+      "nama": "Pola: Katalog produk + order (WhatsApp/checkout)",
+      "ringkas": "Etalase produk yang menggoda: filter kategori, kartu foto besar, keranjang, lalu kirim pesanan ke WhatsApp atau sheet.",
+      "kata_kunci": [
+        "katalog",
+        "produk",
+        "toko online",
+        "olshop",
+        "order",
+        "pesan",
+        "pemesanan",
+        "whatsapp",
+        "menu",
+        "makanan",
+        "umkm",
+        "jualan",
+        "keranjang"
+      ],
+      "cocok": [
+        "UMKM, katering, toko pondok, menu kafe",
+        "pre-order dan pemesanan sederhana"
+      ],
+      "hindari": [
+        "marketplace besar dengan pembayaran otomatis dan ribuan SKU (pertimbangkan Monorepo)"
+      ],
+      "ciri": [
+        "chip kategori di atas",
+        "kartu produk dengan foto besar, harga, tombol tambah",
+        "keranjang mengambang dengan jumlah",
+        "checkout: nama, alamat, catatan",
+        "ringkasan pesanan ke WhatsApp + tersimpan di sheet"
+      ],
+      "warna": "Hangat dan menggugah (oranye, merah bata) atau sesuai brand; latar terang.",
+      "tipografi": "Sans ramah: Poppins/DM Sans; harga tebal.",
+      "animasi": "Kartu muncul bertahap (stagger 40ms), tombol tambah memantul, keranjang bergetar halus saat bertambah, sheet checkout naik.",
+      "cara_bangun": {
+        "appscript": "Produk dari Sheets dengan cache singkat (CacheService). Pesanan ditulis dengan LockService dan nomor unik. Link WhatsApp memakai teks yang di-encode. Animasi Motion `stagger`.",
+        "monorepo": "Next.js; daftar produk dari database dengan cache; grid kartu dengan Motion stagger; checkout server action; link WhatsApp terenkode."
+      },
+      "pustaka": [
+        {
+          "nama": "daisyUI",
+          "url": "https://daisyui.com",
+          "catatan": "Card, badge, drawer siap pakai"
+        },
+        {
+          "nama": "HyperUI",
+          "url": "https://www.hyperui.dev",
+          "catatan": "Komponen e-commerce Tailwind"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: food ordering app",
+          "url": "https://dribbble.com/search/food-ordering-app"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-booking",
+      "nama": "Pola: Booking & jadwal",
+      "ringkas": "Pilih layanan, tanggal, dan jam yang masih kosong; konfirmasi jelas; pengingat otomatis.",
+      "kata_kunci": [
+        "booking",
+        "reservasi",
+        "jadwal",
+        "janji temu",
+        "antrian",
+        "klinik",
+        "konsultasi",
+        "sewa",
+        "ruangan",
+        "lapangan",
+        "kalender",
+        "slot"
+      ],
+      "cocok": [
+        "reservasi ruangan/lapangan, antrean klinik, jadwal konsultasi"
+      ],
+      "hindari": [
+        "sistem tiket berkapasitas sangat besar dengan pembayaran instan"
+      ],
+      "ciri": [
+        "langkah: layanan → tanggal → jam → data diri",
+        "kalender dengan hari penuh dinonaktifkan",
+        "slot jam berbentuk chip",
+        "kartu konfirmasi + tambah ke Google Calendar",
+        "batal/ubah lewat link aman"
+      ],
+      "warna": "Tenang dan bersih; aksen biru/teal.",
+      "tipografi": "Inter/Source Sans 3; jam dan tanggal besar.",
+      "animasi": "Slot terpilih membesar halus, transisi antar langkah 200ms, centang konfirmasi.",
+      "cara_bangun": {
+        "appscript": "Ketersediaan dihitung di server dan dikunci dengan LockService saat booking agar tidak dobel. CalendarApp untuk acara, apps-script-notifications untuk pengingat.",
+        "monorepo": "Next.js + Calendar shadcn; slot dikunci dengan transaksi database (unique constraint); pengingat lewat email transaksional."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Datepicker dan komponen form Tailwind"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: booking app",
+          "url": "https://dribbble.com/search/booking-app"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-dokumen-cetak",
+      "nama": "Pola: Invoice, rapor & dokumen cetak",
+      "ringkas": "Pratinjau dokumen yang rapi di layar dan sama persis saat dicetak atau jadi PDF.",
+      "kata_kunci": [
+        "invoice",
+        "faktur",
+        "kwitansi",
+        "struk",
+        "rapor",
+        "sertifikat",
+        "surat",
+        "cetak",
+        "print",
+        "pdf",
+        "laporan",
+        "tagihan"
+      ],
+      "cocok": [
+        "invoice dan kwitansi",
+        "rapor, sertifikat, surat keterangan"
+      ],
+      "hindari": [
+        "dokumen yang harus diedit bebas oleh banyak orang (pakai Google Docs langsung)"
+      ],
+      "ciri": [
+        "kertas putih di tengah dengan bayangan halus",
+        "kop/logo, tabel item, total tegas",
+        "tombol Unduh PDF dan Cetak",
+        "status (Lunas/Belum) sebagai stempel"
+      ],
+      "warna": "Hitam di putih + 1 warna brand; stempel hijau/merah.",
+      "tipografi": "Serif atau sans formal; angka tabular.",
+      "animasi": "Minim: fade pratinjau, progress saat membuat PDF.",
+      "cara_bangun": {
+        "appscript": "Template Docs/Slides → PDF dengan apps-script-documents; pratinjau HTML memakai @media print agar hasil cetak rapi.",
+        "monorepo": "Next.js route yang merender dokumen + CSS @media print; PDF di server (mis. headless browser atau library PDF) bila perlu unduhan."
+      },
+      "pustaka": [
+        {
+          "nama": "Tailwind Plus",
+          "url": "https://tailwindcss.com/plus",
+          "catatan": "Contoh layout invoice dan dokumen (berbayar; ambil polanya)"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: invoice app",
+          "url": "https://dribbble.com/search/invoice-app"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-landing-animasi",
+      "nama": "Pola: Landing page promosi beranimasi",
+      "ringkas": "Halaman promosi produk/acara yang memukau: teks muncul per baris, elemen bergerak saat scroll, CTA jelas.",
+      "kata_kunci": [
+        "landing",
+        "promosi",
+        "promo",
+        "launching",
+        "event",
+        "acara",
+        "webinar",
+        "kelas online",
+        "produk digital",
+        "animasi",
+        "scroll",
+        "keren",
+        "wow"
+      ],
+      "cocok": [
+        "promosi kelas, webinar, produk digital, event",
+        "halaman penjualan satu halaman"
+      ],
+      "hindari": [
+        "aplikasi kerja harian (animasi berat mengganggu)"
+      ],
+      "ciri": [
+        "hero dengan judul besar yang muncul per baris",
+        "bagian fitur yang muncul saat scroll",
+        "testimoni, harga, FAQ",
+        "CTA tetap terlihat di HP"
+      ],
+      "warna": "Sesuai brand; kontras tinggi untuk CTA.",
+      "tipografi": "Display tebal untuk judul (Space Grotesk, Clash-like sans), Inter untuk isi.",
+      "animasi": "GSAP SplitText untuk judul, ScrollTrigger untuk reveal dan pin ringan, Lenis untuk scroll halus bila halaman panjang. Matikan efek besar saat reduced-motion.",
+      "cara_bangun": {
+        "appscript": "Halaman statis dari HtmlService dengan GSAP/Lenis dari CDN (versi terkunci). Form minat menulis ke Sheets. Uji di HP kelas menengah.",
+        "monorepo": "Next.js + GSAP (@gsap/react, ScrollTrigger, SplitText) + Lenis; komponen animasi Magic UI/Aceternity bila cocok; ukur Lighthouse mobile."
+      },
+      "pustaka": [
+        {
+          "nama": "GSAP showcase",
+          "url": "https://gsap.com/showcase",
+          "catatan": "Situs nyata dengan animasi GSAP"
+        },
+        {
+          "nama": "Lenis",
+          "url": "https://lenis.darkroom.engineering",
+          "catatan": "Smooth scroll ringan"
+        },
+        {
+          "nama": "Motion",
+          "url": "https://motion.dev",
+          "catatan": "Animasi scroll dan spring"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: landing page animation",
+          "url": "https://dribbble.com/search/landing-page-animation"
+        },
+        {
+          "nama": "Godly",
+          "url": "https://godly.website"
+        }
+      ],
+      "gambar": []
+    }
+  ]
+}

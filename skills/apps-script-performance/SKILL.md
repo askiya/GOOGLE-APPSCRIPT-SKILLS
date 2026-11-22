@@ -56,3 +56,7 @@ Return the bottleneck evidence, prioritized changes, code modifications, before/
 ## Reference
 
 Read [references/performance-playbook.md](references/performance-playbook.md) for patterns and measurement fields.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse merekomendasikan N optimasi: … Terapkan sekarang?"

@@ -65,3 +65,7 @@ Return domain objects rather than raw row arrays outside the repository layer.
 ## Reference
 
 Read [references/sheets-patterns.md](references/sheets-patterns.md) for schema and locking patterns.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse membagi pekerjaan menjadi N tugas. Mulai dari tugas 1?" when it completes the architecture phase.

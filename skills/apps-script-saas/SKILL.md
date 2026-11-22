@@ -46,3 +46,7 @@ Return the tenant model, authorization matrix, storage decision, repository rule
 ## Reference
 
 Read [references/tenant-isolation.md](references/tenant-isolation.md) for detailed controls.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse merekomendasikan model tenant <model>, karena … Setuju?"

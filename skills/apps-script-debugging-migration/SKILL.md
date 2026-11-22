@@ -54,3 +54,7 @@ Return reproduction/context, evidence, ranked hypotheses, confirmed root cause, 
 ## Reference
 
 Read [references/diagnostic-runbook.md](references/diagnostic-runbook.md) for targeted checks.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse menemukan penyebabnya: … Perbaiki sekarang?" and show the evidence (log, error, reproduction).

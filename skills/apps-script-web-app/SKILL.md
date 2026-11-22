@@ -73,3 +73,7 @@ Use `apps-script-ui-ux` for visual and accessibility depth, `apps-script-securit
 ## Reference
 
 Read [references/web-app-patterns.md](references/web-app-patterns.md) for implementation patterns and review checks.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse menyelesaikan tugas N (<nama>). Bukti: <hasil uji>. Lanjut ke tugas berikutnya?"

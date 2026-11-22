@@ -2,7 +2,7 @@
 
 # Google Apps Script Skills
 
-A production-focused collection of **16 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
+A production-focused collection of **22 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
 
 [Bahasa Indonesia](README.md) · [Implementation guide](docs/IMPLEMENTATION-GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
@@ -10,13 +10,19 @@ A production-focused collection of **16 modular agent skills** for researching v
 
 | Skill | Purpose |
 | --- | --- |
+| [`apps-script-builder`](skills/apps-script-builder/) | **Start here for new projects.** The Santriverse seven-phase flow (PRD, UI/UX, architecture, build, security, tests, deploy) with one gate per phase, matching `santriverse-builder` in the Monorepo pack. |
+| [`apps-script-prd`](skills/apps-script-prd/) | One-page PRD: roles, MVP features, sheet inventory, and platform-fit notes. |
 | [`apps-script-architect`](skills/apps-script-architect/) | Requirements, boundaries, data flow, quotas, structure, and implementation plans. |
 | [`apps-script-web-app`](skills/apps-script-web-app/) | HTML Service, web apps, ContentService endpoints, and `google.script.run`. |
 | [`apps-script-sheets-data-layer`](skills/apps-script-sheets-data-layer/) | Schemas, repositories, batch I/O, locking, indexes, and migrations in Sheets. |
 | [`apps-script-automation`](skills/apps-script-automation/) | Triggers, scheduled/event workflows, queues, retries, and idempotency. |
 | [`apps-script-design-research`](skills/apps-script-design-research/) | Safe Dribbble inspiration research translated into original, implementation-ready UI briefs. |
 | [`apps-script-ui-ux`](skills/apps-script-ui-ux/) | Responsive, accessible, fast HTML Service experiences. |
+| [`apps-script-motion`](skills/apps-script-motion/) | Modern UI with Tailwind v4 and animation via Motion (vanilla Framer Motion), GSAP ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, and an optional single-file React + Framer Motion build. |
 | [`apps-script-pwa`](skills/apps-script-pwa/) | PWA feasibility, installability, offline design, and hosting boundaries. |
+| [`apps-script-auth`](skills/apps-script-auth/) | Login, sessions, roles, and server-checked ownership rules. |
+| [`apps-script-documents`](skills/apps-script-documents/) | Invoices, report cards, certificates, and letters as PDFs from Docs/Slides templates. |
+| [`apps-script-notifications`](skills/apps-script-notifications/) | Email, Telegram, and WhatsApp notifications with an outbox, retries, and quota checks. |
 | [`apps-script-security`](skills/apps-script-security/) | Threat modeling, auth, authorization, scopes, secrets, validation, and abuse controls. |
 | [`apps-script-performance`](skills/apps-script-performance/) | Batching, caching, pagination, continuation, and quota-aware optimization. |
 | [`apps-script-testing`](skills/apps-script-testing/) | Unit/integration tests, fakes, fixtures, smoke tests, and release gates. |
@@ -76,7 +82,7 @@ cp -r /path/to/GOOGLE-APPSCRIPT-SKILLS/skills/* .agents/skills/
 
 **Option 3 — Open this repo as workspace (easiest):**
 
-Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 16 skills are discovered automatically.
+Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 22 skills are discovered automatically.
 
 Verify installation — Antigravity lists available skills at the start of each conversation.
 

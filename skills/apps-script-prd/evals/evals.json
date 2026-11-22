@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-prd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Saya mau bikin aplikasi kasir untuk toko kelontong saya pakai Google Sheets. Buatkan PRD-nya.",
+      "expected_output": "At most five focused questions (roles, MVP actions, data volume, device, login model), then a one-page PRD.md with roles table, MVP features with done criteria, sheet inventory, platform-fit notes, assumptions, out of scope, and a gate question before architecture.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Write requirements for a public registration app for 20,000 participants with online payment, built on Apps Script and Sheets.",
+      "expected_output": "A PRD that flags platform-fit risks (volume, concurrent writes, public sign-up, payment verification) in plain language, recommends auth/security skills or a hybrid stack, and stops for approval instead of jumping into code.",
+      "files": []
+    }
+  ]
+}

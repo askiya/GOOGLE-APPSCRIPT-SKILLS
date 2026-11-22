@@ -48,3 +48,7 @@ Return project layout, ignore/config guidance, manifest review, commands, CI che
 ## Reference
 
 Read [references/release-checklist.md](references/release-checklist.md) before any release recommendation.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, follow the `apps-script-builder` flow: present recommendations as "Santriverse merekomendasikan …, karena …", report findings as numbered items with risk or impact in plain Indonesian, and close the step with "Santriverse siap membantu deploy. Checklist rilis sudah lolos: <ringkas>. Lanjut deploy?" Never deploy without that explicit yes.

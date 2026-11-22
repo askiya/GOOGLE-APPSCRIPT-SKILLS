@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Builder (Santriverse)"
+  short_description: "Santriverse flow for new Apps Script apps: PRD to deploy, one gate per phase"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $apps-script-builder to start this new Apps Script app with the Santriverse flow."
+policy:
+  allow_implicit_invocation: true

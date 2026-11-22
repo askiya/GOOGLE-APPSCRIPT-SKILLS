@@ -64,8 +64,12 @@ Do not generate the full application unless the user also requests implementatio
 
 ## Handoff
 
-Route implementation to the narrowest skills: `apps-script-sheets-data-layer`, `apps-script-web-app`, `apps-script-automation`, `apps-script-security`, `apps-script-testing`, or `apps-script-clasp-deployment`.
+Start from an approved `PRD.md` (see `apps-script-prd`). Route implementation to the narrowest skills: `apps-script-sheets-data-layer`, `apps-script-web-app`, `apps-script-auth`, `apps-script-documents`, `apps-script-notifications`, `apps-script-automation`, `apps-script-security`, `apps-script-testing`, or `apps-script-clasp-deployment`.
 
 ## Reference
 
 Read [references/architecture-checklist.md](references/architecture-checklist.md) for a detailed production review.
+
+## Santriverse delivery
+
+Inside Santriverse/SantriHub, present key decisions as "Santriverse merekomendasikan …, karena …" and finish with the task list and "Santriverse membagi pekerjaan menjadi N tugas. Mulai dari tugas 1?"

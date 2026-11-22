@@ -6,6 +6,15 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Added
 
+- `apps-script-motion` for Tailwind v4 design systems and animation with Motion, GSAP (ScrollTrigger, SplitText), View Transitions, auto-animate, Lenis, and single-file React + Framer Motion builds; recipes verified in a browser.
+- `design-references/catalog.json`: ten Apps Script app patterns with build notes, component and animation libraries, and verified reference links for `hub_referensi`.
+- `apps-script-builder`, the Santriverse opening skill: the same seven gated phases and voice as `santriverse-builder`, with Apps Script specifics.
+- A "Santriverse delivery" section with the matching phase gate in every skill.
+- `apps-script-prd` for one-page, decision-ready PRDs before architecture.
+- `apps-script-auth` for login, sessions, roles, ownership rules, rate limiting, and password reset.
+- `apps-script-documents` for Docs/Slides template documents, PDF export, and checkpointed bulk generation.
+- `apps-script-notifications` for email, Telegram, and WhatsApp notifications with an outbox, retries, and deduplication.
+- Santriverse delivery guidance ("Santriverse merekomendasikan …") in architect, design research, UI/UX, security, and the new skills; design research starts from the `hub_referensi` catalog when available.
 - `apps-script-design-research` for attributable Dribbble inspiration research and original, implementation-ready UI briefs.
 - Dribbble connection guidance covering public search, OAuth boundaries, content rights, and anti-scraping safeguards.
 - Apps Script-specific UI craft, hardening, motion, and third-party source-compatibility playbooks.
