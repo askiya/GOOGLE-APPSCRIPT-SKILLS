@@ -1,6 +1,6 @@
 ---
 name: apps-script-performance
-description: Diagnose and optimize slow, quota-heavy, or timeout-prone Google Apps Script code. Use for Sheets batching, reducing service calls, caching, pagination, chunking, continuation triggers, lock contention, UrlFetch batching, UI latency, memory, and capacity planning. Do not optimize from intuition alone; measure the current flow and preserve correctness, authorization, and idempotency.
+description: Diagnose and optimize slow, quota-heavy, or timeout-prone Google Apps Script code for both HTML Service and decoupled REST web apps. Covers Sheets batching, contiguous-row updates, CacheX chunking past the 100KB CacheService limit, versioned cache invalidation, Lease Cache instead of long LockService holds, SWR + 1-call bootstrap/batch (Instant UX PRO), idempotent reqId writes, continuation triggers, UrlFetch batching, and measured before/after capacity planning. Do not optimize from intuition alone; measure first and preserve correctness and Data Suci.
 ---
 
 # Apps Script Performance
@@ -49,13 +49,23 @@ Prefer, in order:
 - Do not hardcode quota numbers; verify the current official quota page.
 - Do not report improvement from toy data only when production scale is the problem.
 
+## High-scale production patterns (500+ active users)
+
+When optimizing a live app or building decoupled REST UX, consult [references/scale-turbo-and-instant-ux.md](references/scale-turbo-and-instant-ux.md):
+
+- **Data Suci:** optimize read/write mechanics without altering sheet schemas or breaking existing `/exec` contracts.
+- **CacheX chunking & versioned invalidation:** split payloads >50 KB into `__chunks:N` to bypass the 100 KB `CacheService` cap and invalidate via `ver_global` / `ver_u_<email>`.
+- **Lease Cache over long LockService:** never hold `LockService` during email/WA blasts or network I/O; use short-lived cache leases and contiguous row writes.
+- **Instant UX PRO (REST):** combine login + initial bootstrap into 1 call, serve SWR `localStorage` cache (0 ms perceived load), keep read paths write-free, and require `reqId` idempotency keys on retries.
+
 ## Required output
 
 Return the bottleneck evidence, prioritized changes, code modifications, before/after metrics, quota/capacity notes, tests, and residual risks.
 
-## Reference
+## References
 
-Read [references/performance-playbook.md](references/performance-playbook.md) for patterns and measurement fields.
+- [references/performance-playbook.md](references/performance-playbook.md) — profiling methodology, measurement fields, and core batching/caching rules.
+- [references/scale-turbo-and-instant-ux.md](references/scale-turbo-and-instant-ux.md) — Scale Turbo patterns (500+ users, Data Suci, CacheX chunking, Lease Cache, contiguous writes) and 10 Instant UX PRO principles for decoupled REST web apps.
 
 ## Santriverse delivery
 

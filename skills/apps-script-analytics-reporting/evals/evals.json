@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-analytics-reporting",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Dashboard laporan keuangan kasir GAS kami punya 18.000 baris transaksi dan sekarang butuh 9 detik setiap kali Owner membuka grafik omzet bulanan dan ingin tombol export Excel multi-sheet.",
+      "expected_output": "Strategi pre-computed summary sheet (Rekap_Harian) + cache berversi agar dashboard membaca ratusan baris rekap saja (1 round-trip payload ringkas <50KB), grafik Chart.js lazy-loaded dengan update/destroy yang benar, zona waktu Asia/Jakarta, serta ekspor Excel (.xlsx) multi-sheet di browser memakai SheetJS dengan sanitasi anti formula injection.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Buat halaman rekap absensi dan tunggakan SPP per kelas dengan filter rentang tanggal, grafik responsif di HP, serta tombol cetak PDF laporan A4 landscape yang rapi.",
+      "expected_output": "1 endpoint laporan.ringkasan yang memaksa filter unit/peran di server (RBAC), 4 kartu KPI + horizontal bar/line chart responsif yang menghormati tema dark/light, serta CSS @media print A4 landscape dengan header tabel berulang (thead display: table-header-group), kop lembaga, periode filter, dan blok tanda tangan.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Grafik di web app GAS kami terus berkedip dan browser jadi berat setiap kali admin mengganti filter tanggal, lalu transaksi jam 23:30 WIB malah masuk ke laporan esok harinya.",
+      "expected_output": "Diagnosis 2 bug: (1) instance Chart.js dibuat ulang tanpa destroy()/update() pada canvas yang sama; (2) pengelompokan tanggal memakai UTC/ISO mentah alih-alih Utilities.formatDate(..., 'Asia/Jakarta', 'yyyy-MM-dd'), beserta kode perbaikannya.",
+      "files": []
+    }
+  ]
+}

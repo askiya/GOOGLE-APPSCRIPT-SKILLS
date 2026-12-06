@@ -29,6 +29,18 @@ Create a layered test strategy that keeps domain logic fast and deterministic wh
 8. Make CI deterministic; quarantine or clearly label platform-dependent checks.
 9. Record coverage by behavior, not only line percentage.
 
+## TDD Iron Law & Verification-Before-Completion
+
+For pure Apps Script domain logic extracted into testable modules (validation, billing/discount math, Haversine GPS, directive parsers, CSV sanitization, HMAC helpers):
+
+1. **RED:** write a minimal failing test for the exact behavior or bug first.
+2. **Verify RED:** run the test runner and confirm it fails for the expected reason.
+3. **GREEN:** write the smallest implementation that makes the test pass.
+4. **Verify GREEN:** re-run the test suite and confirm zero regressions.
+5. **REFACTOR:** clean up duplication while keeping all tests green.
+
+**Verification-Before-Completion Gate:** never claim a task is "done", "fixed", "working", or "safe" from memory or intention. Always run fresh verification commands on the final code (`npm test`, `audit-html.mjs --strict`, `audit-gs.mjs --strict`, or deployment smoke tests) and cite the actual observed output (pass/fail counts and remaining platform checks).
+
 ## Minimum behavior matrix
 
 - Happy path and boundary values.

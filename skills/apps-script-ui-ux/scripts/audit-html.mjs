@@ -149,6 +149,66 @@ export function auditSource(source, file = '<memory>') {
     addFinding(findings, source, file, match.index, 'client-secret', 'P1', 'Possible credential literal found in client HTML; move secrets to Script Properties or an approved secret manager.');
   }
 
+  // UI/UX Anti-AI-Slop & Mobile checks
+  const visibleMarkup = source
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, m => ' '.repeat(m.length))
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, m => ' '.repeat(m.length));
+
+  const mockLeakPattern = /\b(?:MOCKED\s+PREVIEW|DEMO\s+MODE|DEMO\s+ACCOUNT|AKUN\s+DEMO|DUMMY\s+LOGIN)\b/gi;
+  for (const match of visibleMarkup.matchAll(mockLeakPattern)) {
+    addFinding(findings, source, file, match.index, 'ui-mock-leak', 'P1', 'Remove mock/demo preview banners or dummy credentials from production UI markup.', match[0]);
+  }
+
+  const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+  for (const match of visibleMarkup.matchAll(/<(button|a)\b[^>]*>([\s\S]*?)<\/\1\s*>/gi)) {
+    const labelText = stripMarkup(match[2]);
+    if (emojiRe.test(labelText)) {
+      addFinding(findings, source, file, match.index, 'ui-emoji-icon', 'P2', 'Avoid raw emoji as UI icons in buttons or navigation links; use a consistent SVG icon set (e.g., Lucide/Heroicons).', labelText);
+    }
+  }
+
+  const bottomNavMatch = source.match(/bottom-nav[\s\S]{0,240}position\s*:\s*fixed|position\s*:\s*fixed[\s\S]{0,160}bottom\s*:\s*0(?:\s|;|px)/i);
+  if (bottomNavMatch && /nav|tabbar|bottom-bar|bottom-nav/i.test(source) && !/safe-area-inset-bottom/i.test(source)) {
+    addFinding(findings, source, file, bottomNavMatch.index || 0, 'ui-mobile-safe-area', 'P2', 'Fixed bottom navigation should pad for notched phones using env(safe-area-inset-bottom).');
+  }
+
+  const tableIndex = visibleMarkup.search(/<table\b/i);
+  if (tableIndex >= 0 && !/overflow-x\s*:\s*(?:auto|scroll)|overflow-x-auto|table-responsive|data-label/i.test(source)) {
+    addFinding(findings, source, file, tableIndex, 'ui-table-overflow', 'P2', 'Tables should have a responsive overflow wrapper or mobile card layout to prevent horizontal scrolling on 375px phones.');
+  }
+
+  const imgs = [...visibleMarkup.matchAll(/<img\b[^>]*>/gi)];
+  if (imgs.length >= 3) {
+    for (const match of imgs) {
+      if (!hasAttribute(match[0], 'loading')) {
+        addFinding(findings, source, file, match.index, 'ui-image-lazy', 'P3', 'Add loading="lazy" on secondary images to improve mobile load performance.', match[0]);
+      }
+    }
+  }
+
+  for (const match of source.matchAll(/transition\s*:\s*all\b|\bclass\s*=\s*["'][^"']*\btransition-all\b[^"']*["']/gi)) {
+    addFinding(findings, source, file, match.index, 'ui-transition-all', 'P2', 'Avoid transition: all / transition-all; animate explicit properties (transform, opacity, color, background) for smooth mobile performance.', match[0]);
+  }
+
+  const hypePattern = /(?:New\s*✨|Beta\s*🚀|\bWelcome\s+back\b|\bSelamat\s+datang\s+kembali\b|!!)/gi;
+  for (const match of visibleMarkup.matchAll(hypePattern)) {
+    addFinding(findings, source, file, match.index, 'ui-hype-copy', 'P3', 'Replace generic AI hype copy, double exclamation marks, or greeting headlines with specific product context.', match[0]);
+  }
+
+  for (const match of source.matchAll(/(?:background(?:-color)?|--bg)\s*:\s*#000(?:000)?(?=\s|;|}|$)/gi)) {
+    addFinding(findings, source, file, match.index, 'ui-pure-black-dark', 'P3', 'Avoid flat pure black (#000000) dark surfaces; use tiered dark neutrals (e.g., #0B0F19 -> #111827 -> #1F2937).', match[0]);
+  }
+
+  const arabicIndex = visibleMarkup.search(/[\u0600-\u06FF]/);
+  if (arabicIndex >= 0) {
+    const hasRtlOrAr = /\bdir\s*=\s*["']rtl["']|\blang\s*=\s*["']ar["']/i.test(visibleMarkup);
+    const hasNonZeroTracking = /letter-spacing\s*:\s*(?!0(?:px|em|rem)?(?:\s*!important)?\s*[;}])[^;}\r\n]+|\btracking-(?:tight|tighter|wide|wider|widest)\b/i.test(source);
+    const hasArabicZeroReset = /letter-spacing\s*:\s*0(?:px|em|rem)?(?:\s*!important)?/i.test(source);
+    if (!hasRtlOrAr || (hasNonZeroTracking && !hasArabicZeroReset)) {
+      addFinding(findings, source, file, arabicIndex, 'ui-arabic-letter-spacing', 'P2', 'Arabic text requires explicit dir="rtl" / lang="ar" (or <bdi>) and letter-spacing: 0 so connected Arabic letters never break.');
+    }
+  }
+
   return findings;
 }
 

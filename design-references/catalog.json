@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-23",
+  "updated": "2026-12-06",
   "styles": [
     {
       "id": "pola-dashboard-admin",
@@ -621,6 +621,179 @@
         {
           "nama": "Godly",
           "url": "https://godly.website"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-tagihan-spp",
+      "nama": "Pola: Portal tagihan & pembayaran SPP",
+      "ringkas": "Ringkasan tunggakan per bulan yang bisa dicentang banyak sekaligus, upload 1 bukti transfer atau bayar QRIS, verifikasi 1 klik bendahara, dan unduh kwitansi PDF ber-QR.",
+      "kata_kunci": [
+        "tagihan",
+        "spp",
+        "pembayaran",
+        "iuran",
+        "kwitansi",
+        "tunggakan",
+        "beasiswa",
+        "qris",
+        "midtrans",
+        "xendit",
+        "kos",
+        "bendahara"
+      ],
+      "cocok": [
+        "pembayaran SPP sekolah/pesantren dan uang pangkal",
+        "tagihan kos/asrama, iuran bulanan, dan kursus"
+      ],
+      "hindari": [
+        "kasir ritel cepat dengan keranjang barcode (pakai pola-kasir)"
+      ],
+      "ciri": [
+        "kartu total tunggakan di atas dengan progress pelunasan dan angka tabular-nums",
+        "daftar tagihan per bulan (checkbox pilih banyak bulan + subtotal otomatis sticky di bawah)",
+        "upload bukti transfer terkompresi <200KB atau tombol bayar QRIS/VA",
+        "antrean bendahara per bukti unik (GrupBayar) dengan lightbox bukti di root body",
+        "tombol unduh kwitansi PDF jsPDF ber-QR verifikasi HMAC"
+      ],
+      "warna": "Biru/hijau tua tepercaya untuk header; hijau untuk Lunas, kuning untuk Menunggu, merah lembut untuk Terlambat.",
+      "tipografi": "Plus Jakarta Sans + IBM Plex Sans dengan font-variant-numeric: tabular-nums pada seluruh nominal Rupiah.",
+      "animasi": "Tenang: subtotal sticky meluncur lembut saat checkbox dipilih, badge status transisi halus 180ms.",
+      "cara_bangun": {
+        "appscript": "Pasang apps-script-payments-billing + apps-script-file-uploads-drive (kompres bukti di browser, simpan privat di Drive). Gunakan Combo 1/2 apps-script-hybrid-stack bila butuh Supabase atau webhook Midtrans/Xendit.",
+        "monorepo": "Next.js + Prisma/Supabase + webhook Xendit/Midtrans idempoten; kwitansi PDF via @react-pdf/renderer atau jsPDF; tabel tunggakan pakai TanStack Table."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Checklist tagihan, badge status, dan modal pratinjau"
+        },
+        {
+          "nama": "jsPDF",
+          "url": "https://github.com/parallax/jsPDF",
+          "catatan": "Cetak kwitansi PDF langsung di browser tanpa kuota Drive"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: billing payment dashboard",
+          "url": "https://dribbble.com/search/billing-payment-dashboard"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-absensi-qr-kamera",
+      "nama": "Pola: Scanner kamera QR & absensi GPS",
+      "ringkas": "Layar kamera penuh 1 tangan dengan bingkai bidik QR/Barcode, umpan balik getar/suara instan, status radius GPS, antrean offline, dan input manual cadangan.",
+      "kata_kunci": [
+        "qr",
+        "qrcode",
+        "barcode",
+        "scan",
+        "scanner",
+        "kamera",
+        "absensi qr",
+        "geofencing",
+        "gps",
+        "kartu santri",
+        "stok opname"
+      ],
+      "cocok": [
+        "absensi santri/siswa/karyawan berbasis kartu QR atau QR dinamis anti-titip",
+        "scan SKU kasir dan stok opname gudang di HP"
+      ],
+      "hindari": [
+        "input tabel desktop tanpa kamera (pakai pola-dashboard-admin)"
+      ],
+      "ciri": [
+        "viewfinder kamera responsif dengan panduan kotak bidik (persegi untuk QR, melebar untuk barcode 1D)",
+        "strip status atas menampilkan GPS aktif, radius lokasi, dan jumlah antrean offline",
+        "umpan balik sukses/gagal instan (toast + getar) dengan cooldown 2,5 detik anti-double-scan",
+        "tombol fallback input NIS/NIP/SKU manual selalu terlihat di bawah"
+      ],
+      "warna": "Permukaan gelap di sekitar kamera agar bidikan fokus; aksen hijau terang untuk scan sah dan merah tegas untuk ditolak/kedaluwarsa.",
+      "tipografi": "Plus Jakarta Sans tegas; nama & jam server tercetak besar agar langsung terbaca petugas.",
+      "animasi": "Bingkai scan berkedip hijau 180ms saat terbaca; hormati prefers-reduced-motion.",
+      "cara_bangun": {
+        "appscript": "Pasang apps-script-qr-barcode-attendance dengan frontend di Cloudflare/GitHub Pages (Combo 1 apps-script-hybrid-stack) agar izin kamera & GPS HTTPS top-level tidak terblokir iframe Google.",
+        "monorepo": "Next.js PWA + html5-qrcode/BarcodeDetector + verifikasi HMAC & Haversine di API route server."
+      },
+      "pustaka": [
+        {
+          "nama": "html5-qrcode",
+          "url": "https://github.com/mebjas/html5-qrcode",
+          "catatan": "Scanner QR dan barcode 1D ringan di browser HP"
+        },
+        {
+          "nama": "Mobbin",
+          "url": "https://mobbin.com",
+          "catatan": "Referensi UX viewfinder kamera mobile"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: qr code scanner mobile",
+          "url": "https://dribbble.com/search/qr-code-scanner-mobile"
+        }
+      ],
+      "gambar": []
+    },
+    {
+      "id": "pola-crm-broadcast",
+      "nama": "Pola: CRM kontak & broadcast WhatsApp",
+      "ringkas": "Buku kontak multi-sumber dengan filter segmen/tag, status nomor WA terdaftar, penyusun pesan personalisasi, dan monitor progres batch blast dengan tombol hentikan darurat.",
+      "kata_kunci": [
+        "crm",
+        "kontak",
+        "broadcast",
+        "blast",
+        "whatsapp",
+        "fonnte",
+        "notif",
+        "pengumuman",
+        "segmen",
+        "opt-out",
+        "wali santri"
+      ],
+      "cocok": [
+        "broadcast pengumuman sekolah/pesantren ke wali santri",
+        "CRM pelanggan UMKM, follow-up pendaftar, dan reminder massal"
+      ],
+      "hindari": [
+        "chat live 2 arah skala call center penuh"
+      ],
+      "ciri": [
+        "filter segmen, tag, StatusWA (Terdaftar/Tidak), dan lencana Opt-Out yang jelas",
+        "editor pesan dengan chip variabel ({nama}, {kelas}) dan pratinjau gelembung pesan",
+        "pengatur ukuran batch (10/20/50) dan jeda acak 3–8 detik anti-banned",
+        "bar progres blast berjalan dengan tombol darurat Hentikan Blast"
+      ],
+      "warna": "Kanvas netral terang/gelap dengan aksen hijau WhatsApp lembut untuk kanal aktif dan amber untuk status antrean.",
+      "tipografi": "Plus Jakarta Sans + monospace ringan untuk nomor telepon (08...) agar mudah diperiksa.",
+      "animasi": "Bar progres halus saat batch terkirim; hindari polling cepat saat tab tidak aktif.",
+      "cara_bangun": {
+        "appscript": "Pasang apps-script-crm-broadcast dengan antrean non-blocking AntrianNotif, Lease Cache, validasi Fonnte /validate, dan token tersamar di Script Properties.",
+        "monorepo": "Next.js + BullMQ/Upstash QStash worker + PostgreSQL CRM tables + Fonnte/WhatsApp Cloud API."
+      },
+      "pustaka": [
+        {
+          "nama": "Flowbite",
+          "url": "https://flowbite.com",
+          "catatan": "Filter tabel kontak, badge status, dan progress bar"
+        },
+        {
+          "nama": "HyperUI",
+          "url": "https://www.hyperui.dev",
+          "catatan": "Kartu ringkasan statistik pengiriman dan tab segmen"
+        }
+      ],
+      "galeri": [
+        {
+          "nama": "Dribbble: crm contacts campaign",
+          "url": "https://dribbble.com/search/crm-contacts-campaign"
         }
       ],
       "gambar": []

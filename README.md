@@ -4,7 +4,7 @@
 
 # Google Apps Script Skills
 
-Koleksi **22 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
+Koleksi **29 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
 
 [![Validate](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml/badge.svg)](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -38,17 +38,24 @@ Repository ini mengubah empat prompt besar yang bercampur menjadi skill kecil da
 | [`apps-script-motion`](skills/apps-script-motion/) | UI modern dengan Tailwind v4 dan animasi Motion (Framer Motion versi JS), GSAP + ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, plus opsi React + Framer Motion satu file. |
 | [`apps-script-pwa`](skills/apps-script-pwa/) | Merencanakan pengalaman installable/offline sambil menangani batas hosting Apps Script secara jujur. |
 | [`apps-script-auth`](skills/apps-script-auth/) | Login (akun Google atau username/password), sesi, peran, dan aturan kepemilikan data yang dicek di server. |
-| [`apps-script-documents`](skills/apps-script-documents/) | Membuat invoice, rapor, sertifikat, dan surat PDF dari template Docs/Slides, termasuk cetak massal. |
+| [`apps-script-documents`](skills/apps-script-documents/) | Membuat invoice, rapor, sertifikat, dan surat PDF dari template Docs/Slides/Sheets, termasuk pola Doc Engine (scanner `{{...}}` → auto form builder, approval PIN pejabat, `TERBIT` beku + QR HMAC) dan cetak massal. |
 | [`apps-script-notifications`](skills/apps-script-notifications/) | Notifikasi email, bot Telegram, dan WhatsApp dengan outbox, retry, dan cek kuota. |
-| [`apps-script-security`](skills/apps-script-security/) | Melakukan threat model, audit auth/authz, scope OAuth, secret, input, output, dan abuse controls. |
-| [`apps-script-performance`](skills/apps-script-performance/) | Mengurangi service calls, batching, cache, pagination, timeout, dan quota failures. |
+| [`apps-script-security`](skills/apps-script-security/) | Threat model, audit auth/authz, scope OAuth, klasifikasi rahasia Kelas A–D & 13 aturan Script Properties (R1–R13), XSS, formula injection, dan abuse controls. |
+| [`apps-script-performance`](skills/apps-script-performance/) | Mengurangi service calls, batching, pola Scale Turbo 500+ user (`CacheX` chunking, Lease Cache, blok kontigu, Data Suci) dan Instant UX PRO (SWR, 1-call bootstrap, `reqId`). |
 | [`apps-script-testing`](skills/apps-script-testing/) | Menambahkan unit/integration tests, fakes, fixtures, deployment smoke tests, dan release gates. |
 | [`apps-script-clasp-deployment`](skills/apps-script-clasp-deployment/) | Menyiapkan local development, clasp, manifest, Git, CI, versioning, dan deployment aman. |
 | [`apps-script-integrations`](skills/apps-script-integrations/) | Mengintegrasikan Workspace services, Advanced Services, webhook, dan external REST API. |
 | [`apps-script-saas`](skills/apps-script-saas/) | Mendesain aplikasi multi-tenant, roles, entitlements, tenant isolation, audit, dan lifecycle. |
 | [`apps-script-ai-integration`](skills/apps-script-ai-integration/) | Menghubungkan model AI secara aman dengan structured output, budget, privacy, dan fallback. |
 | [`apps-script-debugging-migration`](skills/apps-script-debugging-migration/) | Mendiagnosis error, trigger, auth, quota, deployment, V8, dan memigrasikan proyek lama. |
-| [`apps-script-hybrid-stack`](skills/apps-script-hybrid-stack/) | Menggabungkan Apps Script dengan layanan free-tier (Firebase, Supabase, Cloudflare, Turso, Upstash, MongoDB, Neon, Vercel) untuk skalabilitas hybrid tanpa biaya. |
+| [`apps-script-hybrid-stack`](skills/apps-script-hybrid-stack/) | 6 kombinasi 3-lapis free-tier (Frontend GitHub/Cloudflare Pages/Next.js + Backend GAS REST/Worker/QStash + Database Sheets/Supabase/Firebase/Turso/Neon/R2) lengkap dengan panduan setup step-by-step Bahasa Indonesia, template CORS-safe, dan monitor kuota. |
+| [`apps-script-payments-billing`](skills/apps-script-payments-billing/) | Modul tagihan bulanan/sekali bayar, `GrupBayar` (1 bukti banyak tagihan), verifikasi atomik, potongan/beasiswa, kwitansi `jsPDF` ber-QR HMAC, reminder H-3/H-0, dan Payment Gateway Indonesia (Midtrans, Xendit, Duitku, Tripay, QRIS). |
+| [`apps-script-thermal-printing`](skills/apps-script-thermal-printing/) | Cetak struk kasir, resi, nota laundry/servis 58/80mm via Web Bluetooth ESC/POS, RawBT Android, dialog `@page`, editor template direktif Owner, Barcode Code128, QR HMAC, dan ekspor PNG/WA. |
+| [`apps-script-qr-barcode-attendance`](skills/apps-script-qr-barcode-attendance/) | Scanner kamera HP QR/Barcode, absensi anti-titip (QR dinamis HMAC + GPS geofencing Haversine + jam server), antrean offline, cetak kartu QR massal, dan halaman verifikasi publik. |
+| [`apps-script-file-uploads-drive`](skills/apps-script-file-uploads-drive/) | Upload foto/berkas cepat & aman: kompresi Canvas <200 KB di browser, validasi magic bytes, folder Drive privat terstruktur, perbaikan link gambar Drive broken, dan offload aset publik ke Cloudflare R2. |
+| [`apps-script-data-migration-backup`](skills/apps-script-data-migration-backup/) | Migrasi data antar-Spreadsheet tanpa sentuh app lama (header-based upsert, dry-run, delta-sync), backup terjadwal Sheets/Supabase/Firestore ke Drive + restore drill, dan import/export `.xlsx`/`.csv` anti formula injection. |
+| [`apps-script-crm-broadcast`](skills/apps-script-crm-broadcast/) | CRM kontak multi-sumber dengan tagging & dedup, normalisasi nomor HP 3 titik (`08`/`62`), cek WA Fonnte `/validate`, broadcast ber-batch (10/20/50) jeda acak 3–8 dtk anti-banned, Lease Cache, dan penghormatan Opt-Out. |
+| [`apps-script-analytics-reporting`](skills/apps-script-analytics-reporting/) | Dashboard grafik KPI cepat dengan pre-computed summary (`Rekap_Harian`) & cache berversi, Chart.js/ECharts responsif, filter rentang tanggal `Asia/Jakarta`, serta ekspor laporan `.xlsx` (SheetJS) & PDF cetak rapi. |
 
 ## Instalasi
 

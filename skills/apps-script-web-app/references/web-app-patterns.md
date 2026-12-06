@@ -39,12 +39,14 @@ function createRequest(input) {
 - Serialize dates and server-only objects before returning them.
 - Debounce search and prevent double form submission.
 
-## HTTP checklist
+## HTTP checklist (Decoupled REST API)
 
-- Parse `e.parameter`, `e.parameters`, and `e.postData` defensively.
-- Authenticate external callers using a design suitable for the integration; a hidden URL is not authentication.
+- Parse `e.parameter`, `e.parameters`, and `e.postData.contents` defensively.
+- From external browser clients, send `POST` using `Content-Type: text/plain;charset=utf-8` and `redirect: 'follow'` to avoid unsupported CORS preflight `OPTIONS` requests.
+- Remember that Apps Script `doGet(e)` and `doPost(e)` do not expose HTTP request headers (`Authorization`, `X-API-Key`, etc.); pass session tokens in the JSON body and proxy secrets from edge/BFF proxies via query parameters verified in constant time.
+- Authenticate external callers using a design suitable for the integration; a hidden `/exec` URL is not authentication.
 - Verify webhook signatures when the provider supports them.
 - Use idempotency keys for retried mutations.
-- Understand Apps Script redirects and header limitations before promising compatibility to an external client.
+- See `apps-script-hybrid-stack` (`templates/gas-rest-router.js` and `templates/frontend-gas-client.js`) for full decoupled REST starters.
 
 Official references: [Web apps](https://developers.google.com/apps-script/guides/web), [Content Service](https://developers.google.com/apps-script/guides/content), and [HTML communication](https://developers.google.com/apps-script/guides/html/communication).

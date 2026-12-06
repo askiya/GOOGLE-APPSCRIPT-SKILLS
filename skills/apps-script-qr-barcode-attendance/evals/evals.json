@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-qr-barcode-attendance",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Buat sistem absensi karyawan berbasis scan QR untuk kantor kami di Google Apps Script supaya karyawan tidak bisa titip absen lewat foto QR di grup WhatsApp dan wajib berada dalam radius 100 meter dari kantor.",
+      "expected_output": "Arsitektur Self Check-in dengan QR dinamis ber-HMAC yang berganti tiap 30-60 detik, validasi radius GPS Haversine dan jam absen 100% di server GAS, rekomendasi hosting frontend HTTPS top-level (Cloudflare/GitHub Pages Combo 1) agar kamera & GPS tidak diblokir iframe HtmlService, kunci anti-duplikat harian dengan LockService, serta fallback manual.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Kami ingin mencetak kartu santri ber-QR massal lalu ustadz memindai kartu santri saat masuk asrama memakai HP Android, padahal sinyal internet di gerbang asrama sering putus-nyambung.",
+      "expected_output": "Format QR kartu bertanda tangan HMAC (ID|v1|hmac12 atau URL verifikasi publik non-sensitif), layout cetak kartu A4 @media print, scanner html5-qrcode dengan cooldown anti-double-scan dan pembersihan track kamera, serta antrean offline di localStorage dengan clientScanId untuk sinkronisasi batch idempoten saat sinyal kembali.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Scanner kamera di aplikasi kasir GAS kami lambat sekali membaca barcode EAN-13 produk dan sering memindai 1 produk dua kali berturut-turut.",
+      "expected_output": "Konfigurasi formatsToSupport khusus EAN_13/CODE_128 dengan qrbox persegi panjang horizontal (mis. 280x120), mekanisme cooldown 2-3 detik untuk kode yang sama di klien, feedback getar/beep, dan opsi input manual SKU.",
+      "files": []
+    }
+  ]
+}

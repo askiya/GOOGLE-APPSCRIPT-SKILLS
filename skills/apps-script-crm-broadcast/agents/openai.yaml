@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script CRM & Broadcast"
+  short_description: "Multi-source CRM contacts, Fonnte WA /validate, 3-point phone normalization, and anti-ban blasts"
+  brand_color: "#00838F"
+  default_prompt: "Use $apps-script-crm-broadcast to build a multi-source CRM contact book and anti-ban WhatsApp (Fonnte) + Email broadcast system with Opt-Out support."
+policy:
+  allow_implicit_invocation: true

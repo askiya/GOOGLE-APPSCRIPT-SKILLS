@@ -1,6 +1,6 @@
 ---
 name: apps-script-ui-ux
-description: Design, implement, polish, harden, or audit user interfaces for Google Apps Script HTML Service web apps, dialogs, and sidebars. Use for responsive layouts, accessible forms, dashboards, design systems, interaction states, mobile behavior, UX writing, purposeful motion, visual quality, edge cases, and client performance. Do not use for backend routing, authorization, or PWA service-worker architecture except to coordinate their visible states.
+description: Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 8 ready-to-use Indonesian domain theme/font presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.
 ---
 
 # Apps Script UI/UX
@@ -32,9 +32,17 @@ Create an accessible, responsive, and fast interface that communicates asynchron
 10. Harden the result against extreme content, locales, permissions, concurrency, and partial failures.
 11. Test responsive widths, zoom, keyboard-only navigation, reduced motion, and realistic slow responses in a bounded visual-QA pass.
 
-## Design-system minimum
+## Design-system minimum & Anti-AI-Slop discipline
 
 Define tokens for color roles, type scale, spacing, radius, elevation, borders, motion, and focus. Components should use semantic state names such as `success`, `warning`, and `danger`, not raw colors as meaning.
+
+Apply [references/anti-slop-and-domain-presets.md](references/anti-slop-and-domain-presets.md) on every new build or UI polish:
+- **Assess first:** classify existing screens as *Heavy Slop* (full 9-pass redesign), *Light Slop* (targeted polish), or *No Slop* (do not churn a good screen).
+- **5-Line Direction & Quiet Chrome:** write `Product · Character · World · Moments · Signature` (ban empty adjectives like "modern, clean, sleek, minimal, premium") before coding; keep chrome quiet (1 tinted neutral ramp + 1 accent) and put visual richness into 1–2 real content moments.
+- **8 Indonesian domain presets & 9-Pass Craft:** follow the ordered passes (`Spacing 4px -> Color -> SVG Icons -> Copy -> Type -> Layout -> Details/Nested Radius -> Visuals -> Motion/Comment Hygiene`), avoid `transition-all`, pure `#000000` dark surfaces, raw emoji icons, `"Welcome back 👋"`, and leaked `"DEMO MODE"`/`"MOCKED PREVIEW"` banners.
+- **Arabic / RTL Pesantren support:** when rendering Quranic verses, kitab titles, or bilingual Arabic–Indonesian screens, apply [references/arabic-rtl-pesantren.md](references/arabic-rtl-pesantren.md) (`dir="rtl"`, `lang="ar"`, `<bdi>`, mandatory `letter-spacing: 0` on Arabic text, logical CSS properties).
+- **Hard/Purpose Gates & Delivery Gate:** close every UI delivery with a `PASS/FAIL` Delivery Gate report + Template Test + `audit-html.mjs --strict`.
+- Start from [templates/modern-app-shell.html](templates/modern-app-shell.html) when scaffolding a responsive operational shell.
 
 ## Accessibility baseline
 
@@ -65,11 +73,12 @@ Return the user flow, surface mode, component/state inventory, token choices, im
 
 ## References
 
-Read [references/ui-review.md](references/ui-review.md) for the full review checklist.
-
-Read [references/ui-craft-and-hardening.md](references/ui-craft-and-hardening.md) for polish, audit, resilient content, and bounded visual QA.
-
-Read [references/motion-and-effects.md](references/motion-and-effects.md) when animation, smooth scrolling, GSAP, component-library effects, or other advanced visuals are requested.
+- [references/anti-slop-and-domain-presets.md](references/anti-slop-and-domain-presets.md) — Quiet Chrome philosophy, 5-Line Direction, 9-Pass Unslop order, Hard/Purpose/Delivery Gates, 8 Indonesian domain presets, and natural microcopy.
+- [references/arabic-rtl-pesantren.md](references/arabic-rtl-pesantren.md) — Arabic script, bilingual `<bdi>`, `letter-spacing: 0`, logical CSS properties, and RTL rules for pesantren/madrasah web apps.
+- [references/ui-review.md](references/ui-review.md) — full UI/UX review checklist.
+- [references/ui-craft-and-hardening.md](references/ui-craft-and-hardening.md) — polish, audit rubric, resilient content, and bounded visual QA.
+- [references/motion-and-effects.md](references/motion-and-effects.md) — motion budget, smooth scrolling, GSAP, and advanced visuals.
+- [templates/modern-app-shell.html](templates/modern-app-shell.html) — production-ready responsive app shell (desktop sidebar + safe-area mobile bottom-nav, dark/light tokens, table-to-card, skeleton, toast).
 
 ## Modern stack
 

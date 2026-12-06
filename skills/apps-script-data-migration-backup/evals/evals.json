@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-data-migration-backup",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Kami ingin upgrade aplikasi kasir & stok GAS dari v1 ke v2 di Spreadsheet baru tanpa mengganggu toko yang masih operasional di Spreadsheet lama. Foto produk di Drive jangan sampai putus, dan kami ingin bisa sinkronisasi transaksi terakhir tepat sebelum ganti versi.",
+      "expected_output": "Pola migrasi 8 prinsip: baca sumber read-only di akun Google yang sama agar FileID Drive tetap valid, header-based mapping, upsert idempoten berbasis natural key, mode Dry-Run (Pindai) lebih dulu, kebijakan updatable fields untuk melindungi keputusan baru di v2, urutan migrasi parent->child, dan Delta-Sync sebelum cutover.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Kami memakai Apps Script Hybrid + Supabase free tier (tidak ada auto-backup). Tolong buatkan sistem backup otomatis mingguan ke Google Drive privat dengan rotasi 30 hari serta prosedur uji restore.",
+      "expected_output": "Trigger waktu mingguan yang mengambil data tabel dan menyimpannya sebagai snapshot JSON di folder Drive privat (BACKUP_FOLDER_ID di Script Properties, Restricted), rotasi otomatis file >30 hari ke Trash, dan panduan Restore Drill ke staging untuk memverifikasi jumlah baris, tanggal, dan nomor HP.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Tambahkan fitur import 1.000 data santri dari Excel (.xlsx) dan export rekap ke CSV di web app GAS kami tanpa risiko timeout atau formula injection.",
+      "expected_output": "Parse .xlsx di browser (SheetJS) dengan pratinjau validasi baris sebelum kirim batch ke GAS, upsert idempoten via setValues() di bawah LockService (tanpa appendRow dalam loop), preservasi angka 0 di depan nomor HP/NIS, dan sanitasi karakter awal (=, +, -, @) saat ekspor CSV.",
+      "files": []
+    }
+  ]
+}

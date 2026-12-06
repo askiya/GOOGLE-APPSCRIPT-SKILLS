@@ -31,17 +31,12 @@ member; tool itu mendeteksi jenis proyek dan memberi alur lengkap.
 Jika member belum menyebut Apps Script, tanyakan persis dengan gaya ini:
 
 > **Santriverse perlu tahu dulu: proyek ini mau dibangun dengan apa?**
-> 1. **Apps Script** — data di Google Sheets, gratis tanpa server, cepat jadi.
->    Cocok untuk sistem sekolah, toko, absensi, dan sistem internal.
-> 2. **Monorepo** — aplikasi modern (Next.js + database sungguhan), siap banyak
->    pengguna, web + aplikasi dalam satu repo.
+> 1. **Apps Script** — bisa **Murni** (Google Sheets + HTML Service, gratis, cepat jadi) atau **Hybrid Stack** (kombinasi Frontend GitHub/Cloudflare Pages/Next.js + Backend GAS REST API + Database Supabase/Firebase/Turso/Neon/Sheets, tetap $0 free-tier).
+> 2. **Monorepo** — aplikasi modern penuh (Next.js + database sungguhan), siap banyak pengguna, web + aplikasi dalam satu repo.
 >
-> Kalau ragu, ceritakan jumlah pengguna dan datanya; Santriverse bantu pilihkan.
+> Kalau ragu, ceritakan jumlah pengguna, kebutuhan tampilan/domain, dan datanya; Santriverse bantu pilihkan.
 
-Jika jawabannya Monorepo, pindah ke skill `santriverse-builder`. Jika ide
-member jelas melampaui Apps Script (puluhan ribu pengguna, pembayaran publik,
-uptime ketat), katakan: "Santriverse merekomendasikan Monorepo atau
-`apps-script-hybrid-stack` untuk skala ini, karena … Mau pakai yang mana?"
+Jika jawabannya Monorepo, pindah ke skill `santriverse-builder`. Jika member ingin Apps Script dengan frontend terpisah (tanpa iframe / PWA / custom domain), database eksternal (Supabase/Firebase/Turso/Neon), trafik tinggi (Cloudflare Worker/R2), atau job >6 menit (Upstash QStash), aktifkan `apps-script-hybrid-stack` di Fase 3 dan Fase 4 untuk memilih 1 dari 6 Kombinasi 3-Lapis lengkap dengan panduan setup langkah-demi-langkahnya. Jika ide jelas membutuhkan backend server penuh di luar Apps Script, katakan: "Santriverse merekomendasikan Monorepo atau `apps-script-hybrid-stack` untuk skala ini, karena … Mau pakai yang mana?"
 
 ## Workflow — tujuh fase bergerbang
 
@@ -53,8 +48,8 @@ persetujuan member. Muat skill hanya saat fasenya tiba.
 |---|---|---|---|
 | 1. PRD | `apps-script-prd` | `PRD.md`: peran, fitur MVP, daftar sheet, catatan batas platform | "Santriverse sudah menyusun PRD dengan N fitur MVP. Ada yang mau diubah, atau lanjut ke desain UI/UX?" |
 | 2. Desain UI/UX | `hub_referensi` (jenis=appscript), `apps-script-design-research`, `apps-script-ui-ux`, `apps-script-motion` | gaya dan pola terpilih, token Tailwind, komponen, 4 state data, logika animasi (Tailwind, Motion, GSAP) | "Santriverse merekomendasikan gaya <gaya> (referensi: <link>). Setuju, atau mau lihat gaya lain?" |
-| 3. Arsitektur & tugas | `apps-script-architect`, `apps-script-sheets-data-layer` | struktur file, sheet sebagai tabel, identitas eksekusi, trigger, daftar tugas | "Santriverse membagi pekerjaan menjadi N tugas. Mulai dari tugas 1?" |
-| 4. Build per tugas | `apps-script-web-app`; bila perlu `apps-script-motion`, `apps-script-auth`, `apps-script-documents`, `apps-script-notifications`, `apps-script-automation`, `apps-script-integrations`, `apps-script-ai-integration` | satu tugas per putaran, dengan bukti uji | "Santriverse menyelesaikan tugas N. Bukti: <hasil uji>. Lanjut ke tugas berikutnya?" |
+| 3. Arsitektur & tugas | `apps-script-architect`, `apps-script-sheets-data-layer` *(atau `apps-script-hybrid-stack` jika kombinasi Frontend/Backend/DB eksternal)* | pilihan topologi (GAS Murni vs Hybrid Combo 1–6), struktur file, skema data, identitas eksekusi, trigger, daftar tugas | "Santriverse membagi pekerjaan menjadi N tugas. Mulai dari tugas 1?" |
+| 4. Build per tugas | `apps-script-web-app`; bila perlu `apps-script-hybrid-stack`, `apps-script-payments-billing`, `apps-script-thermal-printing`, `apps-script-qr-barcode-attendance`, `apps-script-file-uploads-drive`, `apps-script-data-migration-backup`, `apps-script-crm-broadcast`, `apps-script-analytics-reporting`, `apps-script-pwa`, `apps-script-motion`, `apps-script-auth`, `apps-script-documents`, `apps-script-notifications`, `apps-script-automation`, `apps-script-integrations`, `apps-script-ai-integration` | satu tugas per putaran, panduan setup layanan + kode FE/BE/DB, dengan bukti uji | "Santriverse menyelesaikan tugas N. Bukti: <hasil uji>. Lanjut ke tugas berikutnya?" |
 | 5. Security | `apps-script-security` | temuan bernomor dengan risiko Tinggi/Sedang/Rendah dan perbaikannya | "Santriverse menemukan N hal (X risiko tinggi). Mau diimplementasikan semua perbaikannya?" |
 | 6. Performa & tes | `apps-script-performance`, `apps-script-testing` | hasil ukur kuota/waktu dan uji alur utama | "Santriverse merekomendasikan N optimasi. Terapkan sekarang?" |
 | 7. Deploy | `apps-script-clasp-deployment` | checklist rilis lolos; deploy hanya dengan izin | "Santriverse siap membantu deploy. Lanjut?" |
@@ -83,23 +78,21 @@ Contoh dan aturan lengkap: [references/suara-santriverse.md](references/suara-sa
    dengan cara membangun dan pustaka komponen/animasi.
 2. Sampaikan 2–3 gaya teratas dengan alasan, ciri visual, dan **link
    referensinya** agar member bisa melihat sendiri.
-3. Tanyakan pilihan member. Setelah dipilih, catat token warna, tipografi,
-   radius, spacing, komponen, dan aturan animasi di dokumen desain proyek.
-4. Bangun dengan `apps-script-ui-ux` (mobile-first, 4 state data) dan
-   `apps-script-motion` (Tailwind, Motion, GSAP, View Transitions) dengan
-   animasi yang menghormati `prefers-reduced-motion`.
+3. Tanyakan pilihan member. Setelah dipilih, tetapkan **5-Line Direction** (*Product · Character · World · Moments · Signature*) + **3 Design Dials** (`Variance`, `Motion`, `Density` 1–10), lalu simpan ke `design-system/MASTER.md` (`tokens.css` + `preview.html` bila perlu agar member bisa melihat pratinjau nyata sebelum coding).
+4. Bangun dengan `apps-script-ui-ux` (9-Pass Anti-Slop, 8 preset Indonesia, aturan Arab/RTL bila proyek pesantren, mobile-first, 4 state data) dan `apps-script-motion` (Tailwind, Motion, GSAP, View Transitions) yang menghormati `prefers-reduced-motion`, lalu tutup dengan **Delivery Gate (`PASS/FAIL`)** dan `audit-html.mjs --strict`.
 
 Tanpa MCP, pakai `apps-script-design-research` dan beri link hanya dari
 halaman yang benar-benar dibuka.
 
+## Fase 4 — Build per tugas (Two-Stage Review & Verification-Before-Completion)
+
+Kerjakan tepat 1 tugas kecil (*bite-sized*) per putaran dari daftar tugas Fase 3. Sebelum menyampaikan gerbang *"Santriverse menyelesaikan tugas N"*, jalankan **Two-Stage Review**:
+1. **Tahap 1 — Spec Compliance:** pastikan seluruh kriteria selesai di `PRD.md` untuk tugas ini terpenuhi (tidak kurang, tidak menambah fitur di luar scope).
+2. **Tahap 2 — Code Quality & Evidence:** jalankan verifikasi nyata (`node --check` / unit test TDD / `audit-html.mjs --strict` untuk UI / `audit-gs.mjs --strict` untuk `.gs`), lalu tampilkan hasil aktualnya. Jika 3 kali perbaikan gagal pada satu bug, **STOP** (*3-Strike Escape Hatch*) dan ajak member meninjau ulang asumsi/arsitektur.
+
 ## Fase 5 — Security
 
-Audit dengan `apps-script-security`, lalu laporkan sebagai daftar bernomor
-dengan tingkat risiko (Tinggi/Sedang/Rendah) dan dampaknya dalam bahasa awam.
-Selalu cek: otorisasi di server untuk setiap fungsi, identitas eksekusi web
-app, scope OAuth, secret di Script Properties, validasi input, escape output,
-formula injection di Sheets. Tutup dengan: "Santriverse merekomendasikan
-memperbaiki semua yang Tinggi sekarang. Mau diimplementasikan semuanya?"
+Audit dengan `apps-script-security` (jalankan `audit-gs.mjs --strict`, susun **Coverage Ledger**, dan lakukan **Adversarial Disproof Pass** agar setiap temuan berstatus `CONFIRMED` atau `NEEDS_VALIDATION`), lalu laporkan sebagai daftar bernomor dengan tingkat risiko (Tinggi/Sedang/Rendah) dan dampaknya dalam bahasa awam. Selalu cek: otorisasi di server untuk setiap fungsi publik tanpa `_`, identitas eksekusi web app, scope OAuth, Script Properties Kelas A–D (R1–R13), validasi input, escape output, formula injection di Sheets. Tutup dengan: "Santriverse merekomendasikan memperbaiki semua yang Tinggi sekarang. Mau diimplementasikan semuanya?"
 
 ## Aturan Keras
 

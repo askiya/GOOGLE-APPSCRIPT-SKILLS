@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aplikasi Santriverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8faf8;
+      --surface: #ffffff;
+      --surface-2: #f1f5f3;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-ink: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #b91c1c;
+      --radius: 12px;
+      --sidebar-w: 248px;
+      --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1210;
+      --surface: #131e1b;
+      --surface-2: #1a2925;
+      --ink: #f1f5f9;
+      --ink-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #2dd4bf;
+      --accent-ink: #042f2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .shell { display: flex; min-height: 100dvh; }
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; padding: 6px 10px 16px; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 10px;
+      min-height: 44px; padding: 10px 12px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--ink-muted); font: inherit; font-weight: 500;
+      cursor: pointer; text-align: left; transition: background 150ms ease, color 150ms ease;
+    }
+    .nav-btn[aria-current="page"], .nav-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .nav-btn[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    .main { flex: 1; min-width: 0; padding: 24px 24px 96px; max-width: 1120px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .topbar h1 { margin: 0; font-size: 1.5rem; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 16px; border-radius: 10px; font: inherit; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer;
+      transition: transform 120ms ease, background 150ms ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .kpi-label { font-size: 0.875rem; color: var(--ink-muted); }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.85rem; color: var(--ink-muted); font-weight: 600; }
+    .num { font-variant-numeric: tabular-nums; text-align: right; }
+    .skeleton {
+      height: 18px; border-radius: 6px;
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%);
+      background-size: 200% 100%; animation: shimmer 1.4s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .bottom-nav {
+      display: none; position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr); gap: 4px;
+    }
+    .bottom-nav .nav-btn { flex-direction: column; gap: 2px; font-size: 0.78rem; padding: 6px 4px; text-align: center; justify-content: center; }
+    .toast-region { position: fixed; right: 16px; bottom: 80px; z-index: 60; display: grid; gap: 8px; }
+    .toast { background: var(--ink); color: var(--surface); padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .bottom-nav { display: grid; }
+      .main { padding: 16px 14px 96px; }
+      /* Tabel otomatis menjadi kartu vertikal di layar HP */
+      table thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+      td { border: 0; padding: 4px 0; display: flex; justify-content: space-between; gap: 12px; }
+      td::before { content: attr(data-label); color: var(--ink-muted); font-weight: 500; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <div class="brand">Santriverse App</div>
+      <button type="button" class="nav-btn" aria-current="page" onclick="showView('ringkasan')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Ringkasan
+      </button>
+      <button type="button" class="nav-btn" onclick="showView('data')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Data Utama
+      </button>
+      <button type="button" class="nav-btn" onclick="showView('pengaturan')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+        Pengaturan
+      </button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1>Ringkasan Operasional</h1>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang">Tema</button>
+          <button type="button" class="btn btn-primary" onclick="notify('Siap menambah data baru')">Tambah Data</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" aria-label="Indikator utama">
+        <article class="card">
+          <div class="kpi-label">Total Transaksi Bulan Ini</div>
+          <div class="kpi-value">Rp 12.450.000</div>
+        </article>
+        <article class="card">
+          <div class="kpi-label">Menunggu Verifikasi</div>
+          <div class="kpi-value">4</div>
+        </article>
+      </section>
+
+      <section class="table-wrap" aria-label="Daftar transaksi terbaru">
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Nama</th><th class="num">Nominal</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rowsBody">
+            <tr>
+              <td data-label="Kode">TRX-001</td>
+              <td data-label="Nama">Ahmad Fauzi</td>
+              <td data-label="Nominal" class="num">Rp 350.000</td>
+              <td data-label="Status">Lunas</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Navigasi seluler">
+    <button type="button" class="nav-btn" aria-current="page" onclick="showView('ringkasan')">Ringkasan</button>
+    <button type="button" class="nav-btn" onclick="showView('data')">Data</button>
+    <button type="button" class="nav-btn" onclick="showView('pengaturan')">Setelan</button>
+  </nav>
+
+  <!-- Seluruh toast & modal dirender langsung di root body agar bebas jebakan backdrop-filter -->
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('app_theme', next); } catch (e) {}
+    }
+    function showView(viewId) {
+      notify('Membuka tampilan: ' + viewId);
+    }
+    function notify(message) {
+      const region = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = message;
+      region.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  </script>
+</body>
+</html>

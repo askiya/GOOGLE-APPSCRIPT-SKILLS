@@ -1,6 +1,6 @@
 {
   "name": "google-appscript-skills",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "A production-focused collection of agent skills for building, securing, testing, optimizing, and deploying Google Apps Script applications.",
   "author": {
     "name": "Askiya",
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "Google Apps Script Skills",
     "shortDescription": "Build production-ready Apps Script systems",
-    "longDescription": "Fifteen focused skills for architecture, web apps, Sheets data layers, automation, design research, UI/UX, PWA planning, security, performance, testing, clasp deployment, integrations, SaaS, AI, and debugging.",
+    "longDescription": "Twenty-nine focused skills for the Santriverse builder flow, PRD, architecture, web apps, Sheets data layers, 3-layer hybrid stacks, payments/billing, thermal printing, QR/barcode attendance, file uploads/Drive media, data migration/backup, CRM/broadcast, analytics/reporting, automation, design research, UI/UX, motion, auth, documents, notifications, PWA planning, security, performance, testing, clasp deployment, integrations, SaaS, AI, and debugging.",
     "developerName": "Askiya",
     "category": "Developer Tools",
     "capabilities": [

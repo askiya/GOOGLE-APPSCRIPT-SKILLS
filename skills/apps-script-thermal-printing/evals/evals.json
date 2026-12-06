@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-thermal-printing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tambahkan fitur cetak struk kasir thermal 58mm ke aplikasi POS Google Apps Script kami. Kasir pakai HP Android dengan printer Bluetooth murah RPP02N, dan Owner ingin bisa mengubah tulisan header/footer struk sendiri tanpa panggil developer.",
+      "expected_output": "Arsitektur 1 pipeline render di browser (0 kuota GAS), dukungan Web Bluetooth chunked + fallback RawBT Android untuk printer Bluetooth klasik SPP, catatan bahwa Web Bluetooth butuh HTTPS top-level (rekomendasi Combo 1 frontend terpisah atau RawBT), bahasa direktif ([C], [LR], [B], {{#ITEM}}, |rp), sheet ST_Template dengan riwayat versi, dan tombol kirim struk ke WhatsApp.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Buat modul cetak resi pengiriman dan nota laundry 80mm di web app GAS dengan Barcode Code128 nomor resi, QR code keaslian struk yang bisa dicek pelanggan, serta dukungan printer kasir USB di laptop.",
+      "expected_output": "Template 80mm (48 kolom) memakai direktif [BAR] Code128 dan [QR] URL verifikasi HMAC-SHA256 server-side, dialog cetak browser @page { size: 80mm auto; margin: 0; } untuk printer USB/LAN, pemetaan data datar (dataStruk), dan endpoint publik verifikasi keaslian resi.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Saat mencetak struk via Web Bluetooth di aplikasi GAS kami, cetakan selalu berhenti di tengah dengan huruf acak, dan di dalam iframe Google tombol Bluetooth malah error.",
+      "expected_output": "Diagnosis 2 akar masalah: (1) pengiriman byte ESC/POS tanpa chunking meluapkan buffer BLE printer (solusi: chunk 150-180 byte + jeda 30ms + sanitasi ASCII); (2) iframe HtmlService memblokir Permissions Policy Web Bluetooth (solusi: pindahkan frontend ke Cloudflare/GitHub Pages via apps-script-hybrid-stack Combo 1 atau gunakan RawBT/dialog print fallback).",
+      "files": []
+    }
+  ]
+}

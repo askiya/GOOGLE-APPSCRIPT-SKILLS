@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-payments-billing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Buatkan sistem tagihan SPP bulanan dan uang pangkal untuk pesantren 400 santri di Google Apps Script. Wali santri sering transfer 1 kali untuk melunasi SPP 3 bulan sekaligus, ada beasiswa 50% untuk santri yatim, bendahara butuh verifikasi 1 klik dan kwitansi PDF ber-QR anti palsu.",
+      "expected_output": "Skema 4 tabel (Tagihan, Pembayaran, PotonganTagihan, ReminderLog), aturan 1 baris per santri per bulan walau terbit multi-bulan, GrupBayar 1 bukti untuk banyak tagihan, verifikasi atomik di bawah LockService dengan 1 NoKwitansi tahunan, potongan dicatat saat terbit (JumlahAsal/Potongan/Jumlah), kwitansi jsPDF client-side dengan QR HMAC-SHA256, dan reminder H-3/H-0 terkonsolidasi.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Saya ingin menghubungkan pembayaran tagihan kursus di Apps Script dengan Midtrans QRIS dan Xendit supaya status tagihan otomatis Lunas begitu siswa bayar.",
+      "expected_output": "Penjelasan keterbatasan HTTP header di GAS doPost (Midtrans signature di body bisa langsung ke GAS, sedangkan Xendit x-callback-token di header wajib lewat Cloudflare Worker Proxy + _proxySecret), perhitungan total di server (bukan dari browser), verifikasi signature + server-side status re-check, idempotency check terhadap webhook duplikat di bawah LockService, dan checklist Sandbox sebelum Production.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Audit fitur pembayaran di aplikasi kos GAS kami: saat ini bendahara menolak 1 bukti transfer yang mencakup 2 bulan sewa, tapi hanya bulan pertama yang kembali ke Belum Bayar dan tombol hapus tagihan masih bisa menghapus tagihan yang sudah Lunas.",
+      "expected_output": "Identifikasi pelanggaran aturan GrupBayar atomik (tolak/setujui harus memproses seluruh baris dalam GrupBayar yang sama di dalam LockService) dan aturan Batal Terbit Aman (tolak penghapusan tagihan berstatus Menunggu Verifikasi atau Lunas), disertai perbaikan kode dan skenario uji regresi.",
+      "files": []
+    }
+  ]
+}

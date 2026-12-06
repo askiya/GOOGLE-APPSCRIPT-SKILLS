@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script QR, Barcode & Attendance"
+  short_description: "Mobile camera QR/barcode scanning, GPS geofenced anti-fraud attendance, and QR ID cards"
+  brand_color: "#0288D1"
+  default_prompt: "Use $apps-script-qr-barcode-attendance to build camera QR/barcode scanning, GPS geofenced dynamic-QR attendance, bulk QR ID cards, or public HMAC verification."
+policy:
+  allow_implicit_invocation: true

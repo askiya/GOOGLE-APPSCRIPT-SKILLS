@@ -82,17 +82,24 @@ async function forwardToGas_(request, env, cacheKey) {
   const gasUrl = new URL(env.GAS_WEB_APP_URL);
   const originalUrl = new URL(request.url);
 
-  // Append original path and query params to GAS URL
+  // Append original query params, stripping any client-supplied _proxySecret.
   originalUrl.searchParams.forEach((value, key) => {
-    gasUrl.searchParams.set(key, value);
+    if (key !== '_proxySecret') {
+      gasUrl.searchParams.set(key, value);
+    }
   });
+
+  // Google Apps Script doGet/doPost cannot read HTTP request headers.
+  // Pass the server-to-server proxy secret via query param (never exposed to browsers)
+  // and verify e.parameter._proxySecret in Kode.gs using constant-time comparison.
+  if (env.API_SECRET) {
+    gasUrl.searchParams.set('_proxySecret', env.API_SECRET);
+  }
 
   const fetchOptions = {
     method: request.method,
     headers: {
-      'Content-Type': 'application/json',
-      'X-Proxy-Secret': env.API_SECRET || '',
-      'X-Original-URL': request.url,
+      'Content-Type': 'text/plain;charset=utf-8',
     },
     redirect: 'follow',
   };

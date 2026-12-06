@@ -23,29 +23,36 @@ dengan `santriverse-builder`.
 - **Gerbang:** "Santriverse merekomendasikan gaya <gaya> untuk <aplikasi>.
   Referensinya: <link>. Setuju, atau mau lihat gaya lain?"
 
-## 3. Arsitektur & tugas — `apps-script-architect`, `apps-script-sheets-data-layer`
+## 3. Arsitektur & tugas — `apps-script-architect`, `apps-script-sheets-data-layer` (+ `apps-script-hybrid-stack` bila hybrid)
 
-- **Hasil:** struktur file `.gs`/HTML, sheet sebagai tabel (skema, kunci,
-  indeks), identitas eksekusi web app, trigger, kuota, dan daftar tugas kecil
-  berurutan yang masing-masing bisa diuji.
+- **Kerja:** tentukan dulu apakah proyek cukup **GAS Murni** (`HtmlService` + Sheets) atau lebih tepat memakai **Apps Script Hybrid Stack** (pilih 1 dari 6 Kombinasi Frontend + Backend + Database di `apps-script-hybrid-stack` bila butuh bebas iframe/PWA, domain sendiri, database Supabase/Firebase/Turso/Neon, edge cache Cloudflare, atau job >6 menit).
+- **Hasil:** arsitektur 3 lapis (Frontend, Backend, Database/Storage), struktur file `.gs`/HTML/frontend, skema tabel/sheet & kunci, identitas eksekusi web app, trigger, perhitungan kuota, dan daftar tugas kecil (*bite-sized*) berurutan yang masing-masing punya kriteria selesai + cara verifikasi eksplisit.
 - **Gerbang:** "Santriverse membagi pekerjaan menjadi N tugas. Mulai dari tugas 1?"
 
 ## 4. Build per tugas — `apps-script-web-app` (+ skill sesuai fitur)
 
+- Kombinasi Frontend/Backend/Database eksternal & panduan setup step-by-step → `apps-script-hybrid-stack`.
+- Tagihan, SPP, `GrupBayar`, kwitansi PDF QR HMAC, atau Midtrans/Xendit/Duitku/Tripay/QRIS → `apps-script-payments-billing`.
+- Cetak struk kasir, resi, nota thermal 58/80mm (Web Bluetooth / RawBT / `@page`) → `apps-script-thermal-printing`.
+- Scanner kamera HP QR/Barcode, absensi GPS geofencing, QR dinamis, kartu QR → `apps-script-qr-barcode-attendance`.
+- Upload foto/berkas aman, kompresi browser <200 KB, Drive privat, atau offload R2 → `apps-script-file-uploads-drive`.
+- Migrasi antar-Spreadsheet (dry-run/delta-sync), backup terjadwal + restore drill, import/export Excel-CSV → `apps-script-data-migration-backup`.
+- CRM kontak multi-sumber, validasi WA Fonnte `/validate`, broadcast ber-batch anti-banned + Opt-Out → `apps-script-crm-broadcast`.
+- Dashboard grafik KPI, pre-computed summary, filter tanggal, export Excel/PDF rekap → `apps-script-analytics-reporting`.
+- PWA / offline / installable mobile → `apps-script-pwa` + `apps-script-hybrid-stack` (Combo 1/4).
 - Login dan peran → `apps-script-auth`.
 - Invoice, rapor, sertifikat PDF → `apps-script-documents`.
 - Email, Telegram, WhatsApp → `apps-script-notifications`.
 - Jadwal dan trigger → `apps-script-automation`.
 - API luar dan webhook → `apps-script-integrations`.
 - Fitur AI → `apps-script-ai-integration`.
-- Satu tugas per putaran. Setelah tiap tugas: uji (unit test atau langkah uji
-  manual yang jelas), tunjukkan hasilnya, centang tugasnya.
+- Satu tugas per putaran dengan **Two-Stage Review** (Cek 1: sesuai PRD/spesifikasi → Cek 2: kualitas kode, unit test TDD, `audit-html.mjs` / `audit-gs.mjs`). Terapkan **Verification-Before-Completion**: jangan nyatakan selesai tanpa menunjukkan bukti hasil uji terbaru.
 - **Gerbang tiap tugas:** "Santriverse menyelesaikan tugas N (<nama>). Bukti:
   <hasil uji>. Lanjut ke tugas N+1?"
 
 ## 5. Security — `apps-script-security`
 
-- Laporkan temuan bernomor dengan risiko dan perbaikannya.
+- Jalankan `audit-gs.mjs --strict`, susun **Coverage Ledger**, dan lakukan **Adversarial Disproof Pass** (`CONFIRMED` vs `NEEDS_VALIDATION`). Laporkan temuan bernomor dengan risiko dan perbaikannya.
 - **Gerbang:** "Santriverse menemukan N hal: X risiko tinggi, Y sedang. Mau
   diimplementasikan semua perbaikannya, atau pilih nomor tertentu?"
 

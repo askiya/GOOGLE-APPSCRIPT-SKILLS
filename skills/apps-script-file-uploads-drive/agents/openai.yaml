@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script File Uploads & Drive Media"
+  short_description: "Browser photo compression (<200KB), structured private Drive uploads, broken img fixes, and R2 offload"
+  brand_color: "#43A047"
+  default_prompt: "Use $apps-script-file-uploads-drive to build compressed browser photo uploads, secure private Google Drive storage, broken Drive img fixes, or Cloudflare R2 media offloading."
+policy:
+  allow_implicit_invocation: true

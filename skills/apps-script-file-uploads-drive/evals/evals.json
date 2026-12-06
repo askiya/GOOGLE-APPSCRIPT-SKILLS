@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-file-uploads-drive",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Di aplikasi PPDB GAS kami, wali murid mengunggah foto KTP, Kartu Keluarga, dan bukti transfer dari kamera HP (rata-rata 6 MB) sehingga sering timeout, dan sebelumnya semua file di-set public link Google Drive supaya bisa tampil di dashboard admin.",
+      "expected_output": "Kompresi gambar otomatis di browser memakai Canvas (WebP/JPEG max 1280px <200KB), validasi ukuran dan magic bytes di server GAS, larangan keras ANYONE_WITH_LINK untuk KTP/KK/bukti transfer (simpan privat di folder terstruktur Tahun/Bulan ber-cache), simpan FileID di database, dan tampilkan pratinjau lewat endpoint privat terautentikasi (cek peran admin/pemilik).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Foto produk di katalog toko GAS kami yang memakai link drive.google.com/uc?export=view&id=... tiba-tiba tidak muncul (broken image) di Chrome dan Safari, padahal ada 800 pengunjung per hari.",
+      "expected_output": "Penjelasan penyebab link uc?export=view terblokir/tidak stabil di <img>, solusi jangka pendek memakai thumbnail/lh3 dengan FileID tersimpan, dan rekomendasi offload aset publik bertrafik tinggi ke Cloudflare R2 (10 GB gratis, zero egress) sesuai apps-script-hybrid-stack Combo 4.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Buatkan helper upload berkas di GAS yang menerima foto atau PDF maksimal 2.5 MB, mengecek isi asli file agar tidak ada file script disamarkan sebagai .jpg, dan menghapus file lama ke Trash jika user mengganti berkas.",
+      "expected_output": "Helper klien prepareUploadPayload (kompres gambar otomatis, cek ukuran PDF) + helper server savePrivateUploadToDrive_ dengan deteksi magic bytes (JPEG/PNG/WebP/PDF), penamaan file aman berbasis ID, folder terstruktur YYYY-MM ber-cache, dan cleanup file lama dengan setTrashed(true).",
+      "files": []
+    }
+  ]
+}

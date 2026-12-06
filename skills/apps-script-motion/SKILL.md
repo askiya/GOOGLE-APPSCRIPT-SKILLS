@@ -1,6 +1,6 @@
 ---
 name: apps-script-motion
-description: Build modern, animated Apps Script HTML Service interfaces with Tailwind CSS, Motion (the library behind Framer Motion, vanilla build), GSAP with ScrollTrigger and SplitText, View Transitions, auto-animate, and Lenis, plus an advanced React + Framer Motion single-file build. Use for micro-interactions, page and list transitions, skeletons, count-ups, scroll reveals, landing-page animation, and choosing which library fits. Keeps motion purposeful, fast on low-end phones, and safe with reduced-motion.
+description: Build modern, animated Apps Script interfaces (both HTML Service and decoupled Hybrid frontends) with Tailwind CSS v4, Motion (vanilla Framer Motion), GSAP ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, mobile micro-interactions (bottom sheet, optimistic undo toast, skeleton crossfade, Rupiah count-up), and optional single-file React + Framer Motion builds. Keeps motion purposeful, fast on low-end phones, and reduced-motion safe.
 ---
 
 # Apps Script Motion
@@ -51,6 +51,7 @@ Inside Santriverse/SantriHub, offer a motion level before building: "Santriverse
 
 Library choice with reasons, motion tokens, HTML Service setup (includes, pinned CDN tags or build script), implemented interactions, reduced-motion behavior, fallback when libraries fail, and test evidence on mobile.
 
-## Reference
+## References
 
-Read [references/motion-recipes.md](references/motion-recipes.md) for setup and copy-ready patterns.
+- [references/motion-recipes.md](references/motion-recipes.md) — library setup, pinned CDN tags, Tailwind v4, Motion, GSAP, View Transitions, and single-file React patterns.
+- [references/mobile-micro-interactions.md](references/mobile-micro-interactions.md) — copy-ready mobile-first patterns (skeleton crossfade, bottom-sheet drawer, optimistic Undo toast, Rupiah count-up, and Hybrid frontend bundling notes).

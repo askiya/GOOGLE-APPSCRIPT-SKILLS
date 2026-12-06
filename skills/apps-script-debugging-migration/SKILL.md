@@ -17,16 +17,16 @@ Find the smallest evidence-supported root cause, implement or plan a controlled 
 - Logs and safe correlation context without credentials or personal data.
 - Legacy runtime/features and required compatibility.
 
-## Diagnostic workflow
+## Systematic debugging workflow (4-Phase Iron Law)
 
-1. Reproduce safely or narrow the failure with logs and a minimal input.
-2. Identify the real execution identity and authorization mode.
-3. Classify the layer: input, auth, authorization, quota/runtime, concurrency, data/schema, platform/deployment, client/server, or external provider.
-4. Compare source with the version actually deployed.
-5. Trace the failing call and inspect preconditions rather than catching everything.
-6. Form ranked hypotheses and run the cheapest discriminating checks.
-7. State the root cause with evidence and separate contributing conditions.
-8. When a fix is requested, apply the smallest coherent change and add a regression test or runbook check.
+**Iron Law — No fix without root cause:** never edit production `.gs` or HTML code based on guesswork ("shotgun debugging"). Prove the root cause from evidence first (Execution Log, deployment version, request payload, stack trace).
+
+1. **Phase 1 — Reproduce & gather evidence:** capture exact error, execution identity (editor vs trigger vs web app), deployed version vs source diff, and minimal failing input.
+2. **Phase 2 — Isolate & trace root cause:** classify the layer (input, auth/authz, quota/runtime, concurrency, schema drift, deployment mismatch, external API), compare a working path against the failing path, and trace preconditions upstream instead of wrapping errors in broad `try/catch`.
+3. **Phase 3 — Test one minimal hypothesis:** form ranked hypotheses and run the cheapest single discriminating check; change only one variable at a time.
+4. **Phase 4 — Regression test, then fix:** write or define a failing regression check that reproduces the bug, apply the smallest coherent fix, and re-verify in the real execution context.
+
+**3-Strike Escape Hatch:** if **3 consecutive fix attempts fail**, **STOP immediately** — do not attempt a 4th speculative patch. Step back, question the underlying architecture or platform assumption (e.g., GAS `doPost` header limit, iframe permissions policy, stale deployment version, Sheets lock contention), and report the evidence to the user before proceeding.
 
 ## Migration workflow
 

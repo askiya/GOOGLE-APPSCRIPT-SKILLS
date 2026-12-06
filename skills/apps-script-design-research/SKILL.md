@@ -1,6 +1,6 @@
 ---
 name: apps-script-design-research
-description: Research visual direction and UI/UX inspiration for Google Apps Script interfaces, especially from public Dribbble search pages, then convert references into an original, accessible implementation brief. Use for moodboards, style exploration, competitor-pattern research, design-reference searches, visual audits, or requests to make an Apps Script web app look more polished. Do not scrape, clone, or redistribute source designs.
+description: Research visual direction and UI/UX inspiration for Google Apps Script interfaces from hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.
 ---
 
 # Apps Script Design Research
@@ -32,6 +32,10 @@ Do not use `UrlFetchApp` or another automated client to scrape Dribbble pages. T
 Read [references/dribbble-research-playbook.md](references/dribbble-research-playbook.md) before researching Dribbble or recommending a connection architecture.
 
 Read [references/source-compatibility.md](references/source-compatibility.md) before recommending code, assets, templates, or dependencies from GitHub and component libraries.
+
+Read [references/screenshot-to-design-md.md](references/screenshot-to-design-md.md) whenever the user supplies 1–5 screenshots or Pinterest/Mobbin references and wants a tokenized `DESIGN.md` (9-step Visual DNA extraction without cloning brands or copy).
+
+Read [references/design-system-master-and-dials.md](references/design-system-master-and-dials.md) to persist approved design decisions across sessions (`design-system/MASTER.md`, `tokens.css`, `pages/*.md`, `preview.html`) using the **3 Design Dials** (`Variance`, `Motion`, `Density` 1–10) and 10 UX priority categories.
 
 ## Workflow
 
@@ -68,7 +72,7 @@ Return:
 2. Search queries and clickable source/search URLs.
 3. A reference matrix with attribution and observed patterns.
 4. A synthesis explaining which patterns to adopt, adapt, or reject and why.
-5. An original style brief covering tokens, layout, type, components, motion, accessibility, and responsive behavior.
+5. An original style brief covering tokens, **3 Design Dials** (`Variance`, `Motion`, `Density`), layout, type, components, motion, accessibility, responsive behavior, and optional `design-system/MASTER.md` + `preview.html`.
 6. Apps Script implementation notes and a verification checklist.
 7. Clear uncertainty notes for anything not directly verified.
 

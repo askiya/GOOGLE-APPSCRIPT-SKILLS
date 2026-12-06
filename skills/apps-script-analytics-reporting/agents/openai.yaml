@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Analytics & Reporting"
+  short_description: "Fast KPI dashboards, pre-computed summaries, Chart.js/ECharts, and Excel/PDF exports"
+  brand_color: "#7B1FA2"
+  default_prompt: "Use $apps-script-analytics-reporting to build fast KPI dashboards, pre-computed summary sheets, responsive Chart.js/ECharts reports, and Excel/PDF exports."
+policy:
+  allow_implicit_invocation: true

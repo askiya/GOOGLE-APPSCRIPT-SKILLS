@@ -1,6 +1,6 @@
 ---
 name: apps-script-documents
-description: Generate documents and PDFs from Google Docs, Slides, or Sheets templates with Apps Script, such as invoices, receipts, report cards (rapor), certificates, letters, and ID cards. Use for placeholder templates, table rows, images, PDF export, Drive folder organization, sharing, bulk generation with checkpoints, and attaching results to email. Do not use for general Sheets data modeling; see apps-script-sheets-data-layer.
+description: Generate documents and PDFs from Google Docs, Slides, or Sheets templates with Apps Script, such as invoices, receipts, report cards (rapor), certificates, letters, and ID cards. Supports dynamic template placeholder scanning ({{...}}) to auto-build input forms, multi-slot official approval (Google Auth + PIN), immutable TERBIT status with PDF SHA-256 hash and public HMAC QR verification, Drive folder organization, least-privilege sharing, and bulk checkpoint generation. Do not use for general Sheets data modeling; see apps-script-sheets-data-layer.
 ---
 
 # Apps Script Documents
@@ -27,6 +27,7 @@ Turn rows of data into correct, consistently formatted documents and PDFs, relia
 6. Stay inside execution limits: process in chunks, checkpoint the next index, and continue with a time-based trigger.
 7. Apply least-privilege sharing: files private by default; share only with the intended recipient.
 8. Verify with a sample containing long names, special characters (`$`, `&`, quotes), missing optional fields, and images.
+9. For dynamic official correspondence/certificates (non-programmer templates + approval + public QR authenticity), apply the **Doc Engine** pattern in [references/doc-engine-scanner-approval.md](references/doc-engine-scanner-approval.md): scan `{{...}}` placeholders to auto-generate forms, enforce Google Auth + 6-digit PIN approval (with 5-attempt/15-min lockout), freeze issued documents (`TERBIT = Beku`) with PDF SHA-256 hash, and embed HMAC QR verification.
 
 ## Rules
 
@@ -45,6 +46,7 @@ Inside Santriverse/SantriHub, propose the engine and layout as "Santriverse mere
 
 Template plan (engine, placeholders, field map), generation service, formatting helpers, storage and sharing rules, bulk/continuation design, delivery, tests with edge-case data, and operational notes for template editors.
 
-## Reference
+## References
 
-Read [references/document-recipes.md](references/document-recipes.md) for code patterns.
+- [references/document-recipes.md](references/document-recipes.md) — core Docs/Slides/Sheets code patterns and bulk checkpoints.
+- [references/doc-engine-scanner-approval.md](references/doc-engine-scanner-approval.md) — dynamic `{{...}}` template scanner, auto form builder, `DE_*` additive schema, Google Auth + PIN approval, immutable `TERBIT` hash, and HMAC QR verification.

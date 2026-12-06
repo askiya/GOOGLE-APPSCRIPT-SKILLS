@@ -2,7 +2,7 @@
 
 # Google Apps Script Skills
 
-A production-focused collection of **22 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
+A production-focused collection of **29 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
 
 [Bahasa Indonesia](README.md) · [Implementation guide](docs/IMPLEMENTATION-GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
@@ -21,17 +21,24 @@ A production-focused collection of **22 modular agent skills** for researching v
 | [`apps-script-motion`](skills/apps-script-motion/) | Modern UI with Tailwind v4 and animation via Motion (vanilla Framer Motion), GSAP ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, and an optional single-file React + Framer Motion build. |
 | [`apps-script-pwa`](skills/apps-script-pwa/) | PWA feasibility, installability, offline design, and hosting boundaries. |
 | [`apps-script-auth`](skills/apps-script-auth/) | Login, sessions, roles, and server-checked ownership rules. |
-| [`apps-script-documents`](skills/apps-script-documents/) | Invoices, report cards, certificates, and letters as PDFs from Docs/Slides templates. |
+| [`apps-script-documents`](skills/apps-script-documents/) | Invoices, report cards, certificates, and letters from Docs/Slides/Sheets templates, including Doc Engine placeholder scanning, auto form builder, PIN approval, immutable `TERBIT` PDF hash, and HMAC QR verification. |
 | [`apps-script-notifications`](skills/apps-script-notifications/) | Email, Telegram, and WhatsApp notifications with an outbox, retries, and quota checks. |
-| [`apps-script-security`](skills/apps-script-security/) | Threat modeling, auth, authorization, scopes, secrets, validation, and abuse controls. |
-| [`apps-script-performance`](skills/apps-script-performance/) | Batching, caching, pagination, continuation, and quota-aware optimization. |
+| [`apps-script-security`](skills/apps-script-security/) | Threat modeling, auth/authz, OAuth scopes, Class A–D secret classification & 13 Script Properties rules (R1–R13), XSS, formula injection, and abuse controls. |
+| [`apps-script-performance`](skills/apps-script-performance/) | Batching, Scale Turbo 500+ user patterns (`CacheX` chunking, Lease Cache, contiguous writes, Data Suci), Instant UX PRO (SWR, bootstrap/batch, `reqId`), and quota-aware optimization. |
 | [`apps-script-testing`](skills/apps-script-testing/) | Unit/integration tests, fakes, fixtures, smoke tests, and release gates. |
 | [`apps-script-clasp-deployment`](skills/apps-script-clasp-deployment/) | Local development, clasp, manifests, CI, versioning, deployments, and rollback. |
 | [`apps-script-integrations`](skills/apps-script-integrations/) | Workspace services, Advanced Services, webhooks, and external REST APIs. |
 | [`apps-script-saas`](skills/apps-script-saas/) | Multi-tenant boundaries, roles, entitlements, isolation, audit, and lifecycle. |
 | [`apps-script-ai-integration`](skills/apps-script-ai-integration/) | Secure AI calls, structured output, budgets, privacy, and fallbacks. |
 | [`apps-script-debugging-migration`](skills/apps-script-debugging-migration/) | Diagnosis and controlled migration for auth, quotas, triggers, deployment, and V8. |
-| [`apps-script-hybrid-stack`](skills/apps-script-hybrid-stack/) | Combine Apps Script with free-tier services (Firebase, Supabase, Cloudflare, Turso, Upstash, MongoDB, Neon, Vercel) for scalable hybrid architectures at zero cost. |
+| [`apps-script-hybrid-stack`](skills/apps-script-hybrid-stack/) | Six $0 free-tier 3-layer combinations (Frontend + Backend + Database/Storage) with step-by-step setup guides, CORS-safe templates, and quota monitoring. |
+| [`apps-script-payments-billing`](skills/apps-script-payments-billing/) | Tuition/monthly & one-off billing, `GrupBayar` multi-bill verification, scholarships, browser `jsPDF` HMAC QR receipts, H-3/H-0 reminders, and Indonesian payment gateways (Midtrans, Xendit, Duitku, Tripay, QRIS). |
+| [`apps-script-thermal-printing`](skills/apps-script-thermal-printing/) | 58mm/80mm thermal receipt & shipping label printing via Web Bluetooth ESC/POS, RawBT Android, `@page` print dialog, live Owner directive template editor, Code128 barcode, and HMAC QR verification. |
+| [`apps-script-qr-barcode-attendance`](skills/apps-script-qr-barcode-attendance/) | Mobile camera QR/barcode scanning, anti-fraud GPS geofenced dynamic-QR attendance, offline sync queue, bulk QR ID cards, and public HMAC verification pages. |
+| [`apps-script-file-uploads-drive`](skills/apps-script-file-uploads-drive/) | Client-side Canvas photo compression (<200KB), server magic-byte validation, private structured Drive storage, broken Drive `<img>` URL fixes, and Cloudflare R2 public media offloading. |
+| [`apps-script-data-migration-backup`](skills/apps-script-data-migration-backup/) | Non-destructive Spreadsheet upgrades (header-based upsert, dry-run, delta-sync), scheduled Drive backups + restore drills, and formula-injection-safe Excel/CSV import-export. |
+| [`apps-script-crm-broadcast`](skills/apps-script-crm-broadcast/) | Multi-source CRM contact book, 3-point Indonesian phone normalization, Fonnte `/validate`, anti-ban batched WhatsApp/Email blasts with Lease Cache, and Opt-Out compliance. |
+| [`apps-script-analytics-reporting`](skills/apps-script-analytics-reporting/) | Fast KPI dashboards with pre-computed summary sheets and versioned caching, responsive Chart.js/ECharts, date-range filters, and Excel (`.xlsx`) / print-ready PDF report exports. |
 
 ## Install
 
@@ -82,7 +89,7 @@ cp -r /path/to/GOOGLE-APPSCRIPT-SKILLS/skills/* .agents/skills/
 
 **Option 3 — Open this repo as workspace (easiest):**
 
-Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 22 skills are discovered automatically.
+Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 29 skills are discovered automatically.
 
 Verify installation — Antigravity lists available skills at the start of each conversation.
 

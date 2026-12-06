@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Data Migration & Backup"
+  short_description: "Non-destructive Spreadsheet migration (dry-run/delta-sync), Drive backups, and safe CSV/Excel"
+  brand_color: "#3949AB"
+  default_prompt: "Use $apps-script-data-migration-backup to plan non-destructive Spreadsheet migration, scheduled Drive backups with restore drills, or safe CSV/Excel import-export."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,23 @@
+{
+  "skill_name": "apps-script-crm-broadcast",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bangun modul CRM kontak dan broadcast pengumuman WhatsApp (Fonnte) ke 800 wali santri di aplikasi GAS kami agar nomor WA pesantren tidak kena banned, transaksi lain tidak ikut macet saat blast berjalan, dan wali yang opt-out tidak dikirimi promo.",
+      "expected_output": "Skema 4 sheet (CRM_Kontak, CRM_Interaksi, BlastWA, AntrianNotif), normalisasi nomor 3 titik (08/62), cek nomor terdaftar via Fonnte /validate maks 50/batch, antrean non-blocking dengan flag ANTRIAN_ADA + pointer ANTRIAN_MULAI, Lease Cache (bukan LockService panjang), blast batch 10/20/50 dengan jeda acak 3-8 detik + personalisasi nama + tombol hentikan blast, filter OptOut=YA, dan token tersamar di Script Properties.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Saat ini setiap kali ada pendaftar baru di GAS kami, tombol Daftar loading 5 detik karena server langsung kirim WA Fonnte dan email di dalam LockService, lalu beberapa nomor HP gagal terkirim karena angka 0 di depan hilang di Google Sheets.",
+      "expected_output": "Pindahkan pengiriman WA/Email ke antrean non-blocking AntrianNotif (1x setValues di luar LockService) + trigger berkala, terapkan normalisasi 3 titik (simpan sebagai teks '08..., normalisasi saat baca, konversi 628... saat kirim ke Fonnte), serta dua lapis saklar kanal + matriks event.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Kami ingin menggabungkan kontak dari sheet Pendaftar, Siswa, dan Donatur ke 1 buku kontak CRM tanpa duplikat dan bisa disegmentasi berdasarkan tag.",
+      "expected_output": "Registry SUMBER_KONTAK, sinkronisasi dedup berbasis nomor HP/email ternormalisasi yang mempertahankan Tag, StatusWA, OptOut, dan Catatan eksisting, serta pencatatan riwayat ke CRM_Interaksi.",
+      "files": []
+    }
+  ]
+}

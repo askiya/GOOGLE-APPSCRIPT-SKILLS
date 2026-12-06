@@ -4,25 +4,37 @@
     {
       "id": 1,
       "prompt": "Migrate a pesantren management app from Sheets-as-database (5,000 students, 50 columns, 20 teachers accessing daily) to a scalable hybrid architecture. The app tracks attendance, grades, payments, and dorm assignments. Budget must remain $0. Images and report cards are stored in Google Drive.",
-      "expected_output": "Pattern selection with rationale (likely Pattern A or B based on relational needs), free-tier capacity calculation showing headroom, adapter code for the chosen service, dual-write migration plan, quota monitoring setup, and Google Drive integration for file storage. Should identify that 20 teachers × ~200 reads/day = 4,000 reads well within Firestore's 50K limit or Supabase's unlimited API.",
+      "expected_output": "Combo 2 (Supabase Relational) or Combo 3 (Firebase) selection with rationale, Read-Direct via RLS/Rules + Write-via-GAS architecture diagram, beginner-friendly step-by-step setup guide, free-tier capacity calculation showing headroom, adapter code, dual-write migration plan, keep-alive trigger if Supabase, quota monitoring setup, and Google Drive integration for report cards.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "Build a small e-commerce catalog (500 products, product images, shopping cart) as a PWA. Frontend must load fast globally. Backend is Google Apps Script. Budget is $0. Expect up to 2,000 daily visitors.",
-      "expected_output": "Composite pattern recommendation (Pattern C + A or C + B): Cloudflare Pages for static frontend, Workers as edge proxy with KV caching, GAS backend for cart/order logic, Firestore or Supabase for product data, R2 for product images (zero egress), Google Drive for order documents. Cache-hit ratio calculation showing 2,000 users is feasible. Template adapter code for the chosen DB and Cloudflare Worker config.",
+      "expected_output": "Combo 4 (Cloudflare Edge Turbo) + Combo 2/3 recommendation: Cloudflare Pages for static PWA frontend, Workers as edge proxy with KV caching (passing _proxySecret via query param, never HTTP headers), GAS backend for cart/order logic, Supabase or Firestore for product data, R2 for product images (zero egress), Google Drive for order documents, step-by-step setup instructions, and cache-hit headroom calculation.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "Our GAS web app processes form submissions that trigger a 10-step workflow (validate, enrich data, generate PDF, send emails, update 3 sheets, notify Slack). Each full run takes ~8 minutes, exceeding the 6-minute GAS limit. We need to keep using GAS. How do we fix this without spending money?",
-      "expected_output": "Pattern E recommendation (Upstash QStash for job queue). Break the workflow into idempotent chunks of < 5 minutes each. First chunk runs in doPost, enqueues remaining steps to QStash with the GAS doPost URL as callback. Each callback processes the next chunk and enqueues the following one. Include checkpointing via Script Properties, idempotency keys, and error recovery. Template code using qstashPublish and handleQStashCallback.",
+      "expected_output": "Combo 5 (Upstash QStash job queue) recommendation. Break workflow into idempotent chunks < 5 minutes each. First chunk runs in doPost, enqueues remaining steps to QStash with GAS doPost URL + callback secret in query/payload (not headers). Include checkpointing via Upstash Redis or Script Properties, step-by-step Upstash setup, and error recovery.",
       "files": []
     },
     {
       "id": 4,
       "prompt": "Design a multi-tenant SaaS application for 50 small laundry businesses. Each tenant has their own data (customers, orders, inventory). Need proper data isolation, user auth, and the ability to add tenants without code changes. Must be free or near-free.",
-      "expected_output": "Pattern evaluation comparing tenant-per-database (Turso, 500 DBs free) vs shared-database-with-RLS (Supabase) vs collection-per-tenant (Firestore). Should recommend either Pattern D (Turso: 50 DBs out of 500 free) or Pattern B (Supabase with RLS policies). Include auth strategy, tenant provisioning flow, data isolation verification, and the upgrade path when exceeding 50 tenants. Warn about Supabase inactivity pause and recommend keep-alive.",
+      "expected_output": "Combo 5 evaluation comparing tenant-per-database (Turso, 500 DBs free) vs shared-database-with-RLS (Combo 2 Supabase). Include auth strategy, tenant provisioning flow, step-by-step setup, data isolation verification, keep-alive warning for Supabase, and upgrade path when exceeding 50 tenants.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Saya pemula ingin membuat aplikasi kasir toko dengan Google Apps Script dan Google Sheets, tapi tidak mau pakai iframe Google dan ingin bisa di-install di HP (PWA) pakai GitHub Pages atau Cloudflare Pages gratis. Tolong kasih arsitektur dan cara setup langkah demi langkahnya.",
+      "expected_output": "Rekomendasi Combo 1 (GAS Decoupled PWA: GitHub/Cloudflare Pages + GAS Pure REST API + Google Sheets/Drive) dalam suara Santriverse, lengkap dengan panduan step-by-step Bahasa Indonesia: siapkan Sheets, pasang gas-rest-router.js (ContentService JSON) + Script Properties, deploy Web App Anyone, pasang frontend-gas-client.js dengan trik CORS-safe text/plain + redirect follow, manifest.json & sw.js, deploy ke GitHub/Cloudflare Pages via Git, dan uji koneksi.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Saya mau bikin web app dengan Next.js + Tailwind sebagai frontend, tapi backend-nya tetap Google Apps Script supaya bisa generate PDF Google Docs dan kirim email, lalu databasenya pakai Supabase gratis. Gimana kombinasi dan cara menyambungkannya?",
+      "expected_output": "Rekomendasi gabungan Combo 6 (Modern Frontend Next.js + GAS Backend) + Combo 2 (Supabase PostgreSQL), penjelasan BFF Route Handler (/api/gas) untuk menyembunyikan URL /exec dan mengirim _proxySecret via query param (bukan HTTP header), catatan lisensi Vercel Hobby non-komersial vs Cloudflare Pages gratis komersial, langkah setup env vars, RLS read-only browser, dan trigger keep-alive 6 hari.",
       "files": []
     }
   ]

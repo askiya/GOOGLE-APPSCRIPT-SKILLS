@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Payments & Billing"
+  short_description: "SPP/tuition billing, GrupBayar multi-bill receipts, jsPDF QR HMAC, and ID payment gateways"
+  brand_color: "#00897B"
+  default_prompt: "Use $apps-script-payments-billing to design and build billing, GrupBayar multi-bill verification, jsPDF HMAC receipts, reminders, or Indonesian payment gateway integration."
+policy:
+  allow_implicit_invocation: true

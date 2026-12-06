@@ -66,9 +66,18 @@ Do not return stack traces, tokens, raw upstream responses, or internal authoriz
 - Check concurrent `google.script.run` interactions and disable duplicate submits where needed.
 - Verify deployment URLs and permissions without committing identifiers.
 
+## Decoupled REST API rules (external frontend -> GAS)
+
+When serving an external frontend (GitHub Pages, Cloudflare Pages, Vercel, Next.js, Vite, Blogger) instead of HTML Service:
+
+- Return JSON via `ContentService.createTextOutput(JSON.stringify(envelope)).setMimeType(ContentService.MimeType.JSON)`.
+- Send browser `POST` requests with `Content-Type: text/plain;charset=utf-8` and `redirect: 'follow'` so browsers skip CORS preflight `OPTIONS` (which Apps Script cannot handle).
+- Apps Script `doGet(e)` and `doPost(e)` do not expose HTTP request headers: pass session tokens in the JSON body (`_token`) and server-to-server proxy secrets via query parameter (`_proxySecret`), verified with constant-time comparison.
+- For full Frontend + Backend + Database combinations and step-by-step deployment guides, pair with `apps-script-hybrid-stack`.
+
 ## Boundaries
 
-Use `apps-script-ui-ux` for visual and accessibility depth, `apps-script-security` for a threat-led audit, and `apps-script-pwa` for service-worker/installability decisions.
+Use `apps-script-hybrid-stack` for 3-layer decoupled frontend/backend/database combinations (Supabase, Firebase, Cloudflare Workers/Pages/R2, Turso, Upstash, Neon, GitHub Pages), `apps-script-ui-ux` for visual and accessibility depth, `apps-script-security` for a threat-led audit, and `apps-script-pwa` for service-worker/installability decisions.
 
 ## Reference
 

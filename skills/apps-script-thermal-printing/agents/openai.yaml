@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Thermal Printing"
+  short_description: "58/80mm thermal receipt printing via Web Bluetooth ESC/POS, RawBT Android, and template editor"
+  brand_color: "#5E35B1"
+  default_prompt: "Use $apps-script-thermal-printing to add 58mm/80mm thermal receipt or shipping label printing with Web Bluetooth, RawBT fallback, and Owner template editing."
+policy:
+  allow_implicit_invocation: true
