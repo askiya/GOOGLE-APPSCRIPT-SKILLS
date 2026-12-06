@@ -157,6 +157,48 @@ for (const doc of ['README.md', 'README.en.md', 'CONTRIBUTING.md', 'SECURITY.md'
   else validateLocalLinks(file);
 }
 
+const indexFile = path.join(root, 'index.json');
+if (!fs.existsSync(indexFile)) {
+  fail('Missing root index.json (run: npm run generate:index)');
+} else {
+  try {
+    const pkg = JSON.parse(read(path.join(root, 'package.json')));
+    const idx = JSON.parse(read(indexFile));
+    if (idx.version !== pkg.version) {
+      fail(`index.json version (${idx.version}) does not match package.json (${pkg.version})`);
+    }
+    const idxSkills = Array.isArray(idx.skills) ? idx.skills : [];
+    const idxIds = new Set(idxSkills.map(s => s.id));
+    if (idx.skillCount !== names.size || idxIds.size !== names.size) {
+      fail(`index.json skill count (${idxIds.size}) does not match skills/ (${names.size})`);
+    }
+    for (const id of names) {
+      if (!idxIds.has(id)) fail(`index.json missing skill ${id}`);
+    }
+    for (const entry of idxSkills) {
+      if (!names.has(entry.id)) fail(`index.json references unknown skill ${entry.id}`);
+      if (!entry.entrypoint || !fs.existsSync(path.join(root, entry.entrypoint))) {
+        fail(`index.json invalid entrypoint for ${entry.id}: ${entry.entrypoint}`);
+      }
+      const actualMeta = parseFrontmatter(read(path.join(root, entry.entrypoint)), entry.entrypoint);
+      if (entry.description !== actualMeta.description) {
+        fail(`index.json description out of sync for ${entry.id} (run: npm run generate:index)`);
+      }
+    }
+    for (const [bundleName, bundle] of Object.entries(idx.bundles || {})) {
+      if (!Array.isArray(bundle.skills) || !bundle.skills.length) {
+        fail(`index.json bundle '${bundleName}' has no skills`);
+        continue;
+      }
+      for (const sid of bundle.skills) {
+        if (!names.has(sid)) fail(`index.json bundle '${bundleName}' references unknown skill ${sid}`);
+      }
+    }
+  } catch (error) {
+    fail(`Invalid index.json (${error.message})`);
+  }
+}
+
 for (const message of warnings) console.warn(`WARN  ${message}`);
 for (const message of errors) console.error(`ERROR ${message}`);
 

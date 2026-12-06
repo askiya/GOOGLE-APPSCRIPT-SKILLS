@@ -51,6 +51,13 @@ The 4-Phase Systematic Debugging + 3-Strike Escape Hatch in `apps-script-debuggi
 - License: MIT (<https://github.com/obra/superpowers>)
 - Material included: conceptual engineering workflow adaptations written originally for Apps Script; no upstream skill files, hooks, or worktree scripts are bundled.
 
+## Google Skills & Antigravity Skills (Discovery & Packaging)
+
+The root machine-readable [`index.json`](../index.json) catalog and curated bundle-based installation (`-Bundle` / `--bundle`) were independently designed after studying [google/skills](https://github.com/google/skills) (Apache-2.0) and [rmyndharis/antigravity-skills](https://github.com/rmyndharis/antigravity-skills) (MIT).
+
+- Upstreams: <https://github.com/google/skills> (Apache-2.0) and <https://github.com/rmyndharis/antigravity-skills> (MIT)
+- Material included: packaging and discovery conventions only; no upstream skill content or scripts are bundled.
+
 ## UI component research
 
 Magic UI, SyntaxUI, Lenis, Svelte Animations, React Bits, and demonstration repositories may be used as attributed research references. No code or assets from those projects are included by this change. Each future incorporation must pass the license, compatibility, security, and attribution gate in `apps-script-design-research`.

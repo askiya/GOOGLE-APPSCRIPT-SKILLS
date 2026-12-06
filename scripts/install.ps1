@@ -1,5 +1,7 @@
 param(
   [string]$Skill,
+  [string]$Bundle,
+  [switch]$ListBundles,
   [string]$Destination = (Join-Path $HOME '.agents\skills'),
   [switch]$Force
 )
@@ -7,9 +9,32 @@ param(
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $skillsRoot = Join-Path $repoRoot 'skills'
+$indexFile = Join-Path $repoRoot 'index.json'
 
 if (-not (Test-Path -LiteralPath $skillsRoot -PathType Container)) {
   throw "Skills directory not found: $skillsRoot"
+}
+
+function Load-Bundles {
+  if (-not (Test-Path -LiteralPath $indexFile -PathType Leaf)) {
+    throw "Bundle catalog index.json not found: $indexFile"
+  }
+  $idx = Get-Content -LiteralPath $indexFile -Raw -Encoding UTF8 | ConvertFrom-Json
+  return $idx.bundles
+}
+
+if ($ListBundles) {
+  $bundles = Load-Bundles
+  Write-Output "Available bundles:"
+  foreach ($prop in $bundles.PSObject.Properties) {
+    $b = $prop.Value
+    Write-Output ("  - {0} ({1} skills): {2}" -f $prop.Name, $b.skills.Count, $b.description)
+  }
+  exit 0
+}
+
+if ($Skill -and $Bundle) {
+  throw "Specify either -Skill or -Bundle, not both."
 }
 
 $sourceDirs = if ($Skill) {
@@ -19,6 +44,22 @@ $sourceDirs = if ($Skill) {
     throw "Unknown skill '$Skill'. Available: $available"
   }
   @(Get-Item -LiteralPath $candidate)
+} elseif ($Bundle) {
+  $bundles = Load-Bundles
+  $entry = $bundles.PSObject.Properties[$Bundle]
+  if (-not $entry) {
+    $available = ($bundles.PSObject.Properties.Name) -join ', '
+    throw "Unknown bundle '$Bundle'. Available: $available"
+  }
+  $items = @()
+  foreach ($sid in $entry.Value.skills) {
+    $candidate = Join-Path $skillsRoot $sid
+    if (-not (Test-Path -LiteralPath $candidate -PathType Container)) {
+      throw "Bundle '$Bundle' references missing skill '$sid'."
+    }
+    $items += Get-Item -LiteralPath $candidate
+  }
+  $items
 } else {
   @(Get-ChildItem -LiteralPath $skillsRoot -Directory)
 }
@@ -44,4 +85,4 @@ foreach ($source in $sourceDirs) {
 }
 
 Write-Output ("Installed {0} skill(s) to {1}: {2}" -f $installed.Count, $Destination, ($installed -join ', '))
-Write-Output 'Restart Codex if the skills do not appear automatically.'
+Write-Output 'Restart your AI agent if the skills do not appear automatically.'

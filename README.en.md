@@ -42,6 +42,30 @@ A production-focused collection of **29 modular agent skills** for researching v
 
 ## Install
 
+### One-line install (`npx skills add`)
+
+Compatible with Antigravity, Codex, Claude Code, Cursor, and Gemini CLI via the [`agentskills.io`](https://agentskills.io) spec (machine-readable catalog in [`index.json`](index.json)):
+
+```bash
+npx skills add askiya/GOOGLE-APPSCRIPT-SKILLS
+```
+
+### Curated Bundles (Keep Agent Context Lean)
+
+Install only the bundle matching your project (`starter`, `pesantren-sekolah`, `kasir-umkm`, `hybrid-scale`, `ui-craft`, or `audit-ops`):
+
+```powershell
+.\scripts\install.ps1 -ListBundles
+.\scripts\install.ps1 -Bundle hybrid-scale
+```
+
+```bash
+./scripts/install.sh --list-bundles
+./scripts/install.sh --bundle hybrid-scale
+```
+
+### Local clone & installer (all 29 skills)
+
 ```bash
 git clone https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS.git
 cd GOOGLE-APPSCRIPT-SKILLS

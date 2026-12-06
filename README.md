@@ -59,7 +59,40 @@ Repository ini mengubah empat prompt besar yang bercampur menjadi skill kecil da
 
 ## Instalasi
 
-### Opsi A — installer otomatis (direkomendasikan)
+### Instalasi Cepat 1 Baris (`npx skills add`)
+
+Untuk Antigravity, Codex, Claude Code, Cursor, atau Gemini CLI yang mendukung standar [`agentskills.io`](https://agentskills.io) (daftar machine-readable tersedia di [`index.json`](index.json)):
+
+```bash
+npx skills add askiya/GOOGLE-APPSCRIPT-SKILLS
+```
+
+### Pasang Per Bundle (Hemat Context Window)
+
+Jika tidak memakai SantriHub MCP, pasang hanya paket bundle sesuai jenis proyek Anda agar context window AI agent tetap ramping:
+
+| Bundle | Jumlah | Fokus Proyek |
+| --- | :---: | --- |
+| `starter` | 6 skill | Inti proyek baru: `builder`, `prd`, `architect`, `web-app`, `sheets-data-layer`, `clasp-deployment` |
+| `pesantren-sekolah` | 9 skill | SPP/tagihan, absensi QR/GPS, rapor/surat PDF, CRM WA wali, upload Drive privat, UI Arab/RTL |
+| `kasir-umkm` | 8 skill | POS kasir, printer thermal 58/80mm, grafik laporan omzet, upload foto produk |
+| `hybrid-scale` | 7 skill | Hybrid Stack 6 Combo (Cloudflare/GH Pages/Next.js + GAS + Supabase/Firebase/Turso/Neon), PWA, Scale Turbo, migrasi/backup |
+| `ui-craft` | 4 skill | Riset visual & `DESIGN.md`, UI Anti-Slop + preset Indonesia + Arab/RTL, Motion/GSAP, PWA |
+| `audit-ops` | 5 skill | Security adversarial (`audit-gs.mjs`), performa, testing TDD, systematic debugging, deployment |
+
+```powershell
+# Windows PowerShell — lihat semua bundle atau pasang 1 bundle
+.\scripts\install.ps1 -ListBundles
+.\scripts\install.ps1 -Bundle pesantren-sekolah -Destination "$env:USERPROFILE\.gemini\config\skills" -Force
+```
+
+```bash
+# macOS / Linux
+./scripts/install.sh --list-bundles
+./scripts/install.sh --bundle pesantren-sekolah
+```
+
+### Opsi A — installer otomatis (semua 29 skill)
 
 Clone repository:
 

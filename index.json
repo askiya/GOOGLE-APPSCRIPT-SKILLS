@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "name": "google-appscript-skills",
+  "version": "1.4.0",
+  "repository": "https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS",
+  "spec": "https://agentskills.io",
+  "skillCount": 29,
+  "bundles": {
+    "starter": {
+      "title": "Starter Core",
+      "description": "6 skill inti untuk memulai aplikasi Apps Script dari PRD hingga deploy aman.",
+      "skills": [
+        "apps-script-builder",
+        "apps-script-prd",
+        "apps-script-architect",
+        "apps-script-web-app",
+        "apps-script-sheets-data-layer",
+        "apps-script-clasp-deployment"
+      ]
+    },
+    "pesantren-sekolah": {
+      "title": "Pesantren & Sekolah",
+      "description": "9 skill untuk sistem SPP/tagihan, absensi QR/GPS, rapor/surat PDF, CRM WA wali, upload Drive privat, dan UI/UX Arab/RTL.",
+      "skills": [
+        "apps-script-builder",
+        "apps-script-prd",
+        "apps-script-ui-ux",
+        "apps-script-auth",
+        "apps-script-payments-billing",
+        "apps-script-qr-barcode-attendance",
+        "apps-script-file-uploads-drive",
+        "apps-script-documents",
+        "apps-script-crm-broadcast"
+      ]
+    },
+    "kasir-umkm": {
+      "title": "Kasir & UMKM",
+      "description": "8 skill untuk POS toko/kantin, cetak struk thermal 58/80mm, grafik laporan omzet, dan upload foto produk.",
+      "skills": [
+        "apps-script-builder",
+        "apps-script-prd",
+        "apps-script-ui-ux",
+        "apps-script-web-app",
+        "apps-script-sheets-data-layer",
+        "apps-script-thermal-printing",
+        "apps-script-analytics-reporting",
+        "apps-script-file-uploads-drive"
+      ]
+    },
+    "hybrid-scale": {
+      "title": "Hybrid Stack & Scale",
+      "description": "7 skill untuk arsitektur 3 lapis (Cloudflare/GitHub Pages/Next.js + GAS + Supabase/Firebase/Turso/Neon), PWA, Scale Turbo, dan migrasi/backup.",
+      "skills": [
+        "apps-script-builder",
+        "apps-script-hybrid-stack",
+        "apps-script-web-app",
+        "apps-script-pwa",
+        "apps-script-performance",
+        "apps-script-security",
+        "apps-script-data-migration-backup"
+      ]
+    },
+    "ui-craft": {
+      "title": "UI/UX Craft & Motion",
+      "description": "4 skill khusus riset visual/DESIGN.md, UI anti-slop + preset Indonesia + Arab/RTL, animasi Motion/GSAP, dan PWA.",
+      "skills": [
+        "apps-script-design-research",
+        "apps-script-ui-ux",
+        "apps-script-motion",
+        "apps-script-pwa"
+      ]
+    },
+    "audit-ops": {
+      "title": "Security Audit & Ops",
+      "description": "5 skill untuk audit security adversarial (audit-gs.mjs), optimasi performa, testing TDD, systematic debugging, dan deployment clasp.",
+      "skills": [
+        "apps-script-security",
+        "apps-script-performance",
+        "apps-script-testing",
+        "apps-script-debugging-migration",
+        "apps-script-clasp-deployment"
+      ]
+    }
+  },
+  "skills": [
+    {
+      "id": "apps-script-ai-integration",
+      "name": "apps-script-ai-integration",
+      "category": "core",
+      "description": "Design, implement, or review secure AI model integrations from Google Apps Script. Use for calling Gemini, OpenAI, or another model API with UrlFetchApp; structured outputs; prompt/data boundaries; key storage; token and cost budgets; retries; moderation; caching; evaluation; and human review. Do not invent current model names, pricing, limits, or API fields—verify them from the provider's official documentation before implementation.",
+      "path": "skills/apps-script-ai-integration",
+      "entrypoint": "skills/apps-script-ai-integration/SKILL.md",
+      "bundles": [],
+      "references": [
+        "skills/apps-script-ai-integration/references/ai-integration-checklist.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-analytics-reporting",
+      "name": "apps-script-analytics-reporting",
+      "category": "domain",
+      "description": "Build fast analytics dashboards, periodic financial/academic/inventory summary reports, responsive Chart.js or ECharts visualizations, date-range and unit filters, and Excel (.xlsx) or print-ready PDF report exports for Google Apps Script web apps. Uses pre-computed summary sheets and versioned server caching so dashboards over thousands of rows load instantaneously without burning Sheets quotas. Do not use for individual invoices/certificates (use apps-script-documents) or raw Sheets CRUD (use apps-script-sheets-data-layer).",
+      "path": "skills/apps-script-analytics-reporting",
+      "entrypoint": "skills/apps-script-analytics-reporting/SKILL.md",
+      "bundles": [
+        "kasir-umkm"
+      ],
+      "references": [
+        "skills/apps-script-analytics-reporting/references/analytics-and-export-playbook.md"
+      ],
+      "templates": [
+        "skills/apps-script-analytics-reporting/templates/analytics-aggregator.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-architect",
+      "name": "apps-script-architect",
+      "category": "architecture",
+      "description": "Design or review Google Apps Script application architecture before implementation. Use for new Apps Script systems, major features, unclear requirements, folder/data-flow decisions, Spreadsheet-backed apps, web apps, add-ons, automation, scalability, quota planning, or production-readiness plans. Do not use for a narrow isolated code fix when the architecture is already established; use the relevant implementation or debugging skill instead.",
+      "path": "skills/apps-script-architect",
+      "entrypoint": "skills/apps-script-architect/SKILL.md",
+      "bundles": [
+        "starter"
+      ],
+      "references": [
+        "skills/apps-script-architect/references/architecture-checklist.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-auth",
+      "name": "apps-script-auth",
+      "category": "core",
+      "description": "Implement login, sessions, roles, and per-record permissions for Google Apps Script web apps. Use when an app needs users to sign in (Google account or app-managed username/password), role-based menus and actions, \"ustadz only sees own class\" style ownership rules, logout, session expiry, login rate limiting, or password reset. Use apps-script-security for a full audit and apps-script-saas for multi-tenant isolation.",
+      "path": "skills/apps-script-auth",
+      "entrypoint": "skills/apps-script-auth/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah"
+      ],
+      "references": [
+        "skills/apps-script-auth/references/auth-patterns.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-automation",
+      "name": "apps-script-automation",
+      "category": "core",
+      "description": "Build or repair Google Apps Script automations using simple or installable triggers, time-driven jobs, event handlers, queues, checkpoints, retries, notifications, and scheduled workflows. Use when automation must be idempotent, quota-aware, resumable, observable, and recoverable. Do not use for general one-off functions without an event or schedule boundary.",
+      "path": "skills/apps-script-automation",
+      "entrypoint": "skills/apps-script-automation/SKILL.md",
+      "bundles": [],
+      "references": [
+        "skills/apps-script-automation/references/automation-checklist.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-builder",
+      "name": "apps-script-builder",
+      "category": "workflow",
+      "description": "Opening skill for every new Google Apps Script project built with Santriverse (\"buatkan aplikasi\", \"bikin web app sekolah/toko\", \"mulai proyek Apps Script\"). Confirms Apps Script is the right fit, then guides seven gated phases (PRD, UI/UX with design references, architecture, build, security, performance and tests, deploy), loading the right apps-script-* skill per phase and speaking as Santriverse. Same flow as santriverse-builder in MONOREPO-SKILLS.",
+      "path": "skills/apps-script-builder",
+      "entrypoint": "skills/apps-script-builder/SKILL.md",
+      "bundles": [
+        "starter",
+        "pesantren-sekolah",
+        "kasir-umkm",
+        "hybrid-scale"
+      ],
+      "references": [
+        "skills/apps-script-builder/references/fase.md",
+        "skills/apps-script-builder/references/suara-santriverse.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-clasp-deployment",
+      "name": "apps-script-clasp-deployment",
+      "category": "operations",
+      "description": "Set up, repair, or review local Google Apps Script development and releases using clasp, appsscript.json, Git, npm scripts, CI, versions, and deployments. Use for cloning or creating projects, source layout, manifest/scopes, push/pull safety, test deployments, release checklists, rollback, and secret hygiene. Do not perform a production deployment without verifying the target, diff, scopes, execution identity, and user authorization.",
+      "path": "skills/apps-script-clasp-deployment",
+      "entrypoint": "skills/apps-script-clasp-deployment/SKILL.md",
+      "bundles": [
+        "starter",
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-clasp-deployment/references/release-checklist.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-crm-broadcast",
+      "name": "apps-script-crm-broadcast",
+      "category": "domain",
+      "description": "Build integrated CRM contact management and anti-ban WhatsApp (Fonnte) and Email broadcast/blast workflows for Google Apps Script. Covers multi-source contact sync (students, parents, customers) with deduplication and segmentation tags, 3-point Indonesian phone normalization (08/62), Fonnte /validate number checks, non-blocking outbox queuing with execution-saving pointers, batched blasts (10/20/50) with random 3-8s delays, lease-cache concurrency, two-layer event toggles, and strict Opt-Out compliance. Do not use for simple one-off alert wiring (use apps-script-notifications).",
+      "path": "skills/apps-script-crm-broadcast",
+      "entrypoint": "skills/apps-script-crm-broadcast/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah"
+      ],
+      "references": [
+        "skills/apps-script-crm-broadcast/references/crm-broadcast-playbook.md"
+      ],
+      "templates": [
+        "skills/apps-script-crm-broadcast/templates/crm-broadcast-core.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-data-migration-backup",
+      "name": "apps-script-data-migration-backup",
+      "category": "operations",
+      "description": "Build safe data migration, scheduled Drive backups with restore drills, and formula-injection-safe Excel/CSV import-export for Google Apps Script. Supports non-destructive Spreadsheet-to-Spreadsheet app upgrades (header-based mapping, idempotent upsert, dry-run preview, delta-sync before cutover), scheduled JSON/CSV snapshots of Sheets/Supabase/Firestore to private Google Drive folders with retention rotation, and validated bulk CSV/XLSX imports. Do not use for general Sheets CRUD schemas (use apps-script-sheets-data-layer).",
+      "path": "skills/apps-script-data-migration-backup",
+      "entrypoint": "skills/apps-script-data-migration-backup/SKILL.md",
+      "bundles": [
+        "hybrid-scale"
+      ],
+      "references": [
+        "skills/apps-script-data-migration-backup/references/migration-backup-and-csv.md"
+      ],
+      "templates": [
+        "skills/apps-script-data-migration-backup/templates/migration-and-backup.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-debugging-migration",
+      "name": "apps-script-debugging-migration",
+      "category": "operations",
+      "description": "Diagnose Google Apps Script failures and migrate legacy projects safely. Use for runtime errors, authorization and scope failures, trigger problems, quota/timeouts, web-app deployment mismatches, Spreadsheet schema drift, external API failures, Rhino-to-V8 cleanup, deprecated services, and controlled refactors. Diagnose from evidence before changing behavior, and preserve a rollback path for migrations.",
+      "path": "skills/apps-script-debugging-migration",
+      "entrypoint": "skills/apps-script-debugging-migration/SKILL.md",
+      "bundles": [
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-debugging-migration/references/diagnostic-runbook.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-design-research",
+      "name": "apps-script-design-research",
+      "category": "ui-ux",
+      "description": "Research visual direction and UI/UX inspiration for Google Apps Script interfaces from hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.",
+      "path": "skills/apps-script-design-research",
+      "entrypoint": "skills/apps-script-design-research/SKILL.md",
+      "bundles": [
+        "ui-craft"
+      ],
+      "references": [
+        "skills/apps-script-design-research/references/design-system-master-and-dials.md",
+        "skills/apps-script-design-research/references/dribbble-research-playbook.md",
+        "skills/apps-script-design-research/references/screenshot-to-design-md.md",
+        "skills/apps-script-design-research/references/source-compatibility.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-documents",
+      "name": "apps-script-documents",
+      "category": "domain",
+      "description": "Generate documents and PDFs from Google Docs, Slides, or Sheets templates with Apps Script, such as invoices, receipts, report cards (rapor), certificates, letters, and ID cards. Supports dynamic template placeholder scanning ({{...}}) to auto-build input forms, multi-slot official approval (Google Auth + PIN), immutable TERBIT status with PDF SHA-256 hash and public HMAC QR verification, Drive folder organization, least-privilege sharing, and bulk checkpoint generation. Do not use for general Sheets data modeling; see apps-script-sheets-data-layer.",
+      "path": "skills/apps-script-documents",
+      "entrypoint": "skills/apps-script-documents/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah"
+      ],
+      "references": [
+        "skills/apps-script-documents/references/doc-engine-scanner-approval.md",
+        "skills/apps-script-documents/references/document-recipes.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-file-uploads-drive",
+      "name": "apps-script-file-uploads-drive",
+      "category": "domain",
+      "description": "Build fast, reliable, and secure file and photo uploads for Google Apps Script web apps using client-side Canvas image compression (WebP/JPEG under 200KB), structured Google Drive folders, safe MIME/size validation, private document proxy viewing (KTP, transfer proofs, PDFs without public links), broken Google Drive <img> URL fixes, and optional Cloudflare R2 offloading for public product images. Do not use for generating PDFs from Docs/Slides templates (use apps-script-documents) or Sheets schemas.",
+      "path": "skills/apps-script-file-uploads-drive",
+      "entrypoint": "skills/apps-script-file-uploads-drive/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah",
+        "kasir-umkm"
+      ],
+      "references": [
+        "skills/apps-script-file-uploads-drive/references/upload-compression-and-drive-security.md"
+      ],
+      "templates": [
+        "skills/apps-script-file-uploads-drive/templates/drive-upload-client.js",
+        "skills/apps-script-file-uploads-drive/templates/drive-upload-service.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-hybrid-stack",
+      "name": "apps-script-hybrid-stack",
+      "category": "architecture",
+      "description": "Design and build 3-layer hybrid architectures for Google Apps Script combining Frontend (GitHub/Cloudflare Pages, Vercel, Next.js/Vite/Astro), Backend (GAS Pure REST API via ContentService, Cloudflare Workers, Upstash QStash), and Database/Storage (Sheets, Supabase, Firebase Firestore, Turso, Neon, MongoDB, Upstash Redis, Cloudflare R2, Drive). Includes 6 $0 free-tier combinations with Indonesian step-by-step setup guides, CORS-safe fetch templates, RLS/Rules, migration, and quota monitoring. Do not use for pure Workspace-only scripts.",
+      "path": "skills/apps-script-hybrid-stack",
+      "entrypoint": "skills/apps-script-hybrid-stack/SKILL.md",
+      "bundles": [
+        "hybrid-scale"
+      ],
+      "references": [
+        "skills/apps-script-hybrid-stack/references/free-tier-quota-matrix.md",
+        "skills/apps-script-hybrid-stack/references/hybrid-architecture-patterns.md",
+        "skills/apps-script-hybrid-stack/references/migration-checklist.md",
+        "skills/apps-script-hybrid-stack/references/panduan-combo-1-decoupled-sheets.md",
+        "skills/apps-script-hybrid-stack/references/panduan-combo-2-supabase-hybrid.md",
+        "skills/apps-script-hybrid-stack/references/panduan-combo-3-firebase-hybrid.md",
+        "skills/apps-script-hybrid-stack/references/panduan-combo-4-cloudflare-turbo.md",
+        "skills/apps-script-hybrid-stack/references/panduan-combo-5-6-scale-modern.md",
+        "skills/apps-script-hybrid-stack/references/panduan-kombinasi-frontend-backend-db.md",
+        "skills/apps-script-hybrid-stack/references/quota-monitor-template.md"
+      ],
+      "templates": [
+        "skills/apps-script-hybrid-stack/templates/cloudflare-worker-proxy.js",
+        "skills/apps-script-hybrid-stack/templates/firebase-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/frontend-gas-client.js",
+        "skills/apps-script-hybrid-stack/templates/gas-rest-router.js",
+        "skills/apps-script-hybrid-stack/templates/mongodb-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/neon-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/supabase-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/turso-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/upstash-adapter.js",
+        "skills/apps-script-hybrid-stack/templates/vercel-edge-proxy.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-integrations",
+      "name": "apps-script-integrations",
+      "category": "core",
+      "description": "Design, implement, or review Google Apps Script integrations with Google Workspace services, Advanced Services, Google APIs, webhooks, and external REST APIs using UrlFetchApp. Use for request/response contracts, OAuth, pagination, batching, rate limits, retries, signatures, idempotency, and synchronization. Do not expose keys to client HTML or assume a Google service call is authorized simply because the script owner can access it.",
+      "path": "skills/apps-script-integrations",
+      "entrypoint": "skills/apps-script-integrations/SKILL.md",
+      "bundles": [],
+      "references": [
+        "skills/apps-script-integrations/references/integration-checklist.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-motion",
+      "name": "apps-script-motion",
+      "category": "ui-ux",
+      "description": "Build modern, animated Apps Script interfaces (both HTML Service and decoupled Hybrid frontends) with Tailwind CSS v4, Motion (vanilla Framer Motion), GSAP ScrollTrigger/SplitText, View Transitions, auto-animate, Lenis, mobile micro-interactions (bottom sheet, optimistic undo toast, skeleton crossfade, Rupiah count-up), and optional single-file React + Framer Motion builds. Keeps motion purposeful, fast on low-end phones, and reduced-motion safe.",
+      "path": "skills/apps-script-motion",
+      "entrypoint": "skills/apps-script-motion/SKILL.md",
+      "bundles": [
+        "ui-craft"
+      ],
+      "references": [
+        "skills/apps-script-motion/references/mobile-micro-interactions.md",
+        "skills/apps-script-motion/references/motion-recipes.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-notifications",
+      "name": "apps-script-notifications",
+      "category": "domain",
+      "description": "Send reliable notifications from Google Apps Script by email, Telegram bot, or WhatsApp gateway, and receive bot messages through a doPost webhook. Use for reminders, receipts, approvals, payment or attendance alerts, broadcast to parents or customers, an outbox queue with retries, quota checks, deduplication, opt-in, and message templates. Use apps-script-integrations for general REST adapters and apps-script-automation for trigger design.",
+      "path": "skills/apps-script-notifications",
+      "entrypoint": "skills/apps-script-notifications/SKILL.md",
+      "bundles": [],
+      "references": [
+        "skills/apps-script-notifications/references/notification-recipes.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-payments-billing",
+      "name": "apps-script-payments-billing",
+      "category": "domain",
+      "description": "Build complete billing, tuition (SPP), installment, receipt, and Indonesian payment gateway workflows for Google Apps Script (Sheets or Hybrid Supabase/Firestore). Supports monthly bulk billing (1 row per subject per period), one-off fees, 1 transfer proof paying multiple bills (GrupBayar), atomic 1-click verification, scholarships/discounts, client-side jsPDF receipts with HMAC QR verification, H-3/H-0 reminders, and Midtrans/Xendit/Duitku/Tripay/QRIS webhooks with idempotency. Do not use for thermal POS receipts (use apps-script-thermal-printing) or generic CRUD schemas.",
+      "path": "skills/apps-script-payments-billing",
+      "entrypoint": "skills/apps-script-payments-billing/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah"
+      ],
+      "references": [
+        "skills/apps-script-payments-billing/references/billing-schema-and-rules.md",
+        "skills/apps-script-payments-billing/references/payment-gateway-id.md"
+      ],
+      "templates": [
+        "skills/apps-script-payments-billing/templates/billing-core.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-performance",
+      "name": "apps-script-performance",
+      "category": "quality",
+      "description": "Diagnose and optimize slow, quota-heavy, or timeout-prone Google Apps Script code for both HTML Service and decoupled REST web apps. Covers Sheets batching, contiguous-row updates, CacheX chunking past the 100KB CacheService limit, versioned cache invalidation, Lease Cache instead of long LockService holds, SWR + 1-call bootstrap/batch (Instant UX PRO), idempotent reqId writes, continuation triggers, UrlFetch batching, and measured before/after capacity planning. Do not optimize from intuition alone; measure first and preserve correctness and Data Suci.",
+      "path": "skills/apps-script-performance",
+      "entrypoint": "skills/apps-script-performance/SKILL.md",
+      "bundles": [
+        "hybrid-scale",
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-performance/references/performance-playbook.md",
+        "skills/apps-script-performance/references/scale-turbo-and-instant-ux.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-prd",
+      "name": "apps-script-prd",
+      "category": "workflow",
+      "description": "Turn an idea for a Google Apps Script app (school, shop, attendance, inventory, internal tools) into a short, decision-ready PRD before any architecture or code. Use when a member starts a new Apps Script project, describes an app idea, or asks for a PRD, requirements, MVP scope, user roles, or a Sheets data inventory. Do not use to design file structure or write code; hand off to apps-script-architect after the PRD is approved.",
+      "path": "skills/apps-script-prd",
+      "entrypoint": "skills/apps-script-prd/SKILL.md",
+      "bundles": [
+        "starter",
+        "pesantren-sekolah",
+        "kasir-umkm"
+      ],
+      "references": [
+        "skills/apps-script-prd/references/prd-template.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-pwa",
+      "name": "apps-script-pwa",
+      "category": "ui-ux",
+      "description": "Assess and design Progressive Web App capabilities around a Google Apps Script solution. Use for installability, web app manifests, service workers, offline reads/writes, caching, background sync, push, mobile capabilities, and deciding whether Apps Script should serve the UI or act as a backend. Always use when a request assumes a full PWA can be hosted directly on Apps Script; verify origin, scope, redirects, headers, and browser support before implementation.",
+      "path": "skills/apps-script-pwa",
+      "entrypoint": "skills/apps-script-pwa/SKILL.md",
+      "bundles": [
+        "hybrid-scale",
+        "ui-craft"
+      ],
+      "references": [
+        "skills/apps-script-pwa/references/pwa-feasibility.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-qr-barcode-attendance",
+      "name": "apps-script-qr-barcode-attendance",
+      "category": "domain",
+      "description": "Build mobile camera QR and barcode scanning, anti-fraud GPS geofenced attendance, dynamic HMAC QR check-in, SKU/inventory scanning, bulk QR ID card printing, and public HMAC verification pages for Google Apps Script web apps. Covers camera HTTPS/iframe pitfalls, html5-qrcode/BarcodeDetector setup, Haversine geofence validation on the server, offline scan queuing, and anti-duplicate check-in locks. Do not use for thermal receipt printing (use apps-script-thermal-printing) or general Docs/PDF generation (use apps-script-documents).",
+      "path": "skills/apps-script-qr-barcode-attendance",
+      "entrypoint": "skills/apps-script-qr-barcode-attendance/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah"
+      ],
+      "references": [
+        "skills/apps-script-qr-barcode-attendance/references/qr-camera-and-antifraud.md"
+      ],
+      "templates": [
+        "skills/apps-script-qr-barcode-attendance/templates/attendance-antifraud.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-saas",
+      "name": "apps-script-saas",
+      "category": "architecture",
+      "description": "Design, implement, or audit multi-tenant SaaS-like applications built with Google Apps Script and Workspace storage. Use for tenant boundaries, membership, roles, entitlements, plans, onboarding/offboarding, tenant-scoped repositories, audit logs, quotas, billing-provider integration boundaries, and migration beyond Sheets. Do not claim Apps Script or Sheets provides strong database isolation automatically; enforce and test every tenant boundary.",
+      "path": "skills/apps-script-saas",
+      "entrypoint": "skills/apps-script-saas/SKILL.md",
+      "bundles": [],
+      "references": [
+        "skills/apps-script-saas/references/tenant-isolation.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-security",
+      "name": "apps-script-security",
+      "category": "quality",
+      "description": "Threat-model, audit, harden, or review Google Apps Script code and deployments. Covers authentication, server-side authorization, OAuth scopes, execution identity, triggers, Class A-D secret classification and the 13 Script Properties rules (R1-R13: zero literal secrets, memoized helpers, masking, allowlists, stateless HMAC sessions, lockout), input/output validation, XSS, formula injection, webhook verification, audit logs, and abuse controls. Do not perform unauthorized offensive testing or expose live secrets.",
+      "path": "skills/apps-script-security",
+      "entrypoint": "skills/apps-script-security/SKILL.md",
+      "bundles": [
+        "hybrid-scale",
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-security/references/adversarial-audit-workflow.md",
+        "skills/apps-script-security/references/secrets-script-properties-r1-r13.md",
+        "skills/apps-script-security/references/security-checklist.md"
+      ],
+      "templates": [],
+      "scripts": [
+        "skills/apps-script-security/scripts/audit-gs.mjs",
+        "skills/apps-script-security/scripts/audit-gs.test.mjs"
+      ]
+    },
+    {
+      "id": "apps-script-sheets-data-layer",
+      "name": "apps-script-sheets-data-layer",
+      "category": "core",
+      "description": "Design, implement, migrate, or optimize a Google Sheets data layer used by Apps Script. Use for schemas, repositories, CRUD, batch reads and writes, stable IDs, header mapping, indexes, locks, optimistic concurrency, migrations, audit logs, pagination, and decisions about when Sheets is no longer suitable. Do not use for spreadsheet formula help or purely visual formatting.",
+      "path": "skills/apps-script-sheets-data-layer",
+      "entrypoint": "skills/apps-script-sheets-data-layer/SKILL.md",
+      "bundles": [
+        "starter",
+        "kasir-umkm"
+      ],
+      "references": [
+        "skills/apps-script-sheets-data-layer/references/sheets-patterns.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-testing",
+      "name": "apps-script-testing",
+      "category": "quality",
+      "description": "Add, repair, or plan testing for Google Apps Script projects. Use for unit tests, dependency seams, fakes for Apps Script services, contract and integration tests, fixtures, trigger tests, authorization cases, deployment smoke tests, regression suites, and CI release gates. Do not claim local mocks prove Google platform behavior; separate deterministic tests from deployment verification.",
+      "path": "skills/apps-script-testing",
+      "entrypoint": "skills/apps-script-testing/SKILL.md",
+      "bundles": [
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-testing/references/testing-strategy.md"
+      ],
+      "templates": [],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-thermal-printing",
+      "name": "apps-script-thermal-printing",
+      "category": "domain",
+      "description": "Build thermal receipt, shipping label (resi), laundry/service ticket, and queue slip printing for 58mm and 80mm printers in Google Apps Script web apps and decoupled frontends. Supports Web Bluetooth ESC/POS direct printing, RawBT Android SPP fallback, browser @page print dialog, live Owner directive template editor ([C], [LR], [B], [QR], [BAR], {{KEY}}), Code128 barcodes, HMAC QR authenticity verification, PNG export, and WhatsApp text sharing. Do not use for A4 PDF documents/certificates (use apps-script-documents) or jsPDF tuition receipts (use apps-script-payments-billing).",
+      "path": "skills/apps-script-thermal-printing",
+      "entrypoint": "skills/apps-script-thermal-printing/SKILL.md",
+      "bundles": [
+        "kasir-umkm"
+      ],
+      "references": [
+        "skills/apps-script-thermal-printing/references/thermal-directives-and-drivers.md"
+      ],
+      "templates": [
+        "skills/apps-script-thermal-printing/templates/thermal-escpos-client.js"
+      ],
+      "scripts": []
+    },
+    {
+      "id": "apps-script-ui-ux",
+      "name": "apps-script-ui-ux",
+      "category": "ui-ux",
+      "description": "Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 8 ready-to-use Indonesian domain theme/font presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.",
+      "path": "skills/apps-script-ui-ux",
+      "entrypoint": "skills/apps-script-ui-ux/SKILL.md",
+      "bundles": [
+        "pesantren-sekolah",
+        "kasir-umkm",
+        "ui-craft"
+      ],
+      "references": [
+        "skills/apps-script-ui-ux/references/anti-slop-and-domain-presets.md",
+        "skills/apps-script-ui-ux/references/arabic-rtl-pesantren.md",
+        "skills/apps-script-ui-ux/references/motion-and-effects.md",
+        "skills/apps-script-ui-ux/references/ui-craft-and-hardening.md",
+        "skills/apps-script-ui-ux/references/ui-review.md"
+      ],
+      "templates": [
+        "skills/apps-script-ui-ux/templates/modern-app-shell.html"
+      ],
+      "scripts": [
+        "skills/apps-script-ui-ux/scripts/audit-html.mjs",
+        "skills/apps-script-ui-ux/scripts/audit-html.test.mjs"
+      ]
+    },
+    {
+      "id": "apps-script-web-app",
+      "name": "apps-script-web-app",
+      "category": "core",
+      "description": "Build, refactor, or review Google Apps Script web apps and HTTP interfaces using HTML Service, doGet/doPost, ContentService, templates, and asynchronous google.script.run calls. Use for dashboards, forms, CRUD UIs, JSON endpoints, routing, server facades, client-server error handling, and deployment behavior. Do not use as the primary skill for visual design, PWA feasibility, or security audits; combine with those focused skills.",
+      "path": "skills/apps-script-web-app",
+      "entrypoint": "skills/apps-script-web-app/SKILL.md",
+      "bundles": [
+        "starter",
+        "kasir-umkm",
+        "hybrid-scale"
+      ],
+      "references": [
+        "skills/apps-script-web-app/references/web-app-patterns.md"
+      ],
+      "templates": [],
+      "scripts": []
+    }
+  ]
+}
