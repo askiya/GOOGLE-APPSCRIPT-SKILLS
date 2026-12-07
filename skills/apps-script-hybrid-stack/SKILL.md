@@ -18,6 +18,10 @@ Jadikan Google Apps Script mampu membangun aplikasi web modern berskala besar de
 5. **Beban Proses:** apakah ada job berat mendekati/melebihi batas 6 menit GAS?
 6. **Anggaran & Kendala:** wajib Rp 0 ($0 free-tier) atau boleh naik ke tier berbayar bila tumbuh; apakah proyek komersial (penting untuk syarat lisensi Vercel Hobby).
 
+## Mode Satu File (dari ekstensi Santri Skills)
+
+Bila prompt menyebut **MODE SATU FILE**, baca [references/mode-satu-file-database-gs.md](references/mode-satu-file-database-gs.md) dan hasilkan hanya `Database.gs`. Abaikan *Workflow* dan *Required output* di bawah.
+
 ## Workflow
 
 1. **Identifikasi bottleneck atau target kombinasi:** apakah yang perlu di-offload adalah **Frontend** (tanpa iframe/PWA/CDN), **Database** (skala/SQL/realtime), **Edge Proxy & Cache** (sembunyikan `/exec`, kurangi call GAS), **Storage** (gambar publik zero-egress), atau **Antrean Job** (>6 menit)?
@@ -86,6 +90,7 @@ Setiap kali merekomendasikan atau merancang Hybrid Stack, berikan:
 
 ## References
 
+- [references/mode-satu-file-database-gs.md](references/mode-satu-file-database-gs.md) — pindah Sheets ke Supabase lewat ekstensi Santri Skills, hasilnya satu file `Database.gs`.
 - [references/panduan-kombinasi-frontend-backend-db.md](references/panduan-kombinasi-frontend-backend-db.md) — peta pemilihan 6 kombinasi 3-lapis & aturan teknis GAS REST.
 - [references/panduan-combo-1-decoupled-sheets.md](references/panduan-combo-1-decoupled-sheets.md) — tutorial step-by-step Combo 1 (GitHub/Cloudflare Pages + GAS REST + Sheets).
 - [references/panduan-combo-2-supabase-hybrid.md](references/panduan-combo-2-supabase-hybrid.md) — tutorial step-by-step Combo 2 (Frontend + GAS + Supabase PostgreSQL RLS).
