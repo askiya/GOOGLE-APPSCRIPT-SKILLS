@@ -1,6 +1,7 @@
 ---
 name: apps-script-ui-ux
-description: Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 8 ready-to-use Indonesian domain theme/font presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.
+version: 1.5.1
+description: Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 24 ready-to-use styles plus 8 Indonesian domain presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.
 ---
 
 # Apps Script UI/UX
@@ -31,6 +32,12 @@ Create an accessible, responsive, and fast interface that communicates asynchron
 9. Minimize client payload and server round trips; batch related data requests.
 10. Harden the result against extreme content, locales, permissions, concurrency, and partial failures.
 11. Test responsive widths, zoom, keyboard-only navigation, reduced motion, and realistic slow responses in a bounded visual-QA pass.
+
+## 24 ready-to-use styles
+
+When the user has no design of their own, read [references/gaya-css.md](references/gaya-css.md) before writing UI. Offer two or three styles that fit the app, wait for the choice, then copy that style's CSS block and build its layout and signature detail. If the user says "terserah", use the first style in the matching row and say which one. The 8 domain presets are the fallback when only a palette is needed. Keep an existing approved design.
+
+[templates/galeri-gaya.html](templates/galeri-gaya.html) shows all 24 styles in light and dark. When files can be opened locally, let the user choose from it.
 
 ## Design-system minimum & Anti-AI-Slop discipline
 
@@ -73,6 +80,7 @@ Return the user flow, surface mode, component/state inventory, token choices, im
 
 ## References
 
+- [references/gaya-css.md](references/gaya-css.md) — 24 styles: chooser by app type, CSS tokens for light and dark, layout, signature detail, and the DESIGN.md format.
 - [references/anti-slop-and-domain-presets.md](references/anti-slop-and-domain-presets.md) — Quiet Chrome philosophy, 5-Line Direction, 9-Pass Unslop order, Hard/Purpose/Delivery Gates, 8 Indonesian domain presets, and natural microcopy.
 - [references/arabic-rtl-pesantren.md](references/arabic-rtl-pesantren.md) — Arabic script, bilingual `<bdi>`, `letter-spacing: 0`, logical CSS properties, and RTL rules for pesantren/madrasah web apps.
 - [references/ui-review.md](references/ui-review.md) — full UI/UX review checklist.

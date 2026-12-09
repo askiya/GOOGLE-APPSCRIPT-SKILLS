@@ -1,6 +1,6 @@
 ---
 name: apps-script-file-uploads-drive
-description: Build fast, reliable, and secure file and photo uploads for Google Apps Script web apps using client-side Canvas image compression (WebP/JPEG under 200KB), structured Google Drive folders, safe MIME/size validation, private document proxy viewing (KTP, transfer proofs, PDFs without public links), broken Google Drive <img> URL fixes, and optional Cloudflare R2 offloading for public product images. Do not use for generating PDFs from Docs/Slides templates (use apps-script-documents) or Sheets schemas.
+description: Build fast, reliable, and secure file and photo uploads for Google Apps Script web apps using client-side Canvas image compression (WebP/JPEG under 200KB), structured Google Drive folders, safe MIME/size validation, private document proxy viewing (KTP, transfer proofs, PDFs without public links), broken Google Drive image URL fixes, and optional Cloudflare R2 offloading for public product images. Do not use for generating PDFs from Docs/Slides templates (use apps-script-documents) or Sheets schemas.
 ---
 
 # Apps Script File Uploads & Drive Media

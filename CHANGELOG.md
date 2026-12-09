@@ -4,6 +4,15 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ## [Unreleased]
 
+### Added
+
+- 24 ready-to-use styles for `apps-script-ui-ux` and `apps-script-design-research`: chooser by app type, light and dark CSS tokens with every text pair at 4.5:1 or higher, layout and signature detail, a `DESIGN.md` format, and a preview page (`templates/galeri-gaya.html`). Generated from `design-references/gaya.json` with `npm run generate:gaya`.
+- `modern-app-shell.html` reads shape, shadow, and heading tokens, so a pasted style changes more than color.
+
+### Fixed
+
+- `apps-script-security` and `apps-script-file-uploads-drive` descriptions now pass the Agent Skills validator (a stray colon broke the YAML, and `<img>` is not allowed), so Claude accepts them.
+
 ### Planned
 
 - More Google Workspace add-on examples.

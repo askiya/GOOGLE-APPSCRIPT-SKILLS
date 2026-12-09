@@ -1,0 +1,383 @@
+<!doctype html>
+<!-- Dibuat oleh scripts/generate-gaya.mjs dari design-references/gaya.json di repo GOOGLE-APPSCRIPT-SKILLS. Ubah di sana. -->
+<html lang="id" data-mode="bawaan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 gaya Santriverse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Bitter:wght@400;500;600;700&amp;family=Figtree:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Nunito+Sans:wght@400;500;600;700&amp;family=Archivo:wght@400;500;600;700;800&amp;family=Albert+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Lexend:wght@400;500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Reddit+Sans:wght@400;500;600;700&amp;family=Sora:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600;700&amp;family=Newsreader:wght@400;500;600;700&amp;family=Mulish:wght@400;500;600;700&amp;family=Bricolage+Grotesque:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Onest:wght@400;500;600;700&amp;family=Baloo+2:wght@400;500;600;700&amp;family=Nunito:wght@400;500;600;700&amp;family=Libre+Franklin:wght@400;500;600;700;800&amp;family=Source+Serif+4:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@400;500;600;700&amp;family=Rubik:wght@400;500;600;700&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f2;color:#1b1f24;font:16px/1.5 'Figtree',system-ui,sans-serif}
+header,main{max-width:1320px;margin:auto;padding:24px 20px}
+header h1{margin:0 0 4px;font-size:1.75rem}
+header p{margin:0 0 16px;max-width:65ch;color:#4b5460}
+.mode{display:flex;flex-wrap:wrap;gap:8px}
+button{min-height:44px;padding:0 16px;border:1px solid #a9b1bb;border-radius:8px;background:#fff;color:#1b1f24;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed="true"]{background:#1b1f24;border-color:#1b1f24;color:#fff}
+button:focus-visible{outline:3px solid #1559d6;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:28px 20px;padding-top:0}
+.gaya{display:flex;flex-direction:column;gap:12px}
+.layar{padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--ink);font-family:var(--font)}
+.atas,.baris{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.atas{font-family:var(--font-heading);font-size:1.25rem;font-weight:var(--heading-weight);letter-spacing:var(--heading-spacing)}
+.label{padding:3px 10px;border-radius:var(--radius-btn);background:var(--surface-2);color:var(--ink-muted);font:500 .8rem/1.4 var(--font);letter-spacing:0}
+.sorot{margin:14px 0 8px;padding:14px 16px;border-radius:var(--radius);background:var(--tint)}
+.sorot small{display:block;color:var(--ink-muted);font-size:.85rem}
+.sorot strong{font-family:var(--font-heading);font-size:1.65rem;line-height:1.25;font-weight:var(--heading-weight);letter-spacing:var(--heading-spacing);font-variant-numeric:tabular-nums}
+.baris{margin-top:6px;padding:10px 14px;border:1px solid var(--border);border-radius:min(var(--radius),12px);background:var(--surface);box-shadow:var(--shadow);font-size:.95rem}
+.lunas{color:var(--success);font-weight:600}.tunggu{color:var(--warning);font-weight:600}
+.aksi{display:flex;gap:8px;margin-top:14px}
+.aksi span{flex:1;padding:10px;border:1px solid var(--border);border-radius:var(--radius-btn);background:var(--surface);text-align:center;font-weight:600}
+.aksi .utama{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.info h2{margin:0;font-size:1.1rem}.info p{margin:2px 0;color:#4b5460;font-size:.95rem}.info .ciri{margin-bottom:10px;color:#1b1f24}
+[data-gaya="kasir-bersih"]{--bg:#f6f7f9; --surface:#ffffff; --surface-2:#eceff3; --ink:#17191d; --ink-muted:#5a616c; --border:#d9dde3; --accent:#1559d6; --accent-ink:#ffffff; --tint:#e3ecfd;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:10px; --radius-btn:999px; --shadow:none; --heading-weight:600; --heading-spacing:-0.01em;--font:'Plus Jakarta Sans',system-ui,sans-serif;--font-heading:'Outfit',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="kasir-bersih"],[data-mode="bawaan"] [data-gaya="kasir-bersih"][data-bawaan="gelap"]{--bg:#101216; --surface:#191c22; --surface-2:#23272f; --ink:#f2f4f7; --ink-muted:#a5adba; --border:#323844; --accent:#7fabff; --accent-ink:#0b1b3a; --tint:#1b2a47;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="warung-hangat"]{--bg:#f4f1ea; --surface:#fffdf9; --surface-2:#eae5db; --ink:#26231d; --ink-muted:#655e52; --border:#dcd5c8; --accent:#1b6547; --accent-ink:#ffffff; --tint:#dcebe1;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:999px; --shadow:0 1px 2px rgba(40,30,20,.12); --heading-weight:600; --heading-spacing:-0.01em;--font:'Figtree',system-ui,sans-serif;--font-heading:'Bitter',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="warung-hangat"],[data-mode="bawaan"] [data-gaya="warung-hangat"][data-bawaan="gelap"]{--bg:#161a17; --surface:#1f2521; --surface-2:#2a312c; --ink:#f3f1ea; --ink-muted:#aeb3a8; --border:#38413b; --accent:#7ccaa2; --accent-ink:#0c2619; --tint:#20382b;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="etalase-toko"]{--bg:#fafaf4; --surface:#ffffff; --surface-2:#efefe7; --ink:#1a1c1a; --ink-muted:#5d615c; --border:#dedfd6; --accent:#1f2a24; --accent-ink:#ffffff; --tint:#d3f3dd;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:999px; --shadow:none; --heading-weight:500; --heading-spacing:-0.02em;--font:'Hanken Grotesk',system-ui,sans-serif;--font-heading:'Hanken Grotesk',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="etalase-toko"],[data-mode="bawaan"] [data-gaya="etalase-toko"][data-bawaan="gelap"]{--bg:#0f1211; --surface:#181c1a; --surface-2:#232826; --ink:#f3f5f3; --ink-muted:#a6ada8; --border:#323936; --accent:#c4f0d2; --accent-ink:#11251a; --tint:#1d3327;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="pesan-kamar"]{--bg:#ffffff; --surface:#ffffff; --surface-2:#f6f4f4; --ink:#252223; --ink-muted:#665f61; --border:#e2dddd; --accent:#bf2c50; --accent-ink:#ffffff; --tint:#fce8ec;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:16px; --radius-btn:10px; --shadow:0 2px 10px rgba(30,20,25,.08); --heading-weight:700; --heading-spacing:-0.01em;--font:'Nunito Sans',system-ui,sans-serif;--font-heading:'Nunito Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="pesan-kamar"],[data-mode="bawaan"] [data-gaya="pesan-kamar"][data-bawaan="gelap"]{--bg:#171415; --surface:#211d1e; --surface-2:#2c2728; --ink:#f6f2f3; --ink-muted:#b3a9ab; --border:#3c3436; --accent:#ff8fa6; --accent-ink:#3a0a17; --tint:#421f29;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="dompet-segar"]{--bg:#edf0ea; --surface:#ffffff; --surface-2:#e2e7de; --ink:#14180f; --ink-muted:#565c50; --border:#d3d9ce; --accent:#235c12; --accent-ink:#ffffff; --tint:#c9efb0;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:20px; --radius-btn:20px; --shadow:none; --heading-weight:800; --heading-spacing:-0.02em;--font:'Figtree',system-ui,sans-serif;--font-heading:'Archivo',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="dompet-segar"],[data-mode="bawaan"] [data-gaya="dompet-segar"][data-bawaan="gelap"]{--bg:#11150e; --surface:#1a1f16; --surface-2:#252b20; --ink:#f1f5ec; --ink-muted:#abb4a3; --border:#353d2f; --accent:#a9e585; --accent-ink:#14290a; --tint:#27401a;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="buku-kas-tenang"]{--bg:#f9fafc; --surface:#ffffff; --surface-2:#efeff8; --ink:#2a2739; --ink-muted:#625d78; --border:#e0dfea; --accent:#4556c9; --accent-ink:#ffffff; --tint:#e9ebfb;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:999px; --shadow:none; --heading-weight:500; --heading-spacing:-0.01em;--font:'Albert Sans',system-ui,sans-serif;--font-heading:'Albert Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="buku-kas-tenang"],[data-mode="bawaan"] [data-gaya="buku-kas-tenang"][data-bawaan="gelap"]{--bg:#16161f; --surface:#1f1f2a; --surface-2:#2a2a37; --ink:#ededf3; --ink-muted:#a9a9b8; --border:#383848; --accent:#a3b1f5; --accent-ink:#161c45; --tint:#282d4d;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="tagihan-presisi"]{--bg:#f6f8fb; --surface:#ffffff; --surface-2:#ebf0f6; --ink:#12263b; --ink-muted:#566579; --border:#dce3eb; --accent:#4b3fc4; --accent-ink:#ffffff; --tint:#eae8fb;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:8px; --radius-btn:8px; --shadow:0 1px 3px rgba(16,36,60,.08); --heading-weight:600; --heading-spacing:-0.02em;--font:'Manrope',system-ui,sans-serif;--font-heading:'Manrope',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="tagihan-presisi"],[data-mode="bawaan"] [data-gaya="tagihan-presisi"][data-bawaan="gelap"]{--bg:#0f1624; --surface:#182133; --surface-2:#222d42; --ink:#eef2f8; --ink-muted:#a3b0c3; --border:#303d55; --accent:#a9a1ff; --accent-ink:#18134a; --tint:#28284f;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="lembaga-formal"]{--bg:#ffffff; --surface:#ffffff; --surface-2:#f3f4f5; --ink:#1a1b1d; --ink-muted:#55585d; --border:#d8dadd; --accent:#174fb5; --accent-ink:#ffffff; --tint:#e5edfb;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:0px; --radius-btn:0px; --shadow:none; --heading-weight:400; --heading-spacing:0;--font:'IBM Plex Sans',system-ui,sans-serif;--font-heading:'IBM Plex Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="lembaga-formal"],[data-mode="bawaan"] [data-gaya="lembaga-formal"][data-bawaan="gelap"]{--bg:#17181a; --surface:#212326; --surface-2:#2d3033; --ink:#f3f4f5; --ink-muted:#b7babf; --border:#41454a; --accent:#8ab4ff; --accent-ink:#0c1f47; --tint:#1e2d4a;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="buku-catatan"]{--bg:#fbfaf8; --surface:#ffffff; --surface-2:#f2f0ec; --ink:#24262d; --ink-muted:#5f616a; --border:#e2dfd9; --accent:#5a48b8; --accent-ink:#ffffff; --tint:#ece8f8;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:8px; --shadow:none; --heading-weight:600; --heading-spacing:-0.01em;--font:'Source Sans 3',system-ui,sans-serif;--font-heading:'Lexend',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="buku-catatan"],[data-mode="bawaan"] [data-gaya="buku-catatan"][data-bawaan="gelap"]{--bg:#17181d; --surface:#212329; --surface-2:#2c2e36; --ink:#f2f2f5; --ink-muted:#adafb9; --border:#3b3e48; --accent:#b7a9f7; --accent-ink:#1f1650; --tint:#2f2b4b;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="kitab-digital"]{--bg:#ffffff; --surface:#ffffff; --surface-2:#f6f5f4; --ink:#211e1b; --ink-muted:#605a54; --border:#e6e3e0; --accent:#302a26; --accent-ink:#ffffff; --tint:#fdeee6;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:999px; --shadow:none; --heading-weight:500; --heading-spacing:-0.02em;--font:'Reddit Sans',system-ui,sans-serif;--font-heading:'Reddit Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="kitab-digital"],[data-mode="bawaan"] [data-gaya="kitab-digital"][data-bawaan="gelap"]{--bg:#191715; --surface:#23201e; --surface-2:#2e2a27; --ink:#f5f3f1; --ink-muted:#b4ada6; --border:#3f3a36; --accent:#f3e7df; --accent-ink:#2a1c14; --tint:#43291c;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="lapangan-tegas"]{--bg:#ffffff; --surface:#ffffff; --surface-2:#f1f1f1; --ink:#121212; --ink-muted:#4f4f4f; --border:#d4d4d4; --accent:#161616; --accent-ink:#ffffff; --tint:#e9e9e9;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:14px; --radius-btn:999px; --shadow:none; --heading-weight:700; --heading-spacing:-0.02em;--font:'Work Sans',system-ui,sans-serif;--font-heading:'Sora',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="lapangan-tegas"],[data-mode="bawaan"] [data-gaya="lapangan-tegas"][data-bawaan="gelap"]{--bg:#121212; --surface:#1d1d1d; --surface-2:#2a2a2a; --ink:#f5f5f5; --ink-muted:#b5b5b5; --border:#3d3d3d; --accent:#f5f5f5; --accent-ink:#161616; --tint:#333333;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="klinik-tenang"]{--bg:#f6f1e9; --surface:#fffdfa; --surface-2:#ebe5da; --ink:#23211e; --ink-muted:#645e55; --border:#ddd5c8; --accent:#2862b8; --accent-ink:#ffffff; --tint:#e1e7d5;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:20px; --radius-btn:999px; --shadow:none; --heading-weight:500; --heading-spacing:-0.01em;--font:'Mulish',system-ui,sans-serif;--font-heading:'Newsreader',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="klinik-tenang"],[data-mode="bawaan"] [data-gaya="klinik-tenang"][data-bawaan="gelap"]{--bg:#191815; --surface:#23211d; --surface-2:#2f2c27; --ink:#f4f0e9; --ink-muted:#b5aea2; --border:#403c35; --accent:#92bdf7; --accent-ink:#0e2446; --tint:#313827;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="jadwal-rapi"]{--bg:#fafafa; --surface:#ffffff; --surface-2:#f1f2f4; --ink:#191a1c; --ink-muted:#5c616a; --border:#dfe1e5; --accent:#26282c; --accent-ink:#ffffff; --tint:#e6eefc;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:8px; --shadow:0 1px 2px rgba(20,24,32,.06); --heading-weight:600; --heading-spacing:-0.02em;--font:'DM Sans',system-ui,sans-serif;--font-heading:'Bricolage Grotesque',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="jadwal-rapi"],[data-mode="bawaan"] [data-gaya="jadwal-rapi"][data-bawaan="gelap"]{--bg:#131416; --surface:#1c1e21; --surface-2:#282a2e; --ink:#f4f5f6; --ink-muted:#a9adb5; --border:#383b41; --accent:#eceef1; --accent-ink:#191b1e; --tint:#24324b;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="meja-layanan"]{--bg:#f5f2ed; --surface:#ffffff; --surface-2:#ebe7e0; --ink:#1c1b19; --ink-muted:#605d57; --border:#d8d3ca; --accent:#a43e08; --accent-ink:#ffffff; --tint:#fbe6d9;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:12px; --radius-btn:8px; --shadow:none; --heading-weight:500; --heading-spacing:-0.01em;--font:'Instrument Sans',system-ui,sans-serif;--font-heading:'Instrument Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="meja-layanan"],[data-mode="bawaan"] [data-gaya="meja-layanan"][data-bawaan="gelap"]{--bg:#181715; --surface:#22211e; --surface-2:#2e2c28; --ink:#f4f2ee; --ink-muted:#b3aea6; --border:#3f3c36; --accent:#ffa873; --accent-ink:#3b1603; --tint:#432818;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="panel-fokus"]{--bg:#f7f7f9; --surface:#ffffff; --surface-2:#eeeef2; --ink:#1c1d22; --ink-muted:#5d606b; --border:#dcdde4; --accent:#4c57b5; --accent-ink:#ffffff; --tint:#e8eaf8;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:10px; --radius-btn:8px; --shadow:none; --heading-weight:600; --heading-spacing:-0.02em;--font:'Geist',system-ui,sans-serif;--font-heading:'Geist',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="panel-fokus"],[data-mode="bawaan"] [data-gaya="panel-fokus"][data-bawaan="gelap"]{--bg:#0c0d10; --surface:#14161a; --surface-2:#1d1f25; --ink:#f4f5f7; --ink-muted:#a0a5b0; --border:#2a2d35; --accent:#9ba5f5; --accent-ink:#14183d; --tint:#22253f;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="tabel-warna"]{--bg:#f9fafb; --surface:#ffffff; --surface-2:#eef1f4; --ink:#1c222c; --ink-muted:#58606b; --border:#dbdfe4; --accent:#24303f; --accent-ink:#ffffff; --tint:#dcefe6;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:10px; --radius-btn:10px; --shadow:none; --heading-weight:600; --heading-spacing:-0.01em;--font:'Figtree',system-ui,sans-serif;--font-heading:'Figtree',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="tabel-warna"],[data-mode="bawaan"] [data-gaya="tabel-warna"][data-bawaan="gelap"]{--bg:#12161c; --surface:#1b2028; --surface-2:#262c36; --ink:#f1f4f7; --ink-muted:#a7b0bc; --border:#363e4a; --accent:#dbe5ef; --accent-ink:#18222e; --tint:#203a31;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="papan-tugas"]{--bg:#f4f6fd; --surface:#ffffff; --surface-2:#e9edfa; --ink:#2c2e38; --ink-muted:#5b5f70; --border:#d9deef; --accent:#4f4dc9; --accent-ink:#ffffff; --tint:#e5e5fc;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:16px; --radius-btn:999px; --shadow:0 4px 16px rgba(50,60,120,.08); --heading-weight:600; --heading-spacing:-0.02em;--font:'Figtree',system-ui,sans-serif;--font-heading:'Poppins',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="papan-tugas"],[data-mode="bawaan"] [data-gaya="papan-tugas"][data-bawaan="gelap"]{--bg:#14151e; --surface:#1e202b; --surface-2:#2a2c3a; --ink:#f1f2f8; --ink-muted:#a8acbe; --border:#3a3d4f; --accent:#aeaefc; --accent-ink:#1a1a4d; --tint:#2b2c52;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="gudang-padat"]{--bg:#f4f5f7; --surface:#ffffff; --surface-2:#e8ebee; --ink:#172431; --ink-muted:#4b5c6d; --border:#d3d9df; --accent:#0f55b3; --accent-ink:#ffffff; --tint:#e2f0fb;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:8px; --radius-btn:8px; --shadow:none; --heading-weight:600; --heading-spacing:0;--font:'Public Sans',system-ui,sans-serif;--font-heading:'Public Sans',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="gudang-padat"],[data-mode="bawaan"] [data-gaya="gudang-padat"][data-bawaan="gelap"]{--bg:#11171d; --surface:#1a222a; --surface-2:#252f39; --ink:#eef2f6; --ink-muted:#a5b2bf; --border:#364350; --accent:#82b8f7; --accent-ink:#0a2141; --tint:#1b3047;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="monokrom-teknis"]{--bg:#fafafa; --surface:#ffffff; --surface-2:#f2f2f2; --ink:#1a1a1a; --ink-muted:#5c5c5c; --border:#e2e2e2; --accent:#1f1f1f; --accent-ink:#ffffff; --tint:#e4eefc;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:8px; --radius-btn:6px; --shadow:0 1px 1px rgba(0,0,0,.04); --heading-weight:600; --heading-spacing:-0.03em;--font:'Geist',system-ui,sans-serif;--font-heading:'Geist',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="monokrom-teknis"],[data-mode="bawaan"] [data-gaya="monokrom-teknis"][data-bawaan="gelap"]{--bg:#111111; --surface:#1a1a1a; --surface-2:#262626; --ink:#f2f2f2; --ink-muted:#a8a8a8; --border:#363636; --accent:#ededed; --accent-ink:#1a1a1a; --tint:#1c2d47;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="peluncuran-gelap"]{--bg:#f6f6f7; --surface:#ffffff; --surface-2:#ececee; --ink:#18191c; --ink-muted:#5b5d63; --border:#dcdde0; --accent:#1d1f23; --accent-ink:#ffffff; --tint:#fbe6e4;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:14px; --radius-btn:999px; --shadow:none; --heading-weight:600; --heading-spacing:-0.02em;--font:'Onest',system-ui,sans-serif;--font-heading:'Onest',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="peluncuran-gelap"],[data-mode="bawaan"] [data-gaya="peluncuran-gelap"][data-bawaan="gelap"]{--bg:#0a0b0d; --surface:#131417; --surface-2:#1c1e22; --ink:#f3f4f6; --ink-muted:#a3a6ac; --border:#2b2e33; --accent:#f3f4f6; --accent-ink:#15171a; --tint:#3a1f20;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="langit-ceria"]{--bg:#eaf4fe; --surface:#ffffff; --surface-2:#d9eafb; --ink:#0d2a52; --ink-muted:#45597a; --border:#c3daf2; --accent:#0d50b8; --accent-ink:#ffffff; --tint:#fbe3f5;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:24px; --radius-btn:999px; --shadow:0 6px 18px rgba(10,50,120,.10); --heading-weight:700; --heading-spacing:-0.01em;--font:'Nunito',system-ui,sans-serif;--font-heading:'Baloo 2',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="langit-ceria"],[data-mode="bawaan"] [data-gaya="langit-ceria"][data-bawaan="gelap"]{--bg:#0c1a33; --surface:#142547; --surface-2:#1e3259; --ink:#eef5ff; --ink-muted:#a9bcdb; --border:#2d446f; --accent:#86b9ff; --accent-ink:#08224c; --tint:#42254d;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="majalah-redaksi"]{--bg:#ffffff; --surface:#ffffff; --surface-2:#f1f4f8; --ink:#14181f; --ink-muted:#515c6b; --border:#dbe1e8; --accent:#b3134f; --accent-ink:#ffffff; --tint:#fde6ee;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:6px; --radius-btn:6px; --shadow:none; --heading-weight:800; --heading-spacing:-0.02em;--font:'Source Serif 4',system-ui,sans-serif;--font-heading:'Libre Franklin',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="majalah-redaksi"],[data-mode="bawaan"] [data-gaya="majalah-redaksi"][data-bawaan="gelap"]{--bg:#12151b; --surface:#1b2028; --surface-2:#262d37; --ink:#f2f4f7; --ink-muted:#a8b2c0; --border:#37414e; --accent:#ff8cb4; --accent-ink:#40051d; --tint:#431c2d;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="etalase-produk"]{--bg:#f6f6f8; --surface:#ffffff; --surface-2:#ececef; --ink:#1e1e21; --ink-muted:#5f5f65; --border:#dedee2; --accent:#135cb0; --accent-ink:#ffffff; --tint:#e4eefa;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:18px; --radius-btn:999px; --shadow:none; --heading-weight:600; --heading-spacing:-0.02em;--font:'Red Hat Text',system-ui,sans-serif;--font-heading:'Red Hat Display',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="etalase-produk"],[data-mode="bawaan"] [data-gaya="etalase-produk"][data-bawaan="gelap"]{--bg:#151517; --surface:#202023; --surface-2:#2c2c30; --ink:#f5f5f7; --ink-muted:#afafb6; --border:#3c3c41; --accent:#78b4f8; --accent-ink:#0a2444; --tint:#1e3048;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+[data-gaya="galeri-susun"]{--bg:#fcfbf9; --surface:#ffffff; --surface-2:#f0efea; --ink:#25221f; --ink-muted:#605d56; --border:#dfddd5; --accent:#b01b2e; --accent-ink:#ffffff; --tint:#fbe7e6;--success:#116234; --warning:#85450a; --danger:#a91d1d;--radius:16px; --radius-btn:16px; --shadow:none; --heading-weight:600; --heading-spacing:-0.02em;--font:'Rubik',system-ui,sans-serif;--font-heading:'Rubik',system-ui,sans-serif}
+[data-mode="gelap"] [data-gaya="galeri-susun"],[data-mode="bawaan"] [data-gaya="galeri-susun"][data-bawaan="gelap"]{--bg:#181715; --surface:#22201e; --surface-2:#2e2c29; --ink:#f5f3f0; --ink-muted:#b3afa7; --border:#3f3c37; --accent:#ff9492; --accent-ink:#420a10; --tint:#43201f;--success:#6fdc9a; --warning:#f7c25c; --danger:#ffa3a3;}
+</style>
+</head>
+<body>
+<header>
+<h1>24 gaya Santriverse</h1>
+<p id="pesan" role="status">Klik "Pilih gaya ini", lalu tempel kalimatnya ke chat AI.</p>
+<div class="mode" role="group" aria-label="Mode tampilan">
+<button type="button" data-atur="bawaan" aria-pressed="true">Bawaan</button>
+<button type="button" data-atur="terang" aria-pressed="false">Terang</button>
+<button type="button" data-atur="gelap" aria-pressed="false">Gelap</button>
+</div>
+</header>
+<main>
+<article class="gaya" data-gaya="kasir-bersih" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Kasir</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Total belanja</small><strong>Rp 48.500</strong></div>
+    <div class="baris"><span>Beras 5 kg</span><span class="lunas">Ada</span></div>
+    <div class="baris"><span>Gula 1 kg</span><span class="tunggu">Sisa 3</span></div>
+    <div class="aksi"><span class="utama">Bayar</span><span>Tahan</span></div>
+  </div>
+  <div class="info"><h2>Kasir Bersih</h2><p>kasir, POS toko, minimarket</p><p class="ciri">Total belanja adalah angka terbesar di layar, dan tombol Bayar selebar keranjang.</p>
+  <button type="button" data-salin="Kasir Bersih">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="warung-hangat" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Warung</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Pesanan meja 4</small><strong>3 menu</strong></div>
+    <div class="baris"><span>Nasi goreng</span><span class="lunas">Siap</span></div>
+    <div class="baris"><span>Es teh manis</span><span class="tunggu">Dibuat</span></div>
+    <div class="aksi"><span class="utama">Pesan</span><span>Tambah</span></div>
+  </div>
+  <div class="info"><h2>Warung Hangat</h2><p>warung, kafe, katering, pesan makanan</p><p class="ciri">Tombol pesan bulat melayang di kanan bawah dengan jumlah pesanan.</p>
+  <button type="button" data-salin="Warung Hangat">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="etalase-toko" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Toko online</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Promo pekan ini</small><strong>Diskon 20%</strong></div>
+    <div class="baris"><span>Sarung tenun</span><span class="lunas">Ada</span></div>
+    <div class="baris"><span>Peci hitam</span><span class="tunggu">Sisa 2</span></div>
+    <div class="aksi"><span class="utama">Beli</span><span>Simpan</span></div>
+  </div>
+  <div class="info"><h2>Etalase Toko</h2><p>toko online, katalog produk, order WhatsApp</p><p class="ciri">Kotak promo hijau muda menjadi satu-satunya bidang berwarna.</p>
+  <button type="button" data-salin="Etalase Toko">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="pesan-kamar" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Penginapan</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Menginap 2 malam</small><strong>Rp 640.000</strong></div>
+    <div class="baris"><span>Kamar keluarga</span><span class="lunas">Tersedia</span></div>
+    <div class="baris"><span>Kamar berdua</span><span class="tunggu">Sisa 1</span></div>
+    <div class="aksi"><span class="utama">Pesan</span><span>Tanya</span></div>
+  </div>
+  <div class="info"><h2>Pesan Kamar</h2><p>penginapan, sewa tempat, wisata, umrah dan travel</p><p class="ciri">Kolom cari tiga bagian (tempat, tanggal, jumlah orang) dalam satu kapsul.</p>
+  <button type="button" data-salin="Pesan Kamar">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="dompet-segar" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Tabungan santri</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Saldo tabungan</small><strong>Rp 1.250.000</strong></div>
+    <div class="baris"><span>Setor tunai</span><span class="lunas">Masuk</span></div>
+    <div class="baris"><span>Tarik uang saku</span><span class="tunggu">Diproses</span></div>
+    <div class="aksi"><span class="utama">Setor</span><span>Tarik</span></div>
+  </div>
+  <div class="info"><h2>Dompet Segar</h2><p>tabungan santri, dompet digital, kas RT</p><p class="ciri">Saldo ditulis sangat tebal di atas bidang hijau muda.</p>
+  <button type="button" data-salin="Dompet Segar">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="buku-kas-tenang" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Buku kas</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Kas bulan ini</small><strong>Rp 8.420.000</strong></div>
+    <div class="baris"><span>Donasi masuk</span><span class="lunas">Dicatat</span></div>
+    <div class="baris"><span>Bayar listrik</span><span class="tunggu">Ditinjau</span></div>
+    <div class="aksi"><span class="utama">Catat</span><span>Unduh</span></div>
+  </div>
+  <div class="info"><h2>Buku Kas Tenang</h2><p>buku kas, laporan keuangan, arus kas</p><p class="ciri">Menu samping gelap membingkai lembar laporan yang terang.</p>
+  <button type="button" data-salin="Buku Kas Tenang">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="tagihan-presisi" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>SPP</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>SPP Desember</small><strong>Rp 350.000</strong></div>
+    <div class="baris"><span>Ahmad Fauzi</span><span class="lunas">Lunas</span></div>
+    <div class="baris"><span>Siti Aminah</span><span class="tunggu">Menunggu</span></div>
+    <div class="aksi"><span class="utama">Bayar</span><span>Rincian</span></div>
+  </div>
+  <div class="info"><h2>Tagihan Presisi</h2><p>SPP, tagihan, invoice, langganan</p><p class="ciri">Semua nominal memakai angka sejajar rata kanan dengan garis total di bawahnya.</p>
+  <button type="button" data-salin="Tagihan Presisi">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="lembaga-formal" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Kantor desa</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Surat bulan ini</small><strong>24 surat</strong></div>
+    <div class="baris"><span>Surat domisili</span><span class="lunas">Terbit</span></div>
+    <div class="baris"><span>Surat usaha</span><span class="tunggu">Diperiksa</span></div>
+    <div class="aksi"><span class="utama">Ajukan</span><span>Cetak</span></div>
+  </div>
+  <div class="info"><h2>Lembaga Formal</h2><p>kantor desa, dinas, yayasan, surat menyurat</p><p class="ciri">Semua sudut siku, dan bagian aktif ditandai garis tebal di sisi kiri.</p>
+  <button type="button" data-salin="Lembaga Formal">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="buku-catatan" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>LMS</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Kemajuan belajar</small><strong>Bab 4 dari 10</strong></div>
+    <div class="baris"><span>Fikih dasar</span><span class="lunas">Selesai</span></div>
+    <div class="baris"><span>Bahasa Arab</span><span class="tunggu">Dibaca</span></div>
+    <div class="aksi"><span class="utama">Lanjut</span><span>Catatan</span></div>
+  </div>
+  <div class="info"><h2>Buku Catatan</h2><p>LMS, materi belajar, catatan halaqah</p><p class="ciri">Pelajaran yang sedang dibaca tampil di kartu berwarna lembut, lainnya putih.</p>
+  <button type="button" data-salin="Buku Catatan">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="kitab-digital" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Panduan</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Sedang dibaca</small><strong>Bab wudu</strong></div>
+    <div class="baris"><span>Syarat wudu</span><span class="lunas">Dibaca</span></div>
+    <div class="baris"><span>Rukun wudu</span><span class="tunggu">Berikutnya</span></div>
+    <div class="aksi"><span class="utama">Lanjut</span><span>Cari</span></div>
+  </div>
+  <div class="info"><h2>Kitab Digital</h2><p>panduan, kitab, SOP, bantuan aplikasi</p><p class="ciri">Istilah penting diberi sorotan jingga muda, tombol tetap gelap.</p>
+  <button type="button" data-salin="Kitab Digital">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="lapangan-tegas" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Absensi lapangan</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Status sekarang</small><strong>Belum masuk</strong></div>
+    <div class="baris"><span>Absen kemarin</span><span class="lunas">Lengkap</span></div>
+    <div class="baris"><span>Lokasi GPS</span><span class="tunggu">Dicari</span></div>
+    <div class="aksi"><span class="utama">Absen</span><span>Izin</span></div>
+  </div>
+  <div class="info"><h2>Lapangan Tegas</h2><p>absensi lapangan, kurir, sopir, petugas keliling</p><p class="ciri">Pita hitam di atas berisi status sekarang, misalnya "Belum absen masuk".</p>
+  <button type="button" data-salin="Lapangan Tegas">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="klinik-tenang" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Klinik</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Pasien berikutnya</small><strong>Pukul 09.30</strong></div>
+    <div class="baris"><span>Ibu Aminah</span><span class="lunas">Hadir</span></div>
+    <div class="baris"><span>Pak Yusuf</span><span class="tunggu">Menunggu</span></div>
+    <div class="aksi"><span class="utama">Panggil</span><span>Riwayat</span></div>
+  </div>
+  <div class="info"><h2>Klinik Tenang</h2><p>klinik, konseling, posyandu, catatan kesehatan</p><p class="ciri">Judul serif di atas latar kertas hangat, dan satu tombol biru per layar.</p>
+  <button type="button" data-salin="Klinik Tenang">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="jadwal-rapi" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Booking</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Senin, 14 Desember</small><strong>Pukul 10.00</strong></div>
+    <div class="baris"><span>Lapangan A</span><span class="lunas">Tersedia</span></div>
+    <div class="baris"><span>Lapangan B</span><span class="tunggu">Sisa 1</span></div>
+    <div class="aksi"><span class="utama">Pesan</span><span>Ganti jam</span></div>
+  </div>
+  <div class="info"><h2>Jadwal Rapi</h2><p>booking, jadwal guru, antrean, reservasi lapangan</p><p class="ciri">Jam tersedia tampil sebagai tombol besar, jam penuh dicoret.</p>
+  <button type="button" data-salin="Jadwal Rapi">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="meja-layanan" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>CRM</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Pesan belum dibalas</small><strong>7 pesan</strong></div>
+    <div class="baris"><span>Ahmad Fauzi</span><span class="lunas">Selesai</span></div>
+    <div class="baris"><span>Siti Aminah</span><span class="tunggu">Menunggu</span></div>
+    <div class="aksi"><span class="utama">Balas</span><span>Tunda</span></div>
+  </div>
+  <div class="info"><h2>Meja Layanan</h2><p>CRM, layanan pelanggan, pengaduan, helpdesk</p><p class="ciri">Pesan yang menunggu balasan diberi garis oranye tua di kirinya.</p>
+  <button type="button" data-salin="Meja Layanan">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="panel-fokus" data-bawaan="gelap">
+  <div class="layar">
+    <div class="atas"><span>Panel admin</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Tugas minggu ini</small><strong>12 tugas</strong></div>
+    <div class="baris"><span>Perbaiki login</span><span class="lunas">Selesai</span></div>
+    <div class="baris"><span>Uji laporan</span><span class="tunggu">Dikerjakan</span></div>
+    <div class="aksi"><span class="utama">Tambah</span><span>Filter</span></div>
+  </div>
+  <div class="info"><h2>Panel Fokus</h2><p>panel admin, pelacak tugas, sistem internal</p><p class="ciri">Lapisan abu-abu bertingkat menggantikan bayangan, dan baris aktif sedikit lebih terang.</p>
+  <button type="button" data-salin="Panel Fokus">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="tabel-warna" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Data siswa</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Siswa aktif</small><strong>318 siswa</strong></div>
+    <div class="baris"><span>Kelas 7A</span><span class="lunas">Lengkap</span></div>
+    <div class="baris"><span>Kelas 7B</span><span class="tunggu">Kurang 2</span></div>
+    <div class="aksi"><span class="utama">Tambah</span><span>Impor</span></div>
+  </div>
+  <div class="info"><h2>Tabel Warna</h2><p>data siswa, inventaris, database sederhana</p><p class="ciri">Pilihan dalam sel tampil sebagai label berwarna, judul kolom tetap netral.</p>
+  <button type="button" data-salin="Tabel Warna">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="papan-tugas" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Kanban</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Panitia Maulid</small><strong>18 tugas</strong></div>
+    <div class="baris"><span>Pesan tenda</span><span class="lunas">Selesai</span></div>
+    <div class="baris"><span>Cetak undangan</span><span class="tunggu">Dikerjakan</span></div>
+    <div class="aksi"><span class="utama">Tambah</span><span>Bagikan</span></div>
+  </div>
+  <div class="info"><h2>Papan Tugas</h2><p>kanban, panitia acara, proyek tim</p><p class="ciri">Kepala kolom memakai warna status, isi kartu tetap putih.</p>
+  <button type="button" data-salin="Papan Tugas">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="gudang-padat" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Stok gudang</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Barang di gudang</small><strong>1.284 item</strong></div>
+    <div class="baris"><span>Semen 50 kg</span><span class="lunas">Aman</span></div>
+    <div class="baris"><span>Paku 5 cm</span><span class="tunggu">Menipis</span></div>
+    <div class="aksi"><span class="utama">Masuk</span><span>Keluar</span></div>
+  </div>
+  <div class="info"><h2>Gudang Padat</h2><p>stok gudang, barang masuk keluar, produksi</p><p class="ciri">Pita abu-abu selebar layar memisahkan bagian, dan stok kritis naik ke atas.</p>
+  <button type="button" data-salin="Gudang Padat">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="monokrom-teknis" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Dashboard server</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Respons rata-rata</small><strong>142 ms</strong></div>
+    <div class="baris"><span>/api/siswa</span><span class="lunas">Normal</span></div>
+    <div class="baris"><span>/api/laporan</span><span class="tunggu">Lambat</span></div>
+    <div class="aksi"><span class="utama">Muat ulang</span><span>Log</span></div>
+  </div>
+  <div class="info"><h2>Monokrom Teknis</h2><p>dashboard server, API, alat developer</p><p class="ciri">Kode, waktu, dan ID memakai huruf monospace.</p>
+  <button type="button" data-salin="Monokrom Teknis">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="peluncuran-gelap" data-bawaan="gelap">
+  <div class="layar">
+    <div class="atas"><span>Landing page aplikasi</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Segera hadir</small><strong>Versi 2.0</strong></div>
+    <div class="baris"><span>Laporan otomatis</span><span class="lunas">Baru</span></div>
+    <div class="baris"><span>Mode offline</span><span class="tunggu">Segera</span></div>
+    <div class="aksi"><span class="utama">Coba</span><span>Lihat demo</span></div>
+  </div>
+  <div class="info"><h2>Peluncuran Gelap</h2><p>landing page aplikasi, produk digital, event</p><p class="ciri">Tangkapan layar aplikasi asli menjadi gambar utama, tombol ajakan putih.</p>
+  <button type="button" data-salin="Peluncuran Gelap">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="langit-ceria" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Game edukasi</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Bintang hari ini</small><strong>15 bintang</strong></div>
+    <div class="baris"><span>Huruf hijaiah</span><span class="lunas">Selesai</span></div>
+    <div class="baris"><span>Doa harian</span><span class="tunggu">Ayo coba</span></div>
+    <div class="aksi"><span class="utama">Main</span><span>Papan skor</span></div>
+  </div>
+  <div class="info"><h2>Langit Ceria</h2><p>game edukasi, TPQ, kuis anak, presentasi</p><p class="ciri">Latar biru langit, dan lencana merah muda muncul saat anak berhasil.</p>
+  <button type="button" data-salin="Langit Ceria">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="majalah-redaksi" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Blog</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Berita utama</small><strong>Santri juara 1</strong></div>
+    <div class="baris"><span>Kegiatan Ramadan</span><span class="lunas">Terbit</span></div>
+    <div class="baris"><span>Profil alumni</span><span class="tunggu">Draf</span></div>
+    <div class="aksi"><span class="utama">Baca</span><span>Bagikan</span></div>
+  </div>
+  <div class="info"><h2>Majalah Redaksi</h2><p>blog, berita sekolah, buletin, profil lembaga</p><p class="ciri">Judul tebal dua baris dan pita penutup merah muda tua.</p>
+  <button type="button" data-salin="Majalah Redaksi">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="etalase-produk" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Satu produk unggulan</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Produk unggulan</small><strong>Madu hutan</strong></div>
+    <div class="baris"><span>Botol 500 ml</span><span class="lunas">Tersedia</span></div>
+    <div class="baris"><span>Botol 1 liter</span><span class="tunggu">Segera</span></div>
+    <div class="aksi"><span class="utama">Beli</span><span>Pelajari</span></div>
+  </div>
+  <div class="info"><h2>Etalase Produk</h2><p>satu produk unggulan, portofolio, brosur</p><p class="ciri">Bayangan lembut hanya ada di bawah foto produk.</p>
+  <button type="button" data-salin="Etalase Produk">Pilih gaya ini</button></div>
+</article>
+<article class="gaya" data-gaya="galeri-susun" data-bawaan="terang">
+  <div class="layar">
+    <div class="atas"><span>Galeri kegiatan</span><span class="label">Aktif</span></div>
+    <div class="sorot"><small>Album terbaru</small><strong>86 foto</strong></div>
+    <div class="baris"><span>Wisuda tahfiz</span><span class="lunas">Terbit</span></div>
+    <div class="baris"><span>Lomba kaligrafi</span><span class="tunggu">Dipilih</span></div>
+    <div class="aksi"><span class="utama">Unggah</span><span>Bagikan</span></div>
+  </div>
+  <div class="info"><h2>Galeri Susun</h2><p>galeri kegiatan, portofolio karya, katalog desain</p><p class="ciri">Foto adalah kartunya: tanpa bingkai, label kategori di pojok foto.</p>
+  <button type="button" data-salin="Galeri Susun">Pilih gaya ini</button></div>
+</article>
+</main>
+<script>
+var pesan = document.getElementById('pesan');
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.atur) {
+    document.documentElement.dataset.mode = b.dataset.atur;
+    document.querySelectorAll('[data-atur]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    return;
+  }
+  var kalimat = 'Pakai gaya ' + b.dataset.salin + ' untuk aplikasi saya.';
+  var selesai = function (ok) {
+    pesan.textContent = ok ? 'Tersalin: "' + kalimat + '" Tempel ke chat AI.' : 'Tulis ini ke chat AI: "' + kalimat + '"';
+    b.textContent = ok ? 'Tersalin' : kalimat;
+    setTimeout(function () { b.textContent = 'Pilih gaya ini'; }, ok ? 2000 : 8000);
+  };
+  if (!navigator.clipboard) return selesai(false);
+  navigator.clipboard.writeText(kalimat).then(function () { selesai(true); }, function () { selesai(false); });
+});
+</script>
+</body>
+</html>

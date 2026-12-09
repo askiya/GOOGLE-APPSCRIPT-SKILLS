@@ -1,6 +1,7 @@
 ---
 name: apps-script-design-research
-description: Research visual direction and UI/UX inspiration for Google Apps Script interfaces from hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.
+version: 1.5.1
+description: Research visual direction and UI/UX inspiration for Google Apps Script interfaces from 24 ready-to-use Santriverse styles, hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.
 ---
 
 # Apps Script Design Research
@@ -19,9 +20,13 @@ Turn visual inspiration into an original, buildable UI direction for an Apps Scr
 
 If live browsing is unavailable, return useful search links and a research worksheet instead of inventing references.
 
-## Santriverse reference catalog first
+## 24 ready-to-use styles
 
-When the MCP `santri-skills` is available, call `hub_referensi` with the product, users, and desired feel before browsing. It returns curated Santriverse styles with verified example links and images. Recommend two or three of them, then use Dribbble research below only to deepen the chosen direction.
+Start with [references/gaya-siap-pakai.md](references/gaya-siap-pakai.md) when the user wants a good-looking app but has no references. It works offline: offer two or three styles for the app type, wait for the choice, then write `DESIGN.md` in the format given there. Skip Dribbble research unless the user wants something different or brings their own references.
+
+## Santriverse reference catalog
+
+When the MCP `santri-skills` is available, call `hub_referensi` with the product, users, and desired feel before browsing. Use it for example links and images that support the chosen style. It returns curated Santriverse styles with verified example links and images. Recommend two or three of them, then use Dribbble research below only to deepen the chosen direction.
 
 ## Connection choice
 

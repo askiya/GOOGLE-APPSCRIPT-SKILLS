@@ -58,6 +58,13 @@ The root machine-readable [`index.json`](../index.json) catalog and curated bund
 - Upstreams: <https://github.com/google/skills> (Apache-2.0) and <https://github.com/rmyndharis/antigravity-skills> (MIT)
 - Material included: packaging and discovery conventions only; no upstream skill content or scripts are bundled.
 
+## Awesome DESIGN.md
+
+The 24 styles in `design-references/gaya.json` are condensed and adapted from design analyses in [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) by VoltAgent (commit `7bbe41f`).
+
+- License: MIT, full text in [`design-references/LICENSE-awesome-design-md.txt`](../design-references/LICENSE-awesome-design-md.txt) and in each generated style file.
+- Changes & material included: adjusted palettes, Google Fonts in place of proprietary fonts, new names, and original Indonesian layout notes. No logos, brand assets, upstream files, or getdesign.md Pro material are bundled. Santriverse is not affiliated with the companies whose public sites were analyzed.
+
 ## UI component research
 
 Magic UI, SyntaxUI, Lenis, Svelte Animations, React Bits, and demonstration repositories may be used as attributed research references. No code or assets from those projects are included by this change. Each future incorporation must pass the license, compatibility, security, and attribution gate in `apps-script-design-research`.

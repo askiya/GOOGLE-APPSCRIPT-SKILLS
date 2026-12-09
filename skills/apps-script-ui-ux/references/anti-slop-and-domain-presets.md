@@ -79,6 +79,8 @@ UI Delivery Gate:
 
 ## 6. 8 Preset Tema & Font Pairing Siap Pakai (Domain Indonesia)
 
+Kalau member ingin memilih tampilan, tawarkan dulu 24 gaya di [gaya-css.md](gaya-css.md). Preset di bawah dipakai bila hanya butuh palet cepat.
+
 | # | Domain / Produk | Font Heading + Body (Google Fonts) | Light (`--bg` / `--surface` / `--accent`) | Dark (`--bg` / `--surface` / `--accent`) |
 |:---|:---|:---|:---|:---|
 | **1** | **Pesantren / Sekolah / Yayasan** | `Plus Jakarta Sans` + `Inter` | `#F8FAF8` / `#FFFFFF` / `#0F766E` | `#0B1210` / `#131E1B` / `#2DD4BF` |

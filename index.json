@@ -254,7 +254,7 @@
       "id": "apps-script-design-research",
       "name": "apps-script-design-research",
       "category": "ui-ux",
-      "description": "Research visual direction and UI/UX inspiration for Google Apps Script interfaces from hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.",
+      "description": "Research visual direction and UI/UX inspiration for Google Apps Script interfaces from 24 ready-to-use Santriverse styles, hub_referensi, public Dribbble pages, or user-supplied screenshots/Pinterest references, then convert them into an original, tokenized DESIGN.md and accessible implementation brief. Use for moodboards, style exploration, screenshot style-DNA extraction, or making an Apps Script app look polished. Do not scrape, clone, or redistribute source designs.",
       "path": "skills/apps-script-design-research",
       "entrypoint": "skills/apps-script-design-research/SKILL.md",
       "bundles": [
@@ -263,6 +263,7 @@
       "references": [
         "skills/apps-script-design-research/references/design-system-master-and-dials.md",
         "skills/apps-script-design-research/references/dribbble-research-playbook.md",
+        "skills/apps-script-design-research/references/gaya-siap-pakai.md",
         "skills/apps-script-design-research/references/screenshot-to-design-md.md",
         "skills/apps-script-design-research/references/source-compatibility.md"
       ],
@@ -290,7 +291,7 @@
       "id": "apps-script-file-uploads-drive",
       "name": "apps-script-file-uploads-drive",
       "category": "domain",
-      "description": "Build fast, reliable, and secure file and photo uploads for Google Apps Script web apps using client-side Canvas image compression (WebP/JPEG under 200KB), structured Google Drive folders, safe MIME/size validation, private document proxy viewing (KTP, transfer proofs, PDFs without public links), broken Google Drive <img> URL fixes, and optional Cloudflare R2 offloading for public product images. Do not use for generating PDFs from Docs/Slides templates (use apps-script-documents) or Sheets schemas.",
+      "description": "Build fast, reliable, and secure file and photo uploads for Google Apps Script web apps using client-side Canvas image compression (WebP/JPEG under 200KB), structured Google Drive folders, safe MIME/size validation, private document proxy viewing (KTP, transfer proofs, PDFs without public links), broken Google Drive image URL fixes, and optional Cloudflare R2 offloading for public product images. Do not use for generating PDFs from Docs/Slides templates (use apps-script-documents) or Sheets schemas.",
       "path": "skills/apps-script-file-uploads-drive",
       "entrypoint": "skills/apps-script-file-uploads-drive/SKILL.md",
       "bundles": [
@@ -320,6 +321,7 @@
         "skills/apps-script-hybrid-stack/references/free-tier-quota-matrix.md",
         "skills/apps-script-hybrid-stack/references/hybrid-architecture-patterns.md",
         "skills/apps-script-hybrid-stack/references/migration-checklist.md",
+        "skills/apps-script-hybrid-stack/references/mode-satu-file-database-gs.md",
         "skills/apps-script-hybrid-stack/references/panduan-combo-1-decoupled-sheets.md",
         "skills/apps-script-hybrid-stack/references/panduan-combo-2-supabase-hybrid.md",
         "skills/apps-script-hybrid-stack/references/panduan-combo-3-firebase-hybrid.md",
@@ -495,7 +497,7 @@
       "id": "apps-script-security",
       "name": "apps-script-security",
       "category": "quality",
-      "description": "Threat-model, audit, harden, or review Google Apps Script code and deployments. Covers authentication, server-side authorization, OAuth scopes, execution identity, triggers, Class A-D secret classification and the 13 Script Properties rules (R1-R13: zero literal secrets, memoized helpers, masking, allowlists, stateless HMAC sessions, lockout), input/output validation, XSS, formula injection, webhook verification, audit logs, and abuse controls. Do not perform unauthorized offensive testing or expose live secrets.",
+      "description": "Threat-model, audit, harden, or review Google Apps Script code and deployments. Covers authentication, server-side authorization, OAuth scopes, execution identity, triggers, Class A-D secret classification and the 13 Script Properties rules (R1-R13 - zero literal secrets, memoized helpers, masking, allowlists, stateless HMAC sessions, lockout), input/output validation, XSS, formula injection, webhook verification, audit logs, and abuse controls. Do not perform unauthorized offensive testing or expose live secrets.",
       "path": "skills/apps-script-security",
       "entrypoint": "skills/apps-script-security/SKILL.md",
       "bundles": [
@@ -568,7 +570,7 @@
       "id": "apps-script-ui-ux",
       "name": "apps-script-ui-ux",
       "category": "ui-ux",
-      "description": "Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 8 ready-to-use Indonesian domain theme/font presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.",
+      "description": "Design, implement, polish, unslop, harden, or audit user interfaces for Google Apps Script HTML Service web apps, decoupled REST frontends, dialogs, and sidebars. Includes Anti-AI-Slop discipline, 24 ready-to-use styles plus 8 Indonesian domain presets, a production responsive app-shell template (sidebar + safe-area mobile bottom-nav + table-to-card), accessible forms, async states, and a static HTML auditor. Do not use for backend routing or PWA service-worker architecture except to coordinate visible states.",
       "path": "skills/apps-script-ui-ux",
       "entrypoint": "skills/apps-script-ui-ux/SKILL.md",
       "bundles": [
@@ -579,11 +581,13 @@
       "references": [
         "skills/apps-script-ui-ux/references/anti-slop-and-domain-presets.md",
         "skills/apps-script-ui-ux/references/arabic-rtl-pesantren.md",
+        "skills/apps-script-ui-ux/references/gaya-css.md",
         "skills/apps-script-ui-ux/references/motion-and-effects.md",
         "skills/apps-script-ui-ux/references/ui-craft-and-hardening.md",
         "skills/apps-script-ui-ux/references/ui-review.md"
       ],
       "templates": [
+        "skills/apps-script-ui-ux/templates/galeri-gaya.html",
         "skills/apps-script-ui-ux/templates/modern-app-shell.html"
       ],
       "scripts": [

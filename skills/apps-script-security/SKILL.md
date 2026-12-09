@@ -1,6 +1,6 @@
 ---
 name: apps-script-security
-description: Threat-model, audit, harden, or review Google Apps Script code and deployments. Covers authentication, server-side authorization, OAuth scopes, execution identity, triggers, Class A-D secret classification and the 13 Script Properties rules (R1-R13: zero literal secrets, memoized helpers, masking, allowlists, stateless HMAC sessions, lockout), input/output validation, XSS, formula injection, webhook verification, audit logs, and abuse controls. Do not perform unauthorized offensive testing or expose live secrets.
+description: Threat-model, audit, harden, or review Google Apps Script code and deployments. Covers authentication, server-side authorization, OAuth scopes, execution identity, triggers, Class A-D secret classification and the 13 Script Properties rules (R1-R13 - zero literal secrets, memoized helpers, masking, allowlists, stateless HMAC sessions, lockout), input/output validation, XSS, formula injection, webhook verification, audit logs, and abuse controls. Do not perform unauthorized offensive testing or expose live secrets.
 ---
 
 # Apps Script Security

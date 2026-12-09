@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "generate:index": "node scripts/generate-index.mjs",
-    "validate": "node scripts/validate-skills.mjs",
+    "generate:gaya": "node scripts/generate-gaya.mjs",
+    "validate": "node scripts/validate-skills.mjs && node scripts/generate-gaya.mjs --check",
     "test": "npm run validate && node --test skills/apps-script-ui-ux/scripts/audit-html.test.mjs skills/apps-script-security/scripts/audit-gs.test.mjs"
   },
   "engines": {

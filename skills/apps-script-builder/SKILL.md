@@ -1,5 +1,6 @@
 ---
 name: apps-script-builder
+version: 1.5.1
 description: Opening skill for every new Google Apps Script project built with Santriverse ("buatkan aplikasi", "bikin web app sekolah/toko", "mulai proyek Apps Script"). Confirms Apps Script is the right fit, then guides seven gated phases (PRD, UI/UX with design references, architecture, build, security, performance and tests, deploy), loading the right apps-script-* skill per phase and speaking as Santriverse. Same flow as santriverse-builder in MONOREPO-SKILLS.
 ---
 
@@ -77,9 +78,11 @@ Contoh dan aturan lengkap: [references/suara-santriverse.md](references/suara-sa
    absensi, form bertahap, LMS, portal lembaga …) dan gaya visual, lengkap
    dengan cara membangun dan pustaka komponen/animasi.
 2. Sampaikan 2–3 gaya teratas dengan alasan, ciri visual, dan **link
-   referensinya** agar member bisa melihat sendiri.
+   referensinya** agar member bisa melihat sendiri. Untuk warna, font, dan bentuk
+   siap pakai, ambil dari 24 gaya di `apps-script-ui-ux`
+   (`references/gaya-css.md`; pratinjau: `templates/galeri-gaya.html`).
 3. Tanyakan pilihan member. Setelah dipilih, tetapkan **5-Line Direction** (*Product · Character · World · Moments · Signature*) + **3 Design Dials** (`Variance`, `Motion`, `Density` 1–10), lalu simpan ke `design-system/MASTER.md` (`tokens.css` + `preview.html` bila perlu agar member bisa melihat pratinjau nyata sebelum coding).
-4. Bangun dengan `apps-script-ui-ux` (9-Pass Anti-Slop, 8 preset Indonesia, aturan Arab/RTL bila proyek pesantren, mobile-first, 4 state data) dan `apps-script-motion` (Tailwind, Motion, GSAP, View Transitions) yang menghormati `prefers-reduced-motion`, lalu tutup dengan **Delivery Gate (`PASS/FAIL`)** dan `audit-html.mjs --strict`.
+4. Bangun dengan `apps-script-ui-ux` (9-Pass Anti-Slop, 24 gaya siap pakai, aturan Arab/RTL bila proyek pesantren, mobile-first, 4 state data) dan `apps-script-motion` (Tailwind, Motion, GSAP, View Transitions) yang menghormati `prefers-reduced-motion`, lalu tutup dengan **Delivery Gate (`PASS/FAIL`)** dan `audit-html.mjs --strict`.
 
 Tanpa MCP, pakai `apps-script-design-research` dan beri link hanya dari
 halaman yang benar-benar dibuka.

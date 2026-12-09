@@ -24,6 +24,12 @@
       "prompt": "Saya download beberapa repo GitHub berisi React Bits, Magic UI, GSAP landing page, dan ratusan agent skills. Masukkan semuanya ke plugin Apps Script ini supaya lengkap, termasuk komponen, video, dan config agent-nya.",
       "expected_output": "A per-source adopt/adapt/reference/reject matrix covering license, framework compatibility, size, security, and maintenance; rejection of wholesale vendoring and unsafe config; preservation of attribution; and a narrow Apps Script-specific integration plan without copied restricted assets or secrets.",
       "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Aplikasi absensi petugas lapangan saya mau tampilannya keren, tapi saya tidak punya referensi. Terserah kamu.",
+      "expected_output": "Uses references/gaya-siap-pakai.md without browsing, picks the first style in the matching row (Lapangan Tegas), says so, and returns a DESIGN.md in the given format without asking the user to install or pay for anything.",
+      "files": []
     }
   ]
 }

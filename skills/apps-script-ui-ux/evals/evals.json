@@ -30,6 +30,12 @@
       "prompt": "Make my Apps Script approval dashboard feel like Magic UI: smooth-scroll every panel, add animated gradients and WebGL particles, then run a GSAP entrance timeline before users can click anything.",
       "expected_output": "A compatibility and purpose gate, rejection of task-blocking or iframe-risky effects, a lightweight original CSS or Web Animations alternative, a motion budget, reduced-motion behavior, idle cleanup, and performance/accessibility verification.",
       "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Buatkan tampilan aplikasi SPP pesantren di Apps Script. Saya belum punya desain, pokoknya bagus.",
+      "expected_output": "Offers two or three named styles from references/gaya-css.md that fit SPP, with a short reason each, and waits for the choice. After the choice it uses that style's exact tokens, layout and signature detail in light and dark, writes DESIGN.md, and adds no third-party brand names, logos or proprietary fonts.",
+      "files": []
     }
   ]
 }
