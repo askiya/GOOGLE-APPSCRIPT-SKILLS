@@ -1,0 +1,17 @@
+{
+  "skill_name": "apps-script-security-reliability",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "An Apps Script attendance web app computes the next ID from the last row, calls getValue() for every student, retries a WhatsApp API forever on errors, and creates duplicate rows when teachers double-click Submit. 40 teachers use it at 07:00.",
+      "expected_output": "Findings with evidence and fixes: LockService around ID generation, batched getValues/setValues, bounded exponential backoff with muteHttpExceptions and status checks, request-ID idempotency, quota and timeout notes, and verification steps.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review a public Apps Script JSON API used by a React site on another domain. The member asks for CORS headers, Docker, Kubernetes, a load balancer, and JWT login.",
+      "expected_output": "Explains that Apps Script cannot set CORS headers (text/plain simple requests or a Cloudflare Worker gateway instead), marks Docker/Kubernetes/load balancing as not applicable outside a hybrid layer, designs short-lived HMAC-signed tokens with exp and constant-time checks, adds payload validation and per-account rate limiting, and states quota residual risk.",
+      "files": []
+    }
+  ]
+}

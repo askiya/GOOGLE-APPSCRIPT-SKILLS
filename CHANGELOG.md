@@ -6,6 +6,7 @@ All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.
 
 ### Added
 
+- `apps-script-security-reliability`: 44 production security and reliability topics (rate limiting, caching, timeouts, exponential backoff, idempotency, race conditions and deadlocks, N+1 calls, queues, JWT, CORS, SSL/TLS, DDoS, injection, payload validation, CI/CD, monitoring, and more) mapped to Apps Script equivalents, with the server-only topics marked as not applicable. Added to the `audit-ops` bundle.
 - 24 ready-to-use styles for `apps-script-ui-ux` and `apps-script-design-research`: chooser by app type, light and dark CSS tokens with every text pair at 4.5:1 or higher, layout and signature detail, a `DESIGN.md` format, and a preview page (`templates/galeri-gaya.html`). Generated from `design-references/gaya.json` with `npm run generate:gaya`.
 - `modern-app-shell.html` reads shape, shadow, and heading tokens, so a pasted style changes more than color.
 

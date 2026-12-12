@@ -2,7 +2,7 @@
 
 # Google Apps Script Skills
 
-A production-focused collection of **29 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
+A production-focused collection of **30 modular agent skills** for researching visual direction, designing, building, securing, testing, optimizing, deploying, and **scaling** Google Apps Script applications.
 
 [Bahasa Indonesia](README.md) · [Implementation guide](docs/IMPLEMENTATION-GUIDE.md) · [Contributing](CONTRIBUTING.md)
 
@@ -24,6 +24,7 @@ A production-focused collection of **29 modular agent skills** for researching v
 | [`apps-script-documents`](skills/apps-script-documents/) | Invoices, report cards, certificates, and letters from Docs/Slides/Sheets templates, including Doc Engine placeholder scanning, auto form builder, PIN approval, immutable `TERBIT` PDF hash, and HMAC QR verification. |
 | [`apps-script-notifications`](skills/apps-script-notifications/) | Email, Telegram, and WhatsApp notifications with an outbox, retries, and quota checks. |
 | [`apps-script-security`](skills/apps-script-security/) | Threat modeling, auth/authz, OAuth scopes, Class A–D secret classification & 13 Script Properties rules (R1–R13), XSS, formula injection, and abuse controls. |
+| [`apps-script-security-reliability`](skills/apps-script-security-reliability/) | Production safety under load: rate limiting, caching, timeouts, exponential backoff, idempotency, race conditions (LockService), N+1 calls, queues, JWT, CORS, CI/CD, monitoring, and which server topics do not apply to Apps Script. |
 | [`apps-script-performance`](skills/apps-script-performance/) | Batching, Scale Turbo 500+ user patterns (`CacheX` chunking, Lease Cache, contiguous writes, Data Suci), Instant UX PRO (SWR, bootstrap/batch, `reqId`), and quota-aware optimization. |
 | [`apps-script-testing`](skills/apps-script-testing/) | Unit/integration tests, fakes, fixtures, smoke tests, and release gates. |
 | [`apps-script-clasp-deployment`](skills/apps-script-clasp-deployment/) | Local development, clasp, manifests, CI, versioning, deployments, and rollback. |
@@ -64,7 +65,7 @@ Install only the bundle matching your project (`starter`, `pesantren-sekolah`, `
 ./scripts/install.sh --bundle hybrid-scale
 ```
 
-### Local clone & installer (all 29 skills)
+### Local clone & installer (all 30 skills)
 
 ```bash
 git clone https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS.git
@@ -113,7 +114,7 @@ cp -r /path/to/GOOGLE-APPSCRIPT-SKILLS/skills/* .agents/skills/
 
 **Option 3 — Open this repo as workspace (easiest):**
 
-Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 29 skills are discovered automatically.
+Open the cloned `GOOGLE-APPSCRIPT-SKILLS/` folder directly in Antigravity IDE. Since the repo has `AGENTS.md` and `skills/`, all 30 skills are discovered automatically.
 
 Verify installation — Antigravity lists available skills at the start of each conversation.
 

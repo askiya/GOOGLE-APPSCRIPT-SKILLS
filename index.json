@@ -4,7 +4,7 @@
   "version": "1.4.0",
   "repository": "https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS",
   "spec": "https://agentskills.io",
-  "skillCount": 29,
+  "skillCount": 30,
   "bundles": {
     "starter": {
       "title": "Starter Core",
@@ -72,9 +72,10 @@
     },
     "audit-ops": {
       "title": "Security Audit & Ops",
-      "description": "5 skill untuk audit security adversarial (audit-gs.mjs), optimasi performa, testing TDD, systematic debugging, dan deployment clasp.",
+      "description": "6 skill untuk audit security adversarial (audit-gs.mjs), keamanan & keandalan saat ramai (lock, cache, retry, idempotency), optimasi performa, testing TDD, systematic debugging, dan deployment clasp.",
       "skills": [
         "apps-script-security",
+        "apps-script-security-reliability",
         "apps-script-performance",
         "apps-script-testing",
         "apps-script-debugging-migration",
@@ -514,6 +515,22 @@
         "skills/apps-script-security/scripts/audit-gs.mjs",
         "skills/apps-script-security/scripts/audit-gs.test.mjs"
       ]
+    },
+    {
+      "id": "apps-script-security-reliability",
+      "name": "apps-script-security-reliability",
+      "category": "quality",
+      "description": "Make Google Apps Script web apps and automations production-safe under load. Maps 44 server reliability and security topics (rate limiting, throttling, caching, timeouts, exponential backoff, idempotency, health checks, queues, race conditions and deadlocks, N+1 calls, missing indexes, connection pools, JWT, CORS, SSL/TLS, DDoS, SQL and formula injection, hardcoded credentials, JSON payloads, WebSocket, seeders, query builders, memory/OOM, CI/CD, monitoring, and more) to their Apps Script equivalents such as LockService, CacheService, quotas, batching, UrlFetchApp.fetchAll, and continuation triggers, and marks the topics that do not apply. Use when building, reviewing, or hardening an Apps Script or hybrid project for real users.",
+      "path": "skills/apps-script-security-reliability",
+      "entrypoint": "skills/apps-script-security-reliability/SKILL.md",
+      "bundles": [
+        "audit-ops"
+      ],
+      "references": [
+        "skills/apps-script-security-reliability/references/topic-map.md"
+      ],
+      "templates": [],
+      "scripts": []
     },
     {
       "id": "apps-script-sheets-data-layer",

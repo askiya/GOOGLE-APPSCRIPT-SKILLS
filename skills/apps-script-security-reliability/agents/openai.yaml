@@ -1,0 +1,7 @@
+interface:
+  display_name: "Apps Script Security & Reliability"
+  short_description: "Keep Apps Script apps safe and stable under load"
+  brand_color: "#EA4335"
+  default_prompt: "Use $apps-script-security-reliability to review this Apps Script project for race conditions, quotas, retries, idempotency, caching, and production security."
+policy:
+  allow_implicit_invocation: true

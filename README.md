@@ -4,7 +4,7 @@
 
 # Google Apps Script Skills
 
-Koleksi **29 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
+Koleksi **30 agent skills** modular untuk merancang, meriset arah visual, membangun, mengamankan, menguji, mengoptimalkan, men-deploy, dan **menskala** aplikasi Google Apps Script yang siap produksi.
 
 [![Validate](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml/badge.svg)](https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -41,6 +41,7 @@ Repository ini mengubah empat prompt besar yang bercampur menjadi skill kecil da
 | [`apps-script-documents`](skills/apps-script-documents/) | Membuat invoice, rapor, sertifikat, dan surat PDF dari template Docs/Slides/Sheets, termasuk pola Doc Engine (scanner `{{...}}` → auto form builder, approval PIN pejabat, `TERBIT` beku + QR HMAC) dan cetak massal. |
 | [`apps-script-notifications`](skills/apps-script-notifications/) | Notifikasi email, bot Telegram, dan WhatsApp dengan outbox, retry, dan cek kuota. |
 | [`apps-script-security`](skills/apps-script-security/) | Threat model, audit auth/authz, scope OAuth, klasifikasi rahasia Kelas A–D & 13 aturan Script Properties (R1–R13), XSS, formula injection, dan abuse controls. |
+| [`apps-script-security-reliability`](skills/apps-script-security-reliability/) | Keamanan & keandalan saat ramai: rate limiting, caching, timeout, exponential backoff, idempotency, race condition (LockService), N+1, antrean, JWT, CORS, CI/CD, monitoring, plus topik server yang tidak berlaku di Apps Script. |
 | [`apps-script-performance`](skills/apps-script-performance/) | Mengurangi service calls, batching, pola Scale Turbo 500+ user (`CacheX` chunking, Lease Cache, blok kontigu, Data Suci) dan Instant UX PRO (SWR, 1-call bootstrap, `reqId`). |
 | [`apps-script-testing`](skills/apps-script-testing/) | Menambahkan unit/integration tests, fakes, fixtures, deployment smoke tests, dan release gates. |
 | [`apps-script-clasp-deployment`](skills/apps-script-clasp-deployment/) | Menyiapkan local development, clasp, manifest, Git, CI, versioning, dan deployment aman. |
@@ -92,7 +93,7 @@ Jika tidak memakai SantriHub MCP, pasang hanya paket bundle sesuai jenis proyek 
 ./scripts/install.sh --bundle pesantren-sekolah
 ```
 
-### Opsi A — installer otomatis (semua 29 skill)
+### Opsi A — installer otomatis (semua 30 skill)
 
 Clone repository:
 
@@ -305,7 +306,7 @@ untuk push, version, dan deploy via clasp.
 
 > **Cara kerja di Antigravity:** Agent membaca daftar skill yang tersedia di awal percakapan. Ketika permintaan cocok dengan deskripsi skill, agent akan otomatis membaca file `SKILL.md` dan mengikuti instruksinya. Kamu juga bisa secara eksplisit meminta agent membaca skill tertentu.
 
-### Daftar lengkap 22 skill dan kapan memanggilnya
+### Daftar lengkap 23 skill dan kapan memanggilnya
 
 | # | Skill | Panggil ketika... |
 |---|-------|-------------------|
@@ -331,6 +332,7 @@ untuk push, version, dan deploy via clasp.
 | 20 | `apps-script-notifications` | Kirim notifikasi email, Telegram, atau WhatsApp dengan andal |
 | 21 | `apps-script-builder` | **Memulai proyek baru dengan alur Santriverse dari PRD sampai deploy** |
 | 22 | `apps-script-motion` | Membuat tampilan modern dengan Tailwind dan animasi (Motion, GSAP, transisi) |
+| 23 | `apps-script-security-reliability` | Aplikasi tetap aman dan stabil saat banyak pengguna: lock, cache, retry, idempotency, rate limit |
 
 Referensi UI/UX pola aplikasi Apps Script (kasir, absensi, form bertahap, LMS, portal lembaga, dan lainnya) ada di [`design-references/`](design-references/README.md) dan dibaca otomatis oleh tool MCP `hub_referensi`.
 

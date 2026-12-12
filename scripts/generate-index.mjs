@@ -35,6 +35,7 @@ const CATEGORY_MAP = {
   'apps-script-analytics-reporting': 'domain',
   'apps-script-data-migration-backup': 'operations',
   'apps-script-security': 'quality',
+  'apps-script-security-reliability': 'quality',
   'apps-script-performance': 'quality',
   'apps-script-testing': 'quality',
   'apps-script-debugging-migration': 'operations',
@@ -108,9 +109,10 @@ const BUNDLES = {
   },
   'audit-ops': {
     title: 'Security Audit & Ops',
-    description: '5 skill untuk audit security adversarial (audit-gs.mjs), optimasi performa, testing TDD, systematic debugging, dan deployment clasp.',
+    description: '6 skill untuk audit security adversarial (audit-gs.mjs), keamanan & keandalan saat ramai (lock, cache, retry, idempotency), optimasi performa, testing TDD, systematic debugging, dan deployment clasp.',
     skills: [
       'apps-script-security',
+      'apps-script-security-reliability',
       'apps-script-performance',
       'apps-script-testing',
       'apps-script-debugging-migration',
