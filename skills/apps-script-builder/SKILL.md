@@ -6,12 +6,10 @@ description: Opening skill for every new Google Apps Script project built with S
 
 # Apps Script Builder
 
-Skill pembuka untuk setiap proyek Apps Script member Santriverse. Tujuannya:
-aplikasi jadi sampai benar-benar bagus (UI/UX, animasi, security, performa),
-dengan member selalu tahu arah dan memegang keputusan.
+Skill pembuka untuk setiap proyek Apps Script member Santriverse. Mendukung **dua jalur kerja** agar cocok untuk semua level member:
 
-Alurnya sama persis dengan `santriverse-builder` (paket Monorepo): Langkah 0,
-tujuh fase, satu gerbang per fase, dan suara Santriverse.
+- **⚡ Mode Cepat (Awam / Non-IT):** tanya-jawab 3–4 pilihan singkat → auto-desain & bangun → cek keamanan senyap → bantu online via `clasp` sampai terima link web app. Detail: [references/mode-cepat.md](references/mode-cepat.md).
+- **🏗️ Mode Pro (7 Fase Produksi):** alur lengkap bergerbang (`PRD → Desain UI/UX → Arsitektur → Build per tugas → Security → Performa & Tes → Deploy`), sama persis dengan `santriverse-builder`. Detail: [references/fase.md](references/fase.md).
 
 ## Kapan Dipakai
 
@@ -20,26 +18,26 @@ tujuh fase, satu gerbang per fase, dan suara Santriverse.
 - Member punya ide tapi belum punya PRD.
 - Member bilang "mulai proyek", "buatkan aplikasi", "bikin web app".
 
-Jika proyek sudah punya PRD dan daftar tugas dan member hanya minta lanjut
-build, langsung pakai skill fase yang sesuai; skill ini tidak perlu diulang.
+Jika di folder proyek sudah ada `PRD.md`, `DESIGN.md`, atau `ARCHITECTURE.md` (misalnya dibuat dari **Santri Code — Tab Studio**), baca dokumen tersebut sebagai sumber kebenaran dan langsung lanjut ke fase berikutnya tanpa mengulang wawancara dari awal.
 
-## Langkah 0 — Pastikan jenis proyek (wajib)
+## Langkah 0 — Pastikan jenis proyek & mode kerja (wajib)
 
-Jangan menulis PRD atau kode sebelum jenis proyek jelas. Jika MCP
-`santri-skills` tersedia, panggil `hub_mulai_proyek` dengan ringkasan ide
-member; tool itu mendeteksi jenis proyek dan memberi alur lengkap.
-
-Jika member belum menyebut Apps Script, tanyakan persis dengan gaya ini:
+1. **Cek mode aktif dari SantriHub / Santri Code:** Jika MCP `santrihub` / `santri-skills` tersedia, panggil `hub_status` (atau `hub_mulai_proyek`) untuk membaca preferensi mode (`fast` = Mode Cepat, `pro` = Mode Pro) serta bundle skill yang dicentang member.
+2. **Jika jenis proyek belum jelas**, tanyakan dengan gaya Santriverse:
 
 > **Santriverse perlu tahu dulu: proyek ini mau dibangun dengan apa?**
 > 1. **Apps Script** — bisa **Murni** (Google Sheets + HTML Service, gratis, cepat jadi) atau **Hybrid Stack** (kombinasi Frontend GitHub/Cloudflare Pages/Next.js + Backend GAS REST API + Database Supabase/Firebase/Turso/Neon/Sheets, tetap $0 free-tier).
 > 2. **Monorepo** — aplikasi modern penuh (Next.js + database sungguhan), siap banyak pengguna, web + aplikasi dalam satu repo.
 >
-> Kalau ragu, ceritakan jumlah pengguna, kebutuhan tampilan/domain, dan datanya; Santriverse bantu pilihkan.
+> **Dan pilih gaya kerjanya:**
+> - **⚡ Mode Cepat (Awam / Non-IT):** cukup jawab 3–4 pilihan singkat, langsung bangun & bantu online sampai dapat link web app.
+> - **🏗️ Mode Pro (7 Fase Penuh):** bertahap & detail dari PRD, riset UI/UX, arsitektur, build per tugas, audit security, tes, sampai deploy.
+
+Jika member sudah memilih **⚡ Mode Cepat** di Santri Code / SantriHub (atau menjawab Mode Cepat), langsung ikuti [references/mode-cepat.md](references/mode-cepat.md) dan **jangan** memaksa member melewati 7 gerbang teknis.
 
 Jika jawabannya Monorepo, pindah ke skill `santriverse-builder`. Jika member ingin Apps Script dengan frontend terpisah (tanpa iframe / PWA / custom domain), database eksternal (Supabase/Firebase/Turso/Neon), trafik tinggi (Cloudflare Worker/R2), atau job >6 menit (Upstash QStash), aktifkan `apps-script-hybrid-stack` di Fase 3 dan Fase 4 untuk memilih 1 dari 6 Kombinasi 3-Lapis lengkap dengan panduan setup langkah-demi-langkahnya. Jika ide jelas membutuhkan backend server penuh di luar Apps Script, katakan: "Santriverse merekomendasikan Monorepo atau `apps-script-hybrid-stack` untuk skala ini, karena … Mau pakai yang mana?"
 
-## Workflow — tujuh fase bergerbang
+## Workflow Mode Pro — tujuh fase bergerbang
 
 Kerjakan berurutan. Setiap fase diakhiri **gerbang**: ringkas hasilnya, beri
 rekomendasi Santriverse, lalu tanya apakah lanjut. Jangan lompat fase tanpa
